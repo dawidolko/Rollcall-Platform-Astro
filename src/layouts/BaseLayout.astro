@@ -173,9 +173,59 @@ const navItems = [
       </div>
     </header>
 
-    <main id="main" class="container" data-pagefind-body>
-      <slot />
-    </main>
+    <div class="container page-grid">
+      <aside class="page-sidebar" aria-label={t(locale, 'sidebar.title')}>
+        <p class="sidebar-heading">{t(locale, 'sidebar.title')}</p>
+        <ul class="sidebar-links">
+          <li>
+            <a
+              href={localizedPath(locale)}
+              aria-current={pathname === localizedPath(locale) ? 'page' : undefined}
+            >
+              {t(locale, 'nav.home')}
+            </a>
+          </li>
+          <li>
+            <a
+              href={localizedPath(locale, 'sejm')}
+              aria-current={pathname === localizedPath(locale, 'sejm') ? 'page' : undefined}
+            >
+              {t(locale, 'sidebar.sejmMps')}
+            </a>
+          </li>
+          <li>
+            <a
+              href={localizedPath(locale, 'sejm/votes')}
+              aria-current={pathname === localizedPath(locale, 'sejm/votes') ? 'page' : undefined}
+            >
+              {t(locale, 'sidebar.sejmVotes')}
+            </a>
+          </li>
+          <li>
+            <a
+              href={localizedPath(locale, 'europarl')}
+              aria-current={pathname === localizedPath(locale, 'europarl') ? 'page' : undefined}
+            >
+              {t(locale, 'sidebar.epMeps')}
+            </a>
+          </li>
+          <li>
+            <a
+              href={localizedPath(locale, 'europarl/votes')}
+              aria-current={pathname === localizedPath(locale, 'europarl/votes')
+                ? 'page'
+                : undefined}
+            >
+              {t(locale, 'sidebar.epVotes')}
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main id="main" data-pagefind-body>
+        <slot />
+      </main>
+    </div>
 
     <footer class="site-footer">
       <div class="container footer-inner">
