@@ -2,6 +2,8 @@
 
 ## 0.3.0 (2026-12-02)
 
+- Lighthouse on the live site: Performance 100, Accessibility 100, Best Practices 100, SEO 100 (mobile and desktop); language switch name now contains its visible text; `llms.txt` uses Markdown links.
+
 - Review of the first build: removed per-member percentage columns and any ordering by statistics (counts only, alphabetical lists), labelled that MEP groups are current, rebuilt the refresh workflow so a data commit triggers a new deployment, removed the unused Pagefind step, replaced the SVG share image with a real 1200x630 PNG.
 - New home page: photographic hero (Sejm chamber, public domain, AVIF/WebP/JPEG at three widths, preloaded), live tiles with sparklines, latest vote, chamber composition, latest votes with result bars, how it works, data source status, FAQ, support card and closing call to action.
 - Inner pages: section sidebar with scroll-spy and a collapsible mobile bar, page headers with source and date, next-steps strip, paginated member, vote and ballot lists with state in the URL, sortable member table, votes-per-day chart with a table alternative.
