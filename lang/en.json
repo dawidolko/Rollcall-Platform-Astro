@@ -14,6 +14,8 @@
   "nav.themeLight": "Light theme",
   "nav.themeDark": "Dark theme",
   "nav.primaryLabel": "Primary navigation",
+  "nav.menuToggle": "Menu",
+  "footer.backToTop": "Back to top",
   "hero.eyebrow": "Public record · Term 10",
   "hero.title": "How your representatives actually vote",
   "hero.lead": "Official records from the Sejm API and the European Parliament Open Data Portal. No scores, no rankings, no commentary.",

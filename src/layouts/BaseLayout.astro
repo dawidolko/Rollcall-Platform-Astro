@@ -106,17 +106,58 @@ const navItems = [
       })();
     </script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">{t(locale, 'nav.skip')}</a>
 
     <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href={localizedPath(locale)}>
-          <img src="/favicon.svg" alt="" width="24" height="24" />
-          <span>{t(locale, 'app.name')}</span>
-        </a>
+      <div class="container">
+        <div class="header-inner">
+          <a class="brand" href={localizedPath(locale)}>
+            <img src="/favicon.svg" alt="" width="24" height="24" />
+            <span>{t(locale, 'app.name')}</span>
+          </a>
 
-        <nav aria-label={t(locale, 'nav.primaryLabel')}>
+          <nav class="desktop-nav" aria-label={t(locale, 'nav.primaryLabel')}>
+            <ul class="nav-list">
+              {
+                navItems.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+
+          <div class="header-controls">
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              class="btn-secondary mobile-menu-btn"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+            >
+              {t(locale, 'nav.menuToggle')}
+            </button>
+            <a class="btn-secondary" href={altHref} hreflang={altLang}>
+              {t(locale, 'nav.langSwitch')}
+            </a>
+            <button
+              id="theme-toggle"
+              type="button"
+              class="btn-secondary"
+              aria-label={t(locale, 'nav.themeToggle')}
+              data-label-light={t(locale, 'nav.themeLight')}
+              data-label-dark={t(locale, 'nav.themeDark')}
+            >
+              {t(locale, 'nav.themeDark')}
+            </button>
+          </div>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-drawer" aria-label={t(locale, 'nav.primaryLabel')}>
           <ul class="nav-list">
             {
               navItems.map((item) => (
@@ -129,22 +170,6 @@ const navItems = [
             }
           </ul>
         </nav>
-
-        <div class="header-controls">
-          <a class="btn-secondary" href={altHref} hreflang={altLang}>
-            {t(locale, 'nav.langSwitch')}
-          </a>
-          <button
-            id="theme-toggle"
-            type="button"
-            class="btn-secondary"
-            aria-label={t(locale, 'nav.themeToggle')}
-            data-label-light={t(locale, 'nav.themeLight')}
-            data-label-dark={t(locale, 'nav.themeDark')}
-          >
-            {t(locale, 'nav.themeDark')}
-          </button>
-        </div>
       </div>
     </header>
 
@@ -181,12 +206,23 @@ const navItems = [
               {t(locale, 'footer.sourceCode')}
             </a>
           </li>
+          <li>
+            <a class="btn-secondary" href="#top">↑ {t(locale, 'footer.backToTop')}</a>
+          </li>
         </ul>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
+        var menuBtn = document.getElementById('mobile-menu-toggle');
+        var drawer = document.getElementById('mobile-nav');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var open = drawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
         var btn = document.getElementById('theme-toggle');
         if (!btn) return;
         function sync() {

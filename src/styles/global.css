@@ -76,6 +76,8 @@ html {
   color: var(--ink);
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -83,6 +85,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 a {
@@ -549,6 +552,29 @@ tr:last-child td {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 0 0.9rem;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+@media (max-width: 48rem) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
   }
 }
 

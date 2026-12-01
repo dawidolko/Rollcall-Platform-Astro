@@ -14,6 +14,8 @@
   "nav.themeLight": "Motyw jasny",
   "nav.themeDark": "Motyw ciemny",
   "nav.primaryLabel": "Nawigacja główna",
+  "nav.menuToggle": "Menu",
+  "footer.backToTop": "Do góry",
   "hero.eyebrow": "Rejestr publiczny · Kadencja X",
   "hero.title": "Jak naprawdę głosują Twoi reprezentanci",
   "hero.lead": "Oficjalne protokoły z API Sejmu RP i Portalu Otwartych Danych Parlamentu Europejskiego. Bez ocen, bez rankingów, bez komentarzy.",
