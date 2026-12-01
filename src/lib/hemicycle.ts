@@ -66,7 +66,7 @@ export function buildHemicycle(clubs: readonly ClubSeatCount[], rows = 10): Hemi
   const clubStream: Array<{ club: string; toneIndex: number }> = [];
   clubs.forEach((club, index) => {
     for (let i = 0; i < club.membersCount; i += 1) {
-      clubStream.push({ club: club.id, toneIndex: index % 8 });
+      clubStream.push({ club: club.id, toneIndex: index % 12 });
     }
   });
 

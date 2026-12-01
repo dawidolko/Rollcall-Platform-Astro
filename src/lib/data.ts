@@ -161,3 +161,43 @@ export function loadEpData() {
     votes: readJsonOr<EpVote[]>('data/europarl/votes.json', []),
   };
 }
+
+export const STALE_AFTER_DAYS = 3;
+
+export function safeHttpUrl(
+  value: string | null | undefined,
+  allowedHosts: string[],
+): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const hostOk = allowedHosts.some(
+      (host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
+    );
+    return url.protocol === 'https:' && hostOk ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function isStale(updatedAt: string | null | undefined, now = new Date()): boolean {
+  if (!updatedAt) return true;
+  const parsed = new Date(updatedAt).getTime();
+  if (Number.isNaN(parsed)) return true;
+  return now.getTime() - parsed > STALE_AFTER_DAYS * 86_400_000;
+}
+
+export function votesPerDay(votes: ReadonlyArray<{ date: string }>): Array<[string, number]> {
+  const counts = new Map<string, number>();
+  for (const vote of votes) {
+    const day = String(vote.date).slice(0, 10);
+    counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+export function ballotShare(yes: number, no: number, abstain: number): [number, number, number] {
+  const total = yes + no + abstain;
+  if (total === 0) return [0, 0, 0];
+  return [(yes / total) * 100, (no / total) * 100, (abstain / total) * 100];
+}

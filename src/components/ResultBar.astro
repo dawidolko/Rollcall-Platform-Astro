@@ -1,0 +1,33 @@
+---
+/*
+ * Proportional yes / no / abstain bar for one roll-call result. The counts are printed in
+ * text beside it, so colour is never the only signal.
+ */
+import { ballotShare } from '../lib/data';
+
+interface Props {
+  yes: number;
+  no: number;
+  abstain: number;
+}
+
+const { yes, no, abstain } = Astro.props;
+const [yesPct, noPct, abstainPct] = ballotShare(yes, no, abstain);
+---
+
+<svg
+  class="result-bar"
+  viewBox="0 0 100 6"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect class="result-yes" x="0" y="0" width={yesPct.toFixed(2)} height="6"></rect>
+  <rect class="result-no" x={yesPct.toFixed(2)} y="0" width={noPct.toFixed(2)} height="6"></rect>
+  <rect
+    class="result-abstain"
+    x={(yesPct + noPct).toFixed(2)}
+    y="0"
+    width={abstainPct.toFixed(2)}
+    height="6"></rect>
+</svg>

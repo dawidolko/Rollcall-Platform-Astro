@@ -1,22 +1,27 @@
 ---
 /*
- * Searchable list of European Parliament plenary roll-call votes in the current snapshot.
+ * European Parliament roll-call votes page: votes-per-day chart with table alternative and a searchable,
+ * sortable, paginated list of votes. The list state is kept in the URL.
  */
-import SourceBar from '../../../../components/SourceBar.astro';
+import BarChart from '../../../../components/BarChart.astro';
+import NextSteps from '../../../../components/NextSteps.astro';
+import PageHeader from '../../../../components/PageHeader.astro';
 import VoteDirectory from '../../../../components/VoteDirectory.vue';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { loadEpData } from '../../../../lib/data';
+import { loadEpData, votesPerDay } from '../../../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
+import { voteDirectoryLabels } from '../../../../lib/labels';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
 const locale = Astro.params.lang as Locale;
-const ep = loadEpData();
-const items = ep.votes.map((vote) => ({
+const data = loadEpData();
+const items = data.votes.map((vote) => ({
   id: vote.id,
   date: formatIsoDate(vote.date, locale),
+  sortDate: `${vote.date}-${vote.id}`,
   meta: t(locale, 'votes.meeting', { meeting: vote.meetingId }),
   topic: locale === 'pl' ? vote.topicPl : vote.topicEn,
   yes: vote.yes,
@@ -24,15 +29,12 @@ const items = ep.votes.map((vote) => ({
   abstain: vote.abstain,
   href: localizedPath(locale, `europarl/votes/${vote.id}`),
 }));
-const labels = {
-  searchLabel: t(locale, 'votes.searchLabel'),
-  searchPlaceholder: t(locale, 'votes.searchPlaceholder'),
-  countTemplate: t(locale, 'votes.count'),
-  empty: t(locale, 'votes.empty'),
-  yes: t(locale, 'vote.yes'),
-  no: t(locale, 'vote.no'),
-  abstain: t(locale, 'vote.abstain'),
-};
+const days = votesPerDay(data.votes);
+const sections = [
+  { id: 'overview', label: t(locale, 'page.overview') },
+  { id: 'list', label: t(locale, 'page.voteList') },
+  { id: 'data-note', label: t(locale, 'page.dataNote') },
+];
 ---
 
 <BaseLayout
@@ -40,16 +42,61 @@ const labels = {
   title={t(locale, 'votes.epTitle')}
   description={t(locale, 'votes.epSubtitle')}
   pathname={localizedPath(locale, 'europarl/votes')}
+  sections={sections}
 >
-  <h1>{t(locale, 'votes.epTitle')}</h1>
-  <p class="lead">{t(locale, 'votes.epSubtitle')}</p>
-
-  <SourceBar
+  <PageHeader
     locale={locale}
-    source={ep.meta?.source}
-    sourceUrl={ep.meta?.sourceUrl}
-    updatedAt={ep.meta?.updatedAt}
+    title={t(locale, 'votes.epTitle')}
+    lead={t(locale, 'votes.epSubtitle')}
+    source={data.meta}
   />
 
-  <VoteDirectory client:load items={items} labels={labels} />
+  <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
+    <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>
+    <BarChart
+      locale={locale}
+      title={t(locale, 'chart.votesPerDay')}
+      caption={t(locale, 'chart.votesPerDayCaption')}
+      xLabel={t(locale, 'chart.day')}
+      yLabel={t(locale, 'chart.votes')}
+      rows={days}
+      formatLabel={(key) => formatIsoDate(key, locale)}
+    />
+  </section>
+
+  <section id="list" class="section" aria-labelledby="list-heading">
+    <h2 id="list-heading">{t(locale, 'page.voteList')}</h2>
+    <VoteDirectory client:load items={items} labels={voteDirectoryLabels(locale)} />
+  </section>
+
+  <section
+    id="data-note"
+    class="section notice-box"
+    aria-labelledby="data-note-heading"
+    data-reveal
+  >
+    <h2 id="data-note-heading">{t(locale, 'page.dataNote')}</h2>
+    <p>{t(locale, 'votes.epNote')}</p>
+  </section>
+
+  <NextSteps
+    locale={locale}
+    links={[
+      {
+        href: localizedPath(locale, 'europarl'),
+        label: t(locale, 'nav.europarl'),
+        hint: t(locale, 'next.ep'),
+      },
+      {
+        href: localizedPath(locale, 'sejm/votes'),
+        label: t(locale, 'nav.votes'),
+        hint: t(locale, 'next.sejmVotes'),
+      },
+      {
+        href: localizedPath(locale, 'about'),
+        label: t(locale, 'nav.about'),
+        hint: t(locale, 'next.about'),
+      },
+    ]}
+  />
 </BaseLayout>

@@ -1,13 +1,11 @@
 ---
 /*
- * Detail page for a single Polish Sejm roll-call vote: shows totals, official PDF link,
- * per-club breakdown table rendered in HTML, and on-demand full ballot list via Vue island.
+ * Detail page for a single Polish Sejm roll-call vote (/pl/sejm/votes/<id>/), rendered by the
+ * shared VoteView component. The official PDF link is accepted only from sejm.gov.pl over HTTPS.
  */
-import BallotLoader from '../../../../components/BallotLoader.vue';
-import SourceBar from '../../../../components/SourceBar.astro';
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { loadSejmData, type SejmVote } from '../../../../lib/data';
-import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
+import VoteView from '../../../../components/VoteView.astro';
+import { loadSejmData, safeHttpUrl, type SejmVote } from '../../../../lib/data';
+import { LOCALES, t, type Locale } from '../../../../lib/i18n';
 
 export function getStaticPaths() {
   const sejm = loadSejmData();
@@ -24,125 +22,26 @@ const { vote, meta } = Astro.props as {
   vote: SejmVote;
   meta: ReturnType<typeof loadSejmData>['meta'];
 };
-
-function majorityLabel(code: string | null) {
-  if (code === 'YES') return t(locale, 'vote.valueYes');
-  if (code === 'NO') return t(locale, 'vote.valueNo');
-  if (code === 'ABSTAIN') return t(locale, 'vote.valueAbstain');
-  return t(locale, 'vote.valueTie');
-}
-
-const loaderLabels = {
-  loadButton: t(locale, 'vote.ballotsLoad'),
-  loading: t(locale, 'vote.ballotsLoading'),
-  error: t(locale, 'vote.ballotsError'),
-  filterLabel: t(locale, 'vote.ballotsFilterLabel'),
-  filterPlaceholder: t(locale, 'vote.ballotsFilterPlaceholder'),
-  colMember: t(locale, 'vote.colMember'),
-  colClub: t(locale, 'vote.colClub'),
-  colBallot: t(locale, 'vote.colBallot'),
-  valueYes: t(locale, 'vote.valueYes'),
-  valueNo: t(locale, 'vote.valueNo'),
-  valueAbstain: t(locale, 'vote.valueAbstain'),
-  valueAbsent: t(locale, 'vote.valueAbsent'),
-};
 ---
 
-<BaseLayout
+<VoteView
   locale={locale}
-  title={vote.topic}
-  description={`${vote.topic} — ${t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })}`}
-  pathname={localizedPath(locale, `sejm/votes/${vote.id}`)}
->
-  <p><a href={localizedPath(locale, 'sejm/votes')}>← {t(locale, 'vote.backSejm')}</a></p>
-
-  <p class="eyebrow">
-    {formatIsoDate(vote.date, locale)} · {
-      t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })
-    }
-  </p>
-  <h1>{vote.topic}</h1>
-  {vote.title !== vote.topic && <p class="lead">{vote.title}</p>}
-
-  <SourceBar
-    locale={locale}
-    source={meta?.source}
-    sourceUrl={meta?.sourceUrl}
-    updatedAt={meta?.updatedAt}
-  />
-
-  <section class="section grid-4">
-    <div class="card">
-      <p class="stat-value">{vote.yes}</p>
-      <p class="stat-label">{t(locale, 'vote.yes')}</p>
-    </div>
-    <div class="card">
-      <p class="stat-value">{vote.no}</p>
-      <p class="stat-label">{t(locale, 'vote.no')}</p>
-    </div>
-    <div class="card">
-      <p class="stat-value">{vote.abstain}</p>
-      <p class="stat-label">{t(locale, 'vote.abstain')}</p>
-    </div>
-    <div class="card">
-      <p class="stat-value">{vote.notParticipating}</p>
-      <p class="stat-label">{t(locale, 'vote.absent')}</p>
-    </div>
-  </section>
-
-  {
-    vote.pdfUrl && (
-      <p>
-        <a class="btn-secondary" href={vote.pdfUrl} rel="noopener noreferrer" target="_blank">
-          {t(locale, 'vote.officialPdf')} ↗
-        </a>
-      </p>
-    )
-  }
-
-  <section class="section" aria-labelledby="by-club-heading">
-    <h2 id="by-club-heading">{t(locale, 'vote.byClubTitle')}</h2>
-    <p class="muted">{t(locale, 'vote.byClubNote')}</p>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{t(locale, 'vote.colClub')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.yes')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.no')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.abstain')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.absent')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.total')}</th>
-            <th scope="col">{t(locale, 'vote.majority')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            vote.byClub.map((row) => (
-              <tr>
-                <td>{row.club}</td>
-                <td class="num">{row.yes}</td>
-                <td class="num">{row.no}</td>
-                <td class="num">{row.abstain}</td>
-                <td class="num">{row.absent}</td>
-                <td class="num">{row.total}</td>
-                <td>{majorityLabel(row.majority)}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="ballots-heading">
-    <h2 id="ballots-heading">{t(locale, 'vote.ballotsTitle')}</h2>
-    <BallotLoader
-      client:load
-      dataUrl={`/data/sejm/sitting-${vote.sitting}.json`}
-      voteId={vote.id}
-      labels={loaderLabels}
-    />
-  </section>
-</BaseLayout>
+  parliament="sejm"
+  id={vote.id}
+  topic={vote.topic}
+  subtitle={vote.title !== vote.topic ? vote.title : undefined}
+  date={vote.date}
+  metaLine={t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })}
+  tiles={[
+    { value: vote.yes, label: t(locale, 'vote.yes') },
+    { value: vote.no, label: t(locale, 'vote.no') },
+    { value: vote.abstain, label: t(locale, 'vote.abstain') },
+    { value: vote.notParticipating, label: t(locale, 'vote.absent') },
+  ]}
+  bar={{ yes: vote.yes, no: vote.no, abstain: vote.abstain }}
+  officialUrl={safeHttpUrl(vote.pdfUrl, ['sejm.gov.pl'])}
+  officialLabel={t(locale, 'vote.officialPdf')}
+  byClub={vote.byClub}
+  ballotsUrl={`/data/sejm/sitting-${vote.sitting}.json`}
+  meta={meta}
+/>

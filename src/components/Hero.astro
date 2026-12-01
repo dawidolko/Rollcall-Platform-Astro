@@ -1,0 +1,138 @@
+---
+/*
+ * Home page hero: licensed photograph of the Sejm chamber (AVIF, WebP, JPEG at three widths,
+ * preloaded as the LCP image) behind the headline, plus live tiles built from the latest
+ * Sejm and European Parliament snapshots. A solid scrim keeps text above 4.5:1 contrast.
+ */
+import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
+import type { EpMeta, EpVote, SejmMeta, SejmVote } from '../lib/data';
+import { votesPerDay } from '../lib/data';
+import Sparkline from './Sparkline.astro';
+
+interface Props {
+  locale: Locale;
+  sejmMeta: SejmMeta | null;
+  epMeta: EpMeta | null;
+  sejmVotes: SejmVote[];
+  epVotes: EpVote[];
+  epGroups: number;
+}
+
+const { locale, sejmMeta, epMeta, sejmVotes, epVotes, epGroups } = Astro.props;
+const latest = sejmVotes[0];
+const sejmDays = votesPerDay(sejmVotes).map(([, count]) => count);
+const epDays = votesPerDay(epVotes).map(([, count]) => count);
+const active = sejmMeta?.activeMembers ?? 0;
+const total = sejmMeta?.totalMembers ?? 0;
+const activePct = total > 0 ? (active / total) * 100 : 0;
+const asOf = (iso?: string | null) => (iso ? formatIsoDate(iso, locale) : '');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-photo">
+    <picture>
+      <source
+        type="image/avif"
+        srcset="/images/sejm-hall-640.avif 640w, /images/sejm-hall-1024.avif 1024w, /images/sejm-hall-1600.avif 1600w"
+        sizes="100vw"
+      />
+      <source
+        type="image/webp"
+        srcset="/images/sejm-hall-640.webp 640w, /images/sejm-hall-1024.webp 1024w, /images/sejm-hall-1600.webp 1600w"
+        sizes="100vw"
+      />
+      <img
+        src="/images/sejm-hall-1024.jpg"
+        srcset="/images/sejm-hall-640.jpg 640w, /images/sejm-hall-1024.jpg 1024w, /images/sejm-hall-1600.jpg 1600w"
+        sizes="100vw"
+        width="1600"
+        height="1200"
+        alt={t(locale, 'hero.photoAlt')}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
+      <h1 id="hero-title">{t(locale, 'hero.title')}</h1>
+      <p class="lead">{t(locale, 'hero.lead')}</p>
+      <div class="cta-row">
+        <a class="btn" href={localizedPath(locale, 'sejm')}>{t(locale, 'hero.ctaSejm')}</a>
+        <a class="btn-secondary" href={localizedPath(locale, 'europarl')}
+          >{t(locale, 'hero.ctaEp')}</a
+        >
+        <a class="btn-secondary" href={localizedPath(locale, 'sejm/votes')}
+          >{t(locale, 'hero.ctaVotes')}</a
+        >
+      </div>
+    </div>
+
+    {
+      latest && (
+        <div class="hero-latest">
+          <h2>{t(locale, 'hero.latest')}</h2>
+          <p>
+            <a href={localizedPath(locale, `sejm/votes/${latest.id}`)}>{latest.topic}</a>
+          </p>
+          <p class="tile-note">
+            {formatIsoDate(latest.date, locale)} ·{' '}
+            {t(locale, 'votes.sitting', { sitting: latest.sitting, num: latest.votingNumber })}
+          </p>
+          <div class="vote-counts">
+            <span class="pill pill-yes">
+              {t(locale, 'vote.yes')}: {latest.yes}
+            </span>
+            <span class="pill pill-no">
+              {t(locale, 'vote.no')}: {latest.no}
+            </span>
+            <span class="pill pill-abstain">
+              {t(locale, 'vote.abstain')}: {latest.abstain}
+            </span>
+          </div>
+        </div>
+      )
+    }
+
+    <ul class="hero-tiles" aria-label={t(locale, 'hero.tilesLabel')}>
+      <li class="tile">
+        <p class="tile-value" data-count={active}>{active}</p>
+        <p class="tile-label">{t(locale, 'stats.sejmMembers')}</p>
+        <p class="tile-note">
+          {t(locale, 'stats.ofTotal', { total })} · {asOf(sejmMeta?.updatedAt)}
+        </p>
+        <div class="mini-bar">
+          <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width={activePct.toFixed(1)} height="6" class="result-yes"></rect>
+          </svg>
+        </div>
+      </li>
+      <li class="tile">
+        <p class="tile-value" data-count={sejmMeta?.fetchedVotes ?? 0}>
+          {sejmMeta?.fetchedVotes ?? 0}
+        </p>
+        <p class="tile-label">{t(locale, 'stats.sejmVotes')}</p>
+        <p class="tile-note">
+          {t(locale, 'stats.ofTerm', { total: sejmMeta?.totalVotesInTerm ?? 0 })}
+        </p>
+        <Sparkline values={sejmDays} />
+      </li>
+      <li class="tile">
+        <p class="tile-value" data-count={epMeta?.totalMembers ?? 0}>{epMeta?.totalMembers ?? 0}</p>
+        <p class="tile-label">{t(locale, 'stats.epMembers')}</p>
+        <p class="tile-note">
+          {t(locale, 'stats.groups', { count: epGroups })} · {asOf(epMeta?.updatedAt)}
+        </p>
+      </li>
+      <li class="tile">
+        <p class="tile-value" data-count={epMeta?.fetchedVotes ?? 0}>{epMeta?.fetchedVotes ?? 0}</p>
+        <p class="tile-label">{t(locale, 'stats.epVotes')}</p>
+        <p class="tile-note">
+          {t(locale, 'stats.meetings', { count: epMeta?.fetchedMeetings.length ?? 0 })}
+        </p>
+        <Sparkline values={epDays} />
+      </li>
+    </ul>
+  </div>
+</section>

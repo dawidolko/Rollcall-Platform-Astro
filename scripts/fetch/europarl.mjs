@@ -13,7 +13,7 @@ import {
 } from './lib/stats.mjs';
 
 const BASE_URL = 'https://data.europarl.europa.eu/api/v2';
-const USER_AGENT = 'Rollcall/0.2 (+https://rollcall.dawidolko.pl)';
+const USER_AGENT = 'Rollcall/1.0 (+https://github.com/dawidolko/Rollcall-Platform-Astro)';
 const MEETINGS_TO_FETCH = Number(process.env.EP_MEETINGS ?? '5');
 
 async function fetchJsonLd(pathAndQuery) {

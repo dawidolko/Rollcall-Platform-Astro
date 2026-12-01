@@ -1,0 +1,29 @@
+---
+/*
+ * "Next steps" strip of related pages shown before the footer on every inner page.
+ */
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  links: Array<{ href: string; label: string; hint: string }>;
+}
+
+const { locale, links } = Astro.props;
+---
+
+<section class="next-steps" aria-labelledby="next-steps-heading" data-reveal>
+  <h2 id="next-steps-heading">{t(locale, 'next.title')}</h2>
+  <ul class="next-grid">
+    {
+      links.map((link) => (
+        <li>
+          <a class="next-card" href={link.href}>
+            <span class="next-label">{link.label}</span>
+            <span class="next-hint">{link.hint}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,97 @@
+---
+/*
+ * Labelled bar chart (SVG) with a value axis and a data table alternative. Used for the
+ * number of roll-call votes per sitting day in the current snapshot.
+ */
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  caption: string;
+  xLabel: string;
+  yLabel: string;
+  rows: Array<[string, number]>;
+  formatLabel: (key: string) => string;
+}
+
+const { locale, title, caption, xLabel, yLabel, rows, formatLabel } = Astro.props;
+const width = 560;
+const height = 220;
+const left = 44;
+const bottom = 44;
+const top = 12;
+const max = Math.max(1, ...rows.map(([, count]) => count));
+const niceMax = Math.ceil(max / 5) * 5 || 5;
+const slot = rows.length > 0 ? (width - left - 8) / rows.length : 0;
+const barWidth = Math.min(48, slot * 0.7);
+const ticks = [0, niceMax / 2, niceMax];
+const plotHeight = height - bottom - top;
+---
+
+<figure class="chart-card card">
+  <figcaption class="muted">{title}</figcaption>
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={caption}>
+    {
+      ticks.map((tick) => {
+        const y = top + plotHeight - (tick / niceMax) * plotHeight;
+        return (
+          <>
+            <line class="axis" x1={left} x2={width - 8} y1={y} y2={y} />
+            <text x={left - 6} y={y + 4} text-anchor="end">
+              {tick}
+            </text>
+          </>
+        );
+      })
+    }
+    {
+      rows.map(([key, count], index) => {
+        const h = (count / niceMax) * plotHeight;
+        const x = left + index * slot + (slot - barWidth) / 2;
+        return (
+          <>
+            <rect class="bar" x={x} y={top + plotHeight - h} width={barWidth} height={h} rx="2" />
+            <text x={x + barWidth / 2} y={top + plotHeight - h - 4} text-anchor="middle">
+              {count}
+            </text>
+            <text x={x + barWidth / 2} y={height - bottom + 16} text-anchor="middle">
+              {formatLabel(key)}
+            </text>
+          </>
+        );
+      })
+    }
+    <text x={left + (width - left) / 2} y={height - 6} text-anchor="middle">{xLabel}</text>
+    <text
+      x="12"
+      y={top + plotHeight / 2}
+      text-anchor="middle"
+      transform={`rotate(-90 12 ${top + plotHeight / 2})`}>{yLabel}</text
+    >
+  </svg>
+  <details>
+    <summary>{t(locale, 'chart.showTable')}</summary>
+    <div class="table-scroll">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{xLabel}</th>
+            <th scope="col" class="num">{yLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(([key, count]) => (
+              <tr>
+                <td>{formatLabel(key)}</td>
+                <td class="num">{count}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>

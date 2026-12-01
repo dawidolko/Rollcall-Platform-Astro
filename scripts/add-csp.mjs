@@ -1,0 +1,61 @@
+/*
+ * Adds a strict Content-Security-Policy meta tag to every built HTML page. Each inline script
+ * and style block is allowed by its SHA-256 hash, so the policy needs no unsafe-inline for
+ * scripts and no unsafe-eval at all. GitHub Pages cannot send headers, hence the meta tag.
+ */
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const DIST = resolve('dist');
+
+function htmlFiles(dir) {
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) found.push(...htmlFiles(full));
+    else if (name.endsWith('.html')) found.push(full);
+  }
+  return found;
+}
+
+function hashOf(text) {
+  return `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
+}
+
+function collect(html, tag) {
+  const pattern = new RegExp(`<${tag}(\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'gi');
+  const hashes = new Set();
+  for (const match of html.matchAll(pattern)) {
+    const attributes = match[1] ?? '';
+    if (/\ssrc=/.test(attributes) || /type="application\/ld\+json"/.test(attributes)) continue;
+    if (match[2].trim() === '') continue;
+    hashes.add(hashOf(match[2]));
+  }
+  return [...hashes];
+}
+
+let count = 0;
+for (const file of htmlFiles(DIST)) {
+  const html = readFileSync(file, 'utf8');
+  if (html.includes('http-equiv="Content-Security-Policy"')) continue;
+  const scripts = collect(html, 'script');
+  const styles = collect(html, 'style');
+  const policy = [
+    "default-src 'self'",
+    `script-src 'self' ${scripts.join(' ')}`.trim(),
+    `style-src 'self' ${styles.join(' ')}`.trim(),
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ');
+  const tag = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
+  const next = html.replace(/<head([^>]*)>/i, `<head$1>${tag}`);
+  if (next === html) throw new Error(`No <head> found in ${file}`);
+  writeFileSync(file, next, 'utf8');
+  count += 1;
+}
+console.log(`Content-Security-Policy added to ${count} pages.`);

@@ -1,12 +1,16 @@
 ---
 /*
- * Searchable and filterable directory of current Polish Members of the European Parliament.
+ * Polish Members of the European Parliament page: political group composition and a
+ * searchable, sortable, paginated directory. Order is alphabetical; nothing is ranked.
  */
 import MemberDirectory from '../../../components/MemberDirectory.vue';
-import SourceBar from '../../../components/SourceBar.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import ShareBars from '../../../components/ShareBars.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { loadEpData } from '../../../lib/data';
 import { LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
+import { memberDirectoryLabels } from '../../../lib/labels';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -17,33 +21,31 @@ const ep = loadEpData();
 const items = ep.members.map((member) => ({
   slug: member.slug,
   fullName: member.fullName,
+  sortName: `${member.lastName} ${member.firstName}`,
   club: member.group,
-  district: member.country,
+  district: '',
   active: true,
-  attendancePct: member.stats.attendancePct,
-  rebellionPct: member.stats.rebellionPct,
+  votesCast: member.stats.votesCast,
+  votesEligible: member.stats.votesEligible,
   href: localizedPath(locale, `europarl/mep/${member.slug}`),
 }));
 const groups = [...new Set(ep.members.map((member) => member.group))].sort((a, b) =>
   a.localeCompare(b),
 );
-const labels = {
-  searchLabel: t(locale, 'directory.searchLabel'),
-  searchPlaceholder: t(locale, 'directory.searchPlaceholder'),
-  clubLabel: t(locale, 'directory.clubLabel'),
-  clubAll: t(locale, 'directory.clubAll'),
-  statusLabel: t(locale, 'directory.statusLabel'),
-  statusActive: t(locale, 'directory.statusActive'),
-  statusAll: t(locale, 'directory.statusAll'),
-  countTemplate: t(locale, 'directory.count'),
-  empty: t(locale, 'directory.empty'),
-  colName: t(locale, 'directory.colName'),
-  colClub: t(locale, 'directory.colClub'),
-  colDistrict: t(locale, 'directory.colDistrict'),
-  colAttendance: t(locale, 'directory.colAttendance'),
-  colRebellion: t(locale, 'directory.colRebellion'),
-  inactive: t(locale, 'directory.inactive'),
-  noData: t(locale, 'member.noData'),
+const sections = [
+  { id: 'overview', label: t(locale, 'page.overview') },
+  { id: 'directory', label: t(locale, 'page.directory') },
+  { id: 'data-note', label: t(locale, 'page.dataNote') },
+];
+const dataset = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: t(locale, 'directory.epTitle'),
+  description: t(locale, 'directory.epSubtitle'),
+  url: new URL(localizedPath(locale, 'europarl'), 'https://rollcall.dawidolko.pl').href,
+  isBasedOn: ep.meta?.sourceUrl,
+  dateModified: ep.meta?.updatedAt,
+  inLanguage: locale,
 };
 ---
 
@@ -52,23 +54,81 @@ const labels = {
   title={t(locale, 'directory.epTitle')}
   description={t(locale, 'directory.epSubtitle')}
   pathname={localizedPath(locale, 'europarl')}
+  sections={sections}
+  extraJsonLd={[dataset]}
 >
-  <h1>{t(locale, 'directory.epTitle')}</h1>
-  <p class="lead">{t(locale, 'directory.epSubtitle')}</p>
-
-  <SourceBar
+  <PageHeader
     locale={locale}
-    source={ep.meta?.source}
-    sourceUrl={ep.meta?.sourceUrl}
-    updatedAt={ep.meta?.updatedAt}
+    title={t(locale, 'directory.epTitle')}
+    lead={t(locale, 'directory.epSubtitle')}
+    source={ep.meta}
   />
 
-  <MemberDirectory
-    client:load
-    items={items}
-    clubs={groups}
-    showStatusFilter={false}
-    showDistrict={false}
-    labels={labels}
+  <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
+    <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>
+    <div class="grid-4">
+      <div class="card">
+        <p class="stat-value">{ep.meta?.totalMembers ?? 0}</p>
+        <p class="stat-label">{t(locale, 'stats.epMembers')}</p>
+      </div>
+      <div class="card">
+        <p class="stat-value">{ep.groups.length}</p>
+        <p class="stat-label">{t(locale, 'stats.epGroups')}</p>
+      </div>
+      <div class="card">
+        <p class="stat-value">{ep.meta?.fetchedVotes ?? 0}</p>
+        <p class="stat-label">{t(locale, 'stats.epVotes')}</p>
+      </div>
+    </div>
+    <h3 class="gap-top">{t(locale, 'ep.groupsCaption')}</h3>
+    <div class="card">
+      <ShareBars
+        caption={t(locale, 'ep.groupsCaption')}
+        rows={ep.groups.map((group) => ({ label: group.id, count: group.membersCount }))}
+      />
+    </div>
+  </section>
+
+  <section id="directory" class="section" aria-labelledby="directory-heading">
+    <h2 id="directory-heading">{t(locale, 'page.directory')}</h2>
+    <MemberDirectory
+      client:load
+      items={items}
+      clubs={groups}
+      showStatusFilter={false}
+      showDistrict={false}
+      labels={memberDirectoryLabels(locale, t(locale, 'directory.epCaption'))}
+    />
+  </section>
+
+  <section
+    id="data-note"
+    class="section notice-box"
+    aria-labelledby="data-note-heading"
+    data-reveal
+  >
+    <h2 id="data-note-heading">{t(locale, 'page.dataNote')}</h2>
+    <p>{t(locale, 'directory.epNote', { votes: ep.meta?.fetchedVotes ?? 0 })}</p>
+  </section>
+
+  <NextSteps
+    locale={locale}
+    links={[
+      {
+        href: localizedPath(locale, 'europarl/votes'),
+        label: t(locale, 'nav.epVotes'),
+        hint: t(locale, 'next.epVotes'),
+      },
+      {
+        href: localizedPath(locale, 'sejm'),
+        label: t(locale, 'nav.sejm'),
+        hint: t(locale, 'next.sejm'),
+      },
+      {
+        href: localizedPath(locale, 'sources'),
+        label: t(locale, 'nav.sources'),
+        hint: t(locale, 'next.sources'),
+      },
+    ]}
   />
 </BaseLayout>

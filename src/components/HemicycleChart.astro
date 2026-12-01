@@ -16,7 +16,7 @@ const seats = buildHemicycle(clubs, 10);
 const totalSeats = clubs.reduce((sum, club) => sum + club.membersCount, 0);
 ---
 
-<section class="section" aria-labelledby="hemicycle-heading">
+<section aria-labelledby="hemicycle-heading">
   <h2 id="hemicycle-heading">{t(locale, 'hemicycle.title')}</h2>
   <p class="muted">{t(locale, 'hemicycle.subtitle')}</p>
 
@@ -35,6 +35,14 @@ const totalSeats = clubs.reduce((sum, club) => sum + club.membersCount, 0);
             </circle>
           ))}
         </svg>
+        <ul class="legend">
+          {clubs.map((club, index) => (
+            <li>
+              <span class={`swatch seat-bg-${index % 12}`} />
+              {club.id} ({club.membersCount})
+            </li>
+          ))}
+        </ul>
       </div>
     )
   }

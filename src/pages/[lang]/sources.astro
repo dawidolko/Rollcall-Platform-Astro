@@ -1,0 +1,120 @@
+---
+/*
+ * Sources page (/pl/sources/ and /en/sources/): the official data sources with their terms and
+ * last update, plus the visible image credits read from public/credits.json.
+ */
+import NextSteps from '../../components/NextSteps.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import credits from '../../../public/credits.json';
+import { loadEpData, loadSejmData } from '../../lib/data';
+import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const sejm = loadSejmData();
+const ep = loadEpData();
+const sections = [
+  { id: 'data', label: t(locale, 'sources.dataTitle') },
+  { id: 'refresh', label: t(locale, 'sources.refreshTitle') },
+  { id: 'image-credits', label: t(locale, 'sources.creditsTitle') },
+];
+const rows = [
+  { name: t(locale, 'status.sejmName'), meta: sejm.meta, terms: t(locale, 'sources.sejmTerms') },
+  { name: t(locale, 'status.epName'), meta: ep.meta, terms: t(locale, 'sources.epTerms') },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'sources.title')}
+  description={t(locale, 'sources.lead')}
+  pathname={localizedPath(locale, 'sources')}
+  sections={sections}
+>
+  <PageHeader locale={locale} title={t(locale, 'sources.title')} lead={t(locale, 'sources.lead')} />
+
+  <section id="data" class="section" aria-labelledby="data-heading" data-reveal>
+    <h2 id="data-heading">{t(locale, 'sources.dataTitle')}</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>{t(locale, 'sources.dataTitle')}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'sources.colSource')}</th>
+            <th scope="col">{t(locale, 'sources.colTerms')}</th>
+            <th scope="col">{t(locale, 'sources.colUpdated')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <td>
+                  {row.meta?.sourceUrl ? (
+                    <a href={row.meta.sourceUrl} rel="noopener noreferrer" target="_blank">
+                      {row.name}
+                    </a>
+                  ) : (
+                    row.name
+                  )}
+                </td>
+                <td>{row.terms}</td>
+                <td>
+                  {row.meta?.updatedAt
+                    ? formatIsoDate(row.meta.updatedAt, locale)
+                    : t(locale, 'source.notConnected')}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="refresh" class="section" aria-labelledby="refresh-heading" data-reveal>
+    <h2 id="refresh-heading">{t(locale, 'sources.refreshTitle')}</h2>
+    <p>{t(locale, 'sources.refreshBody')}</p>
+  </section>
+
+  <section id="image-credits" class="section" aria-labelledby="credits-heading" data-reveal>
+    <h2 id="credits-heading">{t(locale, 'sources.creditsTitle')}</h2>
+    <ul class="credit-list">
+      {
+        credits.map((credit) => (
+          <li>
+            <a href={credit.sourceUrl} rel="noopener noreferrer" target="_blank">
+              {credit.title}
+            </a>
+            — {credit.author}, {credit.license}. {credit.usedFor}.
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <NextSteps
+    locale={locale}
+    links={[
+      {
+        href: localizedPath(locale, 'about'),
+        label: t(locale, 'nav.about'),
+        hint: t(locale, 'next.about'),
+      },
+      {
+        href: localizedPath(locale, 'accessibility'),
+        label: t(locale, 'nav.accessibility'),
+        hint: t(locale, 'next.accessibility'),
+      },
+      {
+        href: localizedPath(locale, 'sejm/votes'),
+        label: t(locale, 'nav.votes'),
+        hint: t(locale, 'next.sejmVotes'),
+      },
+    ]}
+  />
+</BaseLayout>

@@ -3,7 +3,8 @@
  * On-demand Vue 3 island that fetches the compact per-sitting or per-meeting JSON file
  * and renders a searchable table of individual member votes for a single roll-call vote.
  */
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import Pager, { type PagerLabels } from './Pager.vue';
 
 export interface BallotLoaderLabels {
   loadButton: string;
@@ -18,6 +19,10 @@ export interface BallotLoaderLabels {
   valueNo: string;
   valueAbstain: string;
   valueAbsent: string;
+  filterBallotLabel: string;
+  filterBallotAll: string;
+  tableCaption: string;
+  pager: PagerLabels;
 }
 
 const props = defineProps<{
@@ -31,6 +36,9 @@ type BallotTuple = [string | number, string, string, string];
 const state = ref<'idle' | 'loading' | 'loaded' | 'error'>('idle');
 const rows = ref<BallotTuple[]>([]);
 const query = ref('');
+const ballotFilter = ref('');
+const page = ref(1);
+const size = ref(25);
 
 async function loadBallots() {
   state.value = 'loading';
@@ -49,10 +57,21 @@ async function loadBallots() {
 
 const filtered = computed(() => {
   const needle = query.value.trim().toLowerCase();
-  if (!needle) return rows.value;
-  return rows.value.filter(
-    ([, name, club]) => name.toLowerCase().includes(needle) || club.toLowerCase().includes(needle),
-  );
+  return rows.value.filter(([, name, club, ballot]) => {
+    if (ballotFilter.value && ballot !== ballotFilter.value) return false;
+    if (!needle) return true;
+    return name.toLowerCase().includes(needle) || club.toLowerCase().includes(needle);
+  });
+});
+
+const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / size.value)));
+const visible = computed(() => {
+  const start = (Math.min(page.value, pageCount.value) - 1) * size.value;
+  return filtered.value.slice(start, start + size.value);
+});
+
+watch([query, ballotFilter], () => {
+  page.value = 1;
 });
 
 function voteLabel(code: string): string {
@@ -89,9 +108,24 @@ function pillClass(code: string): string {
             autocomplete="off"
           />
         </div>
+        <div class="field">
+          <label for="ballot-type">{{ labels.filterBallotLabel }}</label>
+          <select id="ballot-type" v-model="ballotFilter">
+            <option value="">{{ labels.filterBallotAll }}</option>
+            <option value="YES">{{ labels.valueYes }}</option>
+            <option value="NO">{{ labels.valueNo }}</option>
+            <option value="ABSTAIN">{{ labels.valueAbstain }}</option>
+            <option value="ABSENT">{{ labels.valueAbsent }}</option>
+          </select>
+        </div>
       </div>
       <div class="table-scroll">
         <table>
+          <caption>
+            {{
+              labels.tableCaption
+            }}
+          </caption>
           <thead>
             <tr>
               <th scope="col">{{ labels.colMember }}</th>
@@ -100,7 +134,7 @@ function pillClass(code: string): string {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="row in filtered" :key="String(row[0])">
+            <tr v-for="row in visible" :key="String(row[0])">
               <td>{{ row[1] }}</td>
               <td>{{ row[2] }}</td>
               <td>
@@ -110,6 +144,17 @@ function pillClass(code: string): string {
           </tbody>
         </table>
       </div>
+      <Pager
+        :total="filtered.length"
+        :page="Math.min(page, pageCount)"
+        :size="size"
+        :labels="labels.pager"
+        @update:page="page = $event"
+        @update:size="
+          size = $event;
+          page = 1;
+        "
+      />
     </div>
   </div>
 </template>

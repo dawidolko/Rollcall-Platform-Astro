@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (2026-12-02)
+
+- Review of the first build: removed per-member percentage columns and any ordering by statistics (counts only, alphabetical lists), labelled that MEP groups are current, rebuilt the refresh workflow so a data commit triggers a new deployment, removed the unused Pagefind step, replaced the SVG share image with a real 1200x630 PNG.
+- New home page: photographic hero (Sejm chamber, public domain, AVIF/WebP/JPEG at three widths, preloaded), live tiles with sparklines, latest vote, chamber composition, latest votes with result bars, how it works, data source status, FAQ, support card and closing call to action.
+- Inner pages: section sidebar with scroll-spy and a collapsible mobile bar, page headers with source and date, next-steps strip, paginated member, vote and ballot lists with state in the URL, sortable member table, votes-per-day chart with a table alternative.
+- New pages: About (method and limits), Sources (data terms and image credits), Accessibility.
+- Accessible mobile menu (Escape, focus trap, focus return), icon theme toggle, richer footer with back to top, motion under `prefers-reduced-motion` (reveal, count-up, view transitions).
+- Security: Content-Security-Policy meta tag with script and style hashes added at build, referrer policy, safe-href checks for external record links, Astro 7 / Vitest 5 / sharp updates (npm audit: 0 vulnerabilities).
+- Tests: axe on every page type in both themes and languages, overflow at 320 to 1440 px, CSP violations, pagination, menu, scroll-spy, reduced motion and an internal link crawl; helper and language-key usage unit tests.
+
 ## 0.2.0 (2026-12-01)
 
 - Added official data fetch jobs for the Polish Sejm Term 10 API (`scripts/fetch/sejm.mjs`) and the European Parliament Open Data Portal (`scripts/fetch/europarl.mjs`) with shape validation and pure voting statistics (`scripts/fetch/lib/stats.mjs`).

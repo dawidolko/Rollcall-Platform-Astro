@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-data
@@ -39,4 +40,7 @@ jobs:
             git add data public/data
             git commit -m "chore(data): refresh Sejm and European Parliament snapshots"
             git push
+            gh workflow run deploy.yml --ref main
           fi
+        env:
+          GH_TOKEN: ${{ github.token }}

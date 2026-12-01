@@ -1,0 +1,176 @@
+---
+/*
+ * Shared body of a Sejm or European Parliament roll-call vote page: result tiles with a
+ * proportional bar, breakdown by club or group, on-demand paginated member ballot list and
+ * the link to the official record.
+ */
+import BallotLoader from './BallotLoader.vue';
+import NextSteps from './NextSteps.astro';
+import PageHeader from './PageHeader.astro';
+import ResultBar from './ResultBar.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { ClubBreakdownRow } from '../lib/data';
+import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
+import { ballotLabels } from '../lib/labels';
+
+interface Props {
+  locale: Locale;
+  parliament: 'sejm' | 'europarl';
+  id: string;
+  topic: string;
+  subtitle?: string;
+  date: string;
+  metaLine: string;
+  tiles: Array<{ value: number; label: string }>;
+  bar: { yes: number; no: number; abstain: number };
+  notice?: string;
+  officialUrl: string | null;
+  officialLabel: string;
+  byClub: ClubBreakdownRow[];
+  ballotsUrl: string;
+  meta: { source?: string; sourceUrl?: string; updatedAt?: string } | null;
+}
+
+const {
+  locale,
+  parliament,
+  id,
+  topic,
+  subtitle,
+  date,
+  metaLine,
+  tiles,
+  bar,
+  notice,
+  officialUrl,
+  officialLabel,
+  byClub,
+  ballotsUrl,
+  meta,
+} = Astro.props;
+const isSejm = parliament === 'sejm';
+const sections = [
+  { id: 'result', label: t(locale, 'vote.resultNav') },
+  { id: 'by-club', label: t(locale, 'vote.byClubTitle') },
+  { id: 'roll-call', label: t(locale, 'vote.ballotsTitle') },
+  { id: 'official', label: t(locale, 'vote.officialNav') },
+];
+
+function majorityLabel(code: string | null) {
+  if (code === 'YES') return t(locale, 'vote.valueYes');
+  if (code === 'NO') return t(locale, 'vote.valueNo');
+  if (code === 'ABSTAIN') return t(locale, 'vote.valueAbstain');
+  return t(locale, 'vote.valueTie');
+}
+const listHref = localizedPath(locale, `${parliament}/votes`);
+---
+
+<BaseLayout
+  locale={locale}
+  title={topic}
+  description={`${topic} — ${metaLine}`}
+  pathname={localizedPath(locale, `${parliament}/votes/${id}`)}
+  sections={sections}
+>
+  <PageHeader
+    locale={locale}
+    title={topic}
+    lead={subtitle}
+    eyebrow={`${formatIsoDate(date, locale)} · ${metaLine}`}
+    crumb={{ href: listHref, label: t(locale, isSejm ? 'nav.votes' : 'nav.epVotes') }}
+    source={meta}
+  />
+
+  <section id="result" class="section" aria-labelledby="result-heading" data-reveal>
+    <h2 id="result-heading">{t(locale, 'vote.resultNav')}</h2>
+    {notice && <p class="notice-box">{notice}</p>}
+    <ResultBar yes={bar.yes} no={bar.no} abstain={bar.abstain} />
+    <div class="grid-4">
+      {
+        tiles.map((tile) => (
+          <div class="card">
+            <p class="stat-value">{tile.value}</p>
+            <p class="stat-label">{tile.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="by-club" class="section" aria-labelledby="by-club-heading" data-reveal>
+    <h2 id="by-club-heading">{t(locale, 'vote.byClubTitle')}</h2>
+    <p class="muted">{t(locale, isSejm ? 'vote.byClubNote' : 'vote.byGroupNoteEp')}</p>
+    <div class="table-scroll">
+      <table>
+        <caption>{t(locale, 'vote.byClubTitle')}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'vote.colClub')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.yes')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.no')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.abstain')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.absent')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.total')}</th>
+            <th scope="col">{t(locale, 'vote.majority')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            byClub.map((row) => (
+              <tr>
+                <td>{row.club}</td>
+                <td class="num">{row.yes}</td>
+                <td class="num">{row.no}</td>
+                <td class="num">{row.abstain}</td>
+                <td class="num">{row.absent}</td>
+                <td class="num">{row.total}</td>
+                <td>{majorityLabel(row.majority)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="roll-call" class="section" aria-labelledby="ballots-heading">
+    <h2 id="ballots-heading">{t(locale, 'vote.ballotsTitle')}</h2>
+    <BallotLoader client:load dataUrl={ballotsUrl} voteId={id} labels={ballotLabels(locale)} />
+  </section>
+
+  <section id="official" class="section card" aria-labelledby="official-heading" data-reveal>
+    <h2 id="official-heading">{t(locale, 'vote.officialNav')}</h2>
+    {
+      officialUrl ? (
+        <p>
+          <a class="btn-secondary" href={officialUrl} rel="noopener noreferrer" target="_blank">
+            {officialLabel} ↗
+          </a>
+        </p>
+      ) : (
+        <p class="muted">{t(locale, 'vote.noOfficialLink')}</p>
+      )
+    }
+  </section>
+
+  <NextSteps
+    locale={locale}
+    links={[
+      {
+        href: listHref,
+        label: t(locale, isSejm ? 'nav.votes' : 'nav.epVotes'),
+        hint: t(locale, 'next.backToList'),
+      },
+      {
+        href: localizedPath(locale, isSejm ? 'sejm' : 'europarl'),
+        label: t(locale, isSejm ? 'nav.sejm' : 'nav.europarl'),
+        hint: t(locale, isSejm ? 'next.sejm' : 'next.ep'),
+      },
+      {
+        href: localizedPath(locale, 'about'),
+        label: t(locale, 'nav.about'),
+        hint: t(locale, 'next.about'),
+      },
+    ]}
+  />
+</BaseLayout>

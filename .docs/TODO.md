@@ -2,9 +2,11 @@
 
 Work list for any coding agent or person. Read `AGENTS.md`, the README, [architecture](architecture.md), [data sources](data-sources.md) and [roadmap](roadmap.md) first. Tick a task only after its check passes.
 
-## State (2026-12-01)
+## State (2026-12-02, v0.3.0)
 
-Data jobs, real snapshots (499 Sejm MPs, 12 clubs, 160 Sejm votes across proceedings 68–69; 53 Polish MEPs, 7 groups, 274 EP roll-call votes across 4 November 2026 plenary meetings), bilingual Astro 5 + Vue 3 screens, Pagefind search index, accessibility panel (`public/a11y/`), SEO endpoints (`robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`), README banner and screenshots, GitHub Actions workflows, unit tests and Playwright + axe WCAG 2.2 AA tests are implemented and passing. Live on `https://rollcall.dawidolko.pl` via GitHub Pages with HTTPS enforced. Remaining: optional `PATRONITE_URL` from the owner and `v0.2.0` release tag.
+Reviewed and reworked after the first build: neutral counts only, photographic hero (public-domain Sejm chamber), section sidebar with scroll-spy, paginated lists with URL state, English slugs under `/pl` and `/en`, new About, Sources and Accessibility pages, CSP meta tag, axe, overflow, CSP and crawl tests, Astro 7 with 0 audit findings. Live on `https://rollcall.dawidolko.pl` with HTTPS. Waiting for the owner: `PATRONITE_URL`.
+
+Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the portal offers it, a site search.
 
 ## Rules
 

@@ -13,7 +13,7 @@ import {
 } from './lib/stats.mjs';
 
 const BASE_URL = 'https://api.sejm.gov.pl/sejm/term10';
-const USER_AGENT = 'Rollcall/0.2 (+https://rollcall.dawidolko.pl)';
+const USER_AGENT = 'Rollcall/1.0 (+https://github.com/dawidolko/Rollcall-Platform-Astro)';
 const CONCURRENCY = 6;
 const SITTINGS_TO_FETCH = Number(process.env.SEJM_SITTINGS ?? '2');
 const MAX_VOTES_PER_SITTING = Number(process.env.SEJM_MAX_VOTES_PER_SITTING ?? '150');

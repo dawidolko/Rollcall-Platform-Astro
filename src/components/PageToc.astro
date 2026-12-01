@@ -1,0 +1,46 @@
+---
+/*
+ * Section sidebar: a sticky "On this page" list on desktop and a collapsible bar on mobile.
+ * The shell script highlights the current section (scroll-spy) with aria-current="location".
+ */
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  sections: Array<{ id: string; label: string }>;
+}
+
+const { locale, sections } = Astro.props;
+---
+
+<aside class="toc" aria-label={t(locale, 'toc.title')}>
+  <details id="toc-mobile" class="toc-mobile">
+    <summary>
+      <span>{t(locale, 'toc.title')}:</span>
+      <strong id="toc-current">{sections[0]?.label}</strong>
+    </summary>
+    <ul class="toc-list">
+      {
+        sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+  <div class="toc-desktop">
+    <p class="toc-heading">{t(locale, 'toc.title')}</p>
+    <ul class="toc-list">
+      {
+        sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`} data-toc-link>
+              {section.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</aside>

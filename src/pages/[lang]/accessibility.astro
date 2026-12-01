@@ -1,0 +1,84 @@
+---
+/*
+ * Accessibility statement (/pl/accessibility/ and /en/accessibility/): the WCAG 2.2 AA target,
+ * how it is checked, the optional reading panel and how to report a problem.
+ */
+import NextSteps from '../../components/NextSteps.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GITHUB_REPO_URL } from '../../lib/support';
+import { LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const sections = [
+  { id: 'target', label: t(locale, 'a11y.targetTitle') },
+  { id: 'checks', label: t(locale, 'a11y.checksTitle') },
+  { id: 'panel', label: t(locale, 'a11y.panelTitle') },
+  { id: 'report', label: t(locale, 'a11y.reportTitle') },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'a11y.title')}
+  description={t(locale, 'a11y.lead')}
+  pathname={localizedPath(locale, 'accessibility')}
+  sections={sections}
+>
+  <PageHeader locale={locale} title={t(locale, 'a11y.title')} lead={t(locale, 'a11y.lead')} />
+
+  <section id="target" class="section" aria-labelledby="target-heading" data-reveal>
+    <h2 id="target-heading">{t(locale, 'a11y.targetTitle')}</h2>
+    <p>{t(locale, 'a11y.targetBody')}</p>
+  </section>
+
+  <section id="checks" class="section" aria-labelledby="checks-heading" data-reveal>
+    <h2 id="checks-heading">{t(locale, 'a11y.checksTitle')}</h2>
+    <ul class="credit-list">
+      <li>{t(locale, 'a11y.check1')}</li>
+      <li>{t(locale, 'a11y.check2')}</li>
+      <li>{t(locale, 'a11y.check3')}</li>
+      <li>{t(locale, 'a11y.check4')}</li>
+    </ul>
+  </section>
+
+  <section id="panel" class="section" aria-labelledby="panel-heading" data-reveal>
+    <h2 id="panel-heading">{t(locale, 'a11y.panelTitle')}</h2>
+    <p>{t(locale, 'a11y.panelBody')}</p>
+  </section>
+
+  <section id="report" class="section" aria-labelledby="report-heading" data-reveal>
+    <h2 id="report-heading">{t(locale, 'a11y.reportTitle')}</h2>
+    <p>
+      {t(locale, 'a11y.reportBody')}
+      <a href={`${GITHUB_REPO_URL}/issues`} rel="noopener noreferrer" target="_blank"
+        >GitHub Issues ↗</a
+      >
+    </p>
+  </section>
+
+  <NextSteps
+    locale={locale}
+    links={[
+      {
+        href: localizedPath(locale, 'about'),
+        label: t(locale, 'nav.about'),
+        hint: t(locale, 'next.about'),
+      },
+      {
+        href: localizedPath(locale, 'sources'),
+        label: t(locale, 'nav.sources'),
+        hint: t(locale, 'next.sources'),
+      },
+      {
+        href: localizedPath(locale, 'sejm'),
+        label: t(locale, 'nav.sejm'),
+        hint: t(locale, 'next.sejm'),
+      },
+    ]}
+  />
+</BaseLayout>

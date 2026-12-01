@@ -1,0 +1,34 @@
+---
+/*
+ * Horizontal share bars (one row per club or group) with the exact seat count printed in
+ * text; the drawing is decorative and the numbers carry the information.
+ */
+interface Props {
+  rows: Array<{ label: string; count: number }>;
+  caption: string;
+}
+
+const { rows, caption } = Astro.props;
+const max = Math.max(1, ...rows.map((row) => row.count));
+---
+
+<ul class="share-bars" aria-label={caption}>
+  {
+    rows.map((row) => (
+      <li>
+        <span class="share-label">{row.label}</span>
+        <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="100" height="8" class="share-track" />
+          <rect
+            x="0"
+            y="0"
+            width={((row.count / max) * 100).toFixed(1)}
+            height="8"
+            class="share-fill"
+          />
+        </svg>
+        <span class="share-count">{row.count}</span>
+      </li>
+    ))
+  }
+</ul>

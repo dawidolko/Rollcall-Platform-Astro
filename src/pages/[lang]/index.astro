@@ -1,12 +1,14 @@
 ---
 /*
- * Bilingual home page (/pl/ and /en/) showing chamber metrics, the neutral Sejm hemicycle,
- * recent roll-call votes from both parliaments, neutrality statement and Support section.
+ * Bilingual home page (/pl/ and /en/): photographic hero with live tiles, chamber composition,
+ * latest votes from both parliaments, how it works, data source status, FAQ, support card
+ * and closing call to action.
  */
 import HemicycleChart from '../../components/HemicycleChart.astro';
-import SourceBar from '../../components/SourceBar.astro';
+import ResultBar from '../../components/ResultBar.astro';
+import Hero from '../../components/Hero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { loadEpData, loadSejmData } from '../../lib/data';
+import { isStale, loadEpData, loadSejmData } from '../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
 import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
 
@@ -19,6 +21,38 @@ const sejm = loadSejmData();
 const ep = loadEpData();
 const recentSejmVotes = sejm.votes.slice(0, 5);
 const recentEpVotes = ep.votes.slice(0, 5);
+const sections = [
+  { id: 'chamber', label: t(locale, 'home.chamberNav') },
+  { id: 'latest', label: t(locale, 'recentVotes.title') },
+  { id: 'how', label: t(locale, 'how.title') },
+  { id: 'status', label: t(locale, 'status.title') },
+  { id: 'faq', label: t(locale, 'faq.title') },
+  { id: 'support', label: t(locale, 'support.title') },
+];
+const faq = [1, 2, 3, 4].map((n) => ({
+  q: t(locale, `faq.q${n}` as 'faq.q1'),
+  a: t(locale, `faq.a${n}` as 'faq.a1'),
+}));
+const statusRows = [
+  {
+    name: t(locale, 'status.sejmName'),
+    url: sejm.meta?.sourceUrl,
+    updated: sejm.meta?.updatedAt,
+    detail: t(locale, 'status.sejmDetail', {
+      members: sejm.meta?.totalMembers ?? 0,
+      votes: sejm.meta?.fetchedVotes ?? 0,
+    }),
+  },
+  {
+    name: t(locale, 'status.epName'),
+    url: ep.meta?.sourceUrl,
+    updated: ep.meta?.updatedAt,
+    detail: t(locale, 'status.epDetail', {
+      members: ep.meta?.totalMembers ?? 0,
+      votes: ep.meta?.fetchedVotes ?? 0,
+    }),
+  },
+];
 ---
 
 <BaseLayout
@@ -26,52 +60,24 @@ const recentEpVotes = ep.votes.slice(0, 5);
   title={t(locale, 'app.name')}
   description={t(locale, 'app.description')}
   pathname={localizedPath(locale)}
+  sections={sections}
+  heroPreload
 >
-  <section class="hero">
-    <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
-    <h1>{t(locale, 'hero.title')}</h1>
-    <p class="lead">{t(locale, 'hero.lead')}</p>
-    <div class="cta-row">
-      <a class="btn" href={localizedPath(locale, 'sejm')}>{t(locale, 'hero.ctaSejm')}</a>
-      <a class="btn-secondary" href={localizedPath(locale, 'europarl')}>{t(locale, 'hero.ctaEp')}</a
-      >
-      <a class="btn-secondary" href={localizedPath(locale, 'sejm/votes')}>
-        {t(locale, 'hero.ctaVotes')}
-      </a>
-    </div>
-  </section>
-
-  <section class="section" aria-label={t(locale, 'app.status')}>
-    <div class="grid-4">
-      <div class="card">
-        <p class="stat-value">{sejm.meta?.totalMembers ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.sejmMembers')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{sejm.meta?.fetchedVotes ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.sejmVotes')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{ep.meta?.totalMembers ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.epMembers')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{ep.meta?.fetchedVotes ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.epVotes')}</p>
-      </div>
-    </div>
-  </section>
-
-  <SourceBar
+  <Hero
+    slot="hero"
     locale={locale}
-    source={sejm.meta?.source}
-    sourceUrl={sejm.meta?.sourceUrl}
-    updatedAt={sejm.meta?.updatedAt}
+    sejmMeta={sejm.meta}
+    epMeta={ep.meta}
+    sejmVotes={sejm.votes}
+    epVotes={ep.votes}
+    epGroups={ep.groups.length}
   />
 
-  <HemicycleChart locale={locale} clubs={sejm.clubs} />
+  <div id="chamber" class="section" data-reveal>
+    <HemicycleChart locale={locale} clubs={sejm.clubs} />
+  </div>
 
-  <section class="section" aria-labelledby="recent-votes-heading">
+  <section id="latest" class="section" aria-labelledby="recent-votes-heading" data-reveal>
     <h2 id="recent-votes-heading">{t(locale, 'recentVotes.title')}</h2>
     <p class="muted">{t(locale, 'recentVotes.subtitle')}</p>
 
@@ -89,6 +95,7 @@ const recentEpVotes = ep.votes.slice(0, 5);
                 <p class="vote-item-title">
                   <a href={localizedPath(locale, `sejm/votes/${vote.id}`)}>{vote.topic}</a>
                 </p>
+                <ResultBar yes={vote.yes} no={vote.no} abstain={vote.abstain} />
                 <div class="vote-counts">
                   <span class="pill pill-yes">
                     {t(locale, 'vote.yes')}: {vote.yes}
@@ -104,7 +111,7 @@ const recentEpVotes = ep.votes.slice(0, 5);
             ))
           }
         </ul>
-        <p style="margin-top: 0.9rem;">
+        <p>
           <a href={localizedPath(locale, 'sejm/votes')}>{t(locale, 'recentVotes.allSejm')} →</a>
         </p>
       </div>
@@ -124,6 +131,7 @@ const recentEpVotes = ep.votes.slice(0, 5);
                     {locale === 'pl' ? vote.topicPl : vote.topicEn}
                   </a>
                 </p>
+                <ResultBar yes={vote.yes} no={vote.no} abstain={vote.abstain} />
                 <div class="vote-counts">
                   <span class="pill pill-yes">
                     {t(locale, 'vote.yes')}: {vote.yes}
@@ -139,21 +147,90 @@ const recentEpVotes = ep.votes.slice(0, 5);
             ))
           }
         </ul>
-        <p style="margin-top: 0.9rem;">
+        <p>
           <a href={localizedPath(locale, 'europarl/votes')}>{t(locale, 'recentVotes.allEp')} →</a>
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="neutrality-heading">
+  <section id="how" class="section band" aria-labelledby="how-heading" data-reveal>
+    <h2 id="how-heading">{t(locale, 'how.title')}</h2>
+    <ol class="steps">
+      <li>
+        <h3>{t(locale, 'how.s1Title')}</h3>
+        <p>{t(locale, 'how.s1Body')}</p>
+      </li>
+      <li>
+        <h3>{t(locale, 'how.s2Title')}</h3>
+        <p>{t(locale, 'how.s2Body')}</p>
+      </li>
+      <li>
+        <h3>{t(locale, 'how.s3Title')}</h3>
+        <p>{t(locale, 'how.s3Body')}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="status" class="section" aria-labelledby="status-heading" data-reveal>
+    <h2 id="status-heading">{t(locale, 'status.title')}</h2>
+    <p class="muted">{t(locale, 'status.subtitle')}</p>
+    <div class="status-grid">
+      {
+        statusRows.map((row) => (
+          <article class="card status-card">
+            <h3>{row.name}</h3>
+            <p class="muted flush">{row.detail}</p>
+            <dl>
+              <dt>{t(locale, 'status.lastUpdate')}</dt>
+              <dd>
+                {row.updated
+                  ? formatIsoDate(row.updated, locale)
+                  : t(locale, 'source.notConnected')}
+              </dd>
+              <dt>{t(locale, 'status.state')}</dt>
+              <dd>
+                {isStale(row.updated) ? t(locale, 'source.stale') : t(locale, 'status.fresh')}
+              </dd>
+              <dt>{t(locale, 'status.refresh')}</dt>
+              <dd>{t(locale, 'status.daily')}</dd>
+            </dl>
+            {row.url && (
+              <p>
+                <a href={row.url} rel="noopener noreferrer" target="_blank">
+                  {t(locale, 'status.openSource')} ↗
+                </a>
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+    <p>
+      <a href={localizedPath(locale, 'sources')}>{t(locale, 'status.allSources')} →</a>
+    </p>
+  </section>
+
+  <section id="faq" class="section faq" aria-labelledby="faq-heading" data-reveal>
+    <h2 id="faq-heading">{t(locale, 'faq.title')}</h2>
+    {
+      faq.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </section>
+
+  <section class="section" aria-labelledby="neutrality-heading" data-reveal>
     <div class="notice-box">
       <h2 id="neutrality-heading">{t(locale, 'neutrality.title')}</h2>
-      <p style="margin: 0;">{t(locale, 'neutrality.body')}</p>
+      <p>{t(locale, 'neutrality.body')}</p>
     </div>
   </section>
 
-  <section id="support" class="section card" aria-labelledby="support-heading">
+  <section id="support" class="section card" aria-labelledby="support-heading" data-reveal>
     <h2 id="support-heading">{t(locale, 'support.title')}</h2>
     <p class="muted">{t(locale, 'support.body')}</p>
     <div class="cta-row">
@@ -168,5 +245,13 @@ const recentEpVotes = ep.votes.slice(0, 5);
         )
       }
     </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-heading" data-reveal>
+    <div>
+      <h2 id="cta-heading">{t(locale, 'cta.title')}</h2>
+      <p>{t(locale, 'cta.body')}</p>
+    </div>
+    <a class="btn" href={localizedPath(locale, 'sejm')}>{t(locale, 'hero.ctaSejm')}</a>
   </section>
 </BaseLayout>

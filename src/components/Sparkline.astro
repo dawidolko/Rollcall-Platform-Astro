@@ -1,0 +1,36 @@
+---
+/*
+ * Tiny decorative SVG sparkline drawn from a list of numbers; the numbers themselves are
+ * always printed next to it, so the drawing is hidden from assistive technology.
+ */
+interface Props {
+  values: number[];
+}
+
+const { values } = Astro.props;
+const width = 120;
+const height = 32;
+const max = Math.max(1, ...values);
+const step = values.length > 1 ? width / (values.length - 1) : width;
+const points = values
+  .map(
+    (value, index) =>
+      `${(index * step).toFixed(1)},${(height - 3 - (value / max) * (height - 6)).toFixed(1)}`,
+  )
+  .join(' ');
+---
+
+{
+  values.length > 1 && (
+    <svg class="sparkline" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+      <polyline
+        points={points}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+    </svg>
+  )
+}

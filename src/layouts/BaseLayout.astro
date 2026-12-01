@@ -1,10 +1,12 @@
 ---
 /*
- * Root page layout for Rollcall: provides bilingual SEO metadata (canonical, hreflang,
- * Open Graph, Twitter, JSON-LD), skip link, light/dark theme toggle, accessibility panel,
- * navigation landmarks, and footer with GitHub Sponsors and conditional Patronite links.
+ * Root page layout for Rollcall: bilingual SEO metadata (canonical, hreflang, Open Graph,
+ * Twitter, JSON-LD), skip link, header with accessible mobile menu, optional hero slot,
+ * optional section sidebar with scroll-spy, footer with support links and back-to-top.
+ * The Content-Security-Policy meta tag is added to the built HTML by scripts/add-csp.mjs.
  */
 import '../styles/global.css';
+import PageToc from '../components/PageToc.astro';
 import {
   alternateLocale,
   localizedPath,
@@ -14,6 +16,7 @@ import {
   type Locale,
 } from '../lib/i18n';
 import {
+  AUTHOR_URL,
   GITHUB_REPO_URL,
   GITHUB_SPONSORS_URL,
   PATRONITE_URL,
@@ -26,9 +29,21 @@ interface Props {
   description?: string;
   pathname: string;
   noindex?: boolean;
+  heroPreload?: boolean;
+  sections?: Array<{ id: string; label: string }>;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
-const { locale, title, description, pathname, noindex = false } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  pathname,
+  noindex = false,
+  heroPreload = false,
+  sections = [],
+  extraJsonLd = [],
+} = Astro.props;
 const pageDescription = description ?? t(locale, 'app.description');
 const fullTitle =
   title === t(locale, 'app.name')
@@ -37,31 +52,38 @@ const fullTitle =
 const canonicalUrl = new URL(pathname, SITE_URL).href;
 const plUrl = new URL(switchLocalePath(pathname, 'pl'), SITE_URL).href;
 const enUrl = new URL(switchLocalePath(pathname, 'en'), SITE_URL).href;
-const ogImageUrl = new URL('/og-image.svg', SITE_URL).href;
+const ogImageUrl = new URL('/og-default.png', SITE_URL).href;
 const altLang = alternateLocale(locale);
 const altHref = switchLocalePath(pathname, altLang);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: t(locale, 'app.name'),
-  url: SITE_URL,
-  inLanguage: locale,
-  description: pageDescription,
-  publisher: {
-    '@type': 'Person',
-    name: 'Dawid Olko',
-    url: 'https://dawidolko.pl',
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: t(locale, 'app.name'),
+    url: SITE_URL,
+    inLanguage: locale,
+    description: t(locale, 'app.description'),
+    publisher: { '@type': 'Person', name: 'Dawid Olko', url: AUTHOR_URL },
   },
-};
+  ...extraJsonLd,
+];
 
 const navItems = [
   { href: localizedPath(locale), label: t(locale, 'nav.home') },
   { href: localizedPath(locale, 'sejm'), label: t(locale, 'nav.sejm') },
   { href: localizedPath(locale, 'europarl'), label: t(locale, 'nav.europarl') },
   { href: localizedPath(locale, 'sejm/votes'), label: t(locale, 'nav.votes') },
-  { href: `${localizedPath(locale)}#support`, label: t(locale, 'nav.support') },
+  { href: localizedPath(locale, 'about'), label: t(locale, 'nav.about') },
 ];
+const votesHref = localizedPath(locale, 'sejm/votes');
+const sejmHref = localizedPath(locale, 'sejm');
+const isCurrent = (href: string) => {
+  if (href === localizedPath(locale)) return pathname === href;
+  if (href === votesHref) return pathname.startsWith(votesHref);
+  if (href === sejmHref) return pathname.startsWith(sejmHref) && !pathname.startsWith(votesHref);
+  return pathname.startsWith(href);
+};
 ---
 
 <!doctype html>
@@ -71,13 +93,18 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="pl" href={plUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={plUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta property="og:site_name" content={t(locale, 'app.name')} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -85,84 +112,59 @@ const navItems = [
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t(locale, 'app.ogAlt')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {
+      heroPreload && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imagesrcset="/images/sejm-hall-640.avif 640w, /images/sejm-hall-1024.avif 1024w, /images/sejm-hall-1600.avif 1600w"
+          imagesizes="100vw"
+          fetchpriority="high"
+        />
+      )
+    }
     <link rel="stylesheet" href="/a11y/a11y-panel.css" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {jsonLd.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
     <script is:inline>
       (function () {
-        var saved = localStorage.getItem('rollcall-theme');
-        var preferred =
-          saved ||
-          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light');
-        document.documentElement.setAttribute(
+        var root = document.documentElement;
+        root.classList.add('js');
+        var saved = null;
+        try {
+          saved = localStorage.getItem('rollcall-theme');
+        } catch (e) {
+          saved = null;
+        }
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute(
           'data-theme',
-          preferred === 'dark' ? 'dark' : 'light',
+          (saved || (dark ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light',
         );
       })();
     </script>
   </head>
-  <body id="top">
+  <body id="top" tabindex="-1">
     <a class="skip-link" href="#main">{t(locale, 'nav.skip')}</a>
 
     <header class="site-header">
-      <div class="container">
-        <div class="header-inner">
-          <a class="brand" href={localizedPath(locale)}>
-            <img src="/favicon.svg" alt="" width="24" height="24" />
-            <span>{t(locale, 'app.name')}</span>
-          </a>
+      <div class="container header-inner">
+        <a class="brand" href={localizedPath(locale)}>
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>{t(locale, 'app.name')}</span>
+        </a>
 
-          <nav class="desktop-nav" aria-label={t(locale, 'nav.primaryLabel')}>
-            <ul class="nav-list">
-              {
-                navItems.map((item) => (
-                  <li>
-                    <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </nav>
-
-          <div class="header-controls">
-            <button
-              id="mobile-menu-toggle"
-              type="button"
-              class="btn-secondary mobile-menu-btn"
-              aria-expanded="false"
-              aria-controls="mobile-nav"
-            >
-              {t(locale, 'nav.menuToggle')}
-            </button>
-            <a class="btn-secondary" href={altHref} hreflang={altLang}>
-              {t(locale, 'nav.langSwitch')}
-            </a>
-            <button
-              id="theme-toggle"
-              type="button"
-              class="btn-secondary"
-              aria-label={t(locale, 'nav.themeToggle')}
-              data-label-light={t(locale, 'nav.themeLight')}
-              data-label-dark={t(locale, 'nav.themeDark')}
-            >
-              {t(locale, 'nav.themeDark')}
-            </button>
-          </div>
-        </div>
-
-        <nav id="mobile-nav" class="mobile-drawer" aria-label={t(locale, 'nav.primaryLabel')}>
+        <nav class="desktop-nav" aria-label={t(locale, 'nav.primaryLabel')}>
           <ul class="nav-list">
             {
               navItems.map((item) => (
                 <li>
-                  <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                     {item.label}
                   </a>
                 </li>
@@ -170,129 +172,171 @@ const navItems = [
             }
           </ul>
         </nav>
+
+        <div class="header-controls">
+          <a
+            class="icon-btn lang-link"
+            href={altHref}
+            hreflang={altLang}
+            lang={altLang}
+            aria-label={t(locale, 'nav.langSwitchLabel')}
+          >
+            {altLang.toUpperCase()}
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="icon-btn"
+            aria-label={t(locale, 'nav.themeToggle')}
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"
+              ></circle>
+              <path
+                d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"></path>
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="icon-btn menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            {t(locale, 'nav.menuToggle')}
+          </button>
+        </div>
       </div>
+
+      <nav id="mobile-nav" class="mobile-drawer" aria-label={t(locale, 'nav.primaryLabel')} hidden>
+        <ul class="drawer-list">
+          {
+            navItems.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href={`${localizedPath(locale)}#support`}>{t(locale, 'nav.support')}</a></li>
+        </ul>
+      </nav>
     </header>
 
-    <div class="container page-grid">
-      <aside class="page-sidebar" aria-label={t(locale, 'sidebar.title')}>
-        <p class="sidebar-heading">{t(locale, 'sidebar.title')}</p>
-        <ul class="sidebar-links">
-          <li>
-            <a
-              href={localizedPath(locale)}
-              aria-current={pathname === localizedPath(locale) ? 'page' : undefined}
-            >
-              {t(locale, 'nav.home')}
-            </a>
-          </li>
-          <li>
-            <a
-              href={localizedPath(locale, 'sejm')}
-              aria-current={pathname === localizedPath(locale, 'sejm') ? 'page' : undefined}
-            >
-              {t(locale, 'sidebar.sejmMps')}
-            </a>
-          </li>
-          <li>
-            <a
-              href={localizedPath(locale, 'sejm/votes')}
-              aria-current={pathname === localizedPath(locale, 'sejm/votes') ? 'page' : undefined}
-            >
-              {t(locale, 'sidebar.sejmVotes')}
-            </a>
-          </li>
-          <li>
-            <a
-              href={localizedPath(locale, 'europarl')}
-              aria-current={pathname === localizedPath(locale, 'europarl') ? 'page' : undefined}
-            >
-              {t(locale, 'sidebar.epMeps')}
-            </a>
-          </li>
-          <li>
-            <a
-              href={localizedPath(locale, 'europarl/votes')}
-              aria-current={pathname === localizedPath(locale, 'europarl/votes')
-                ? 'page'
-                : undefined}
-            >
-              {t(locale, 'sidebar.epVotes')}
-            </a>
-          </li>
-        </ul>
-      </aside>
+    <slot name="hero" />
 
-      <main id="main" data-pagefind-body>
+    <div class:list={['container', 'page-grid', sections.length > 0 && 'has-toc']}>
+      {sections.length > 0 && <PageToc locale={locale} sections={sections} />}
+      <main id="main">
         <slot />
       </main>
     </div>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <p style="margin: 0 0 0.35rem;">{t(locale, 'footer.license')}</p>
-          <p style="margin: 0;">
-            {t(locale, 'footer.related')}{' '}
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <p class="footer-title">{t(locale, 'app.name')}</p>
+          <p>{t(locale, 'footer.license')}</p>
+          <p>
+            {t(locale, 'footer.related')}
             <a href={RELATED_VERIFIRM_URL} rel="noopener noreferrer" target="_blank">Verifirm</a>
           </p>
         </div>
-        <ul class="footer-links">
-          <li>
-            <a href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank">
-              {t(locale, 'footer.sponsors')}
-            </a>
-          </li>
-          {
-            PATRONITE_URL && (
-              <li>
-                <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
-                  {t(locale, 'support.patronite')}
-                </a>
-              </li>
-            )
-          }
-          <li>
-            <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank">
-              {t(locale, 'footer.sourceCode')}
-            </a>
-          </li>
-          <li>
-            <a class="btn-secondary" href="#top">↑ {t(locale, 'footer.backToTop')}</a>
-          </li>
-        </ul>
+        <nav aria-label={t(locale, 'footer.exploreLabel')}>
+          <p class="footer-title">{t(locale, 'footer.explore')}</p>
+          <ul class="footer-links">
+            <li><a href={localizedPath(locale, 'sejm')}>{t(locale, 'nav.sejm')}</a></li>
+            <li><a href={localizedPath(locale, 'europarl')}>{t(locale, 'nav.europarl')}</a></li>
+            <li><a href={localizedPath(locale, 'sejm/votes')}>{t(locale, 'nav.votes')}</a></li>
+            <li>
+              <a href={localizedPath(locale, 'europarl/votes')}>{t(locale, 'nav.epVotes')}</a>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label={t(locale, 'footer.projectLabel')}>
+          <p class="footer-title">{t(locale, 'footer.project')}</p>
+          <ul class="footer-links">
+            <li><a href={localizedPath(locale, 'sources')}>{t(locale, 'nav.sources')}</a></li>
+            <li>
+              <a href={localizedPath(locale, 'accessibility')}>{t(locale, 'nav.accessibility')}</a>
+            </li>
+            <li><a href={localizedPath(locale, 'about')}>{t(locale, 'nav.about')}</a></li>
+            <li>
+              <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank"
+                >{t(locale, 'footer.sourceCode')}</a
+              >
+            </li>
+            <li>
+              <a href={AUTHOR_URL} rel="noopener noreferrer" target="_blank"
+                >{t(locale, 'footer.author')}</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-title">{t(locale, 'support.title')}</p>
+          <ul class="footer-links">
+            <li>
+              <a href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank"
+                >{t(locale, 'footer.sponsors')}</a
+              >
+            </li>
+            {
+              PATRONITE_URL && (
+                <li>
+                  <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
+                    {t(locale, 'support.patronite')}
+                  </a>
+                </li>
+              )
+            }
+            <li>
+              <a href={altHref} hreflang={altLang} lang={altLang}>{t(locale, 'nav.langSwitch')}</a>
+            </li>
+          </ul>
+          <a id="back-to-top" class="btn-secondary back-top" href="#top">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+              <path
+                d="M12 19V5M5 12l7-7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+            {t(locale, 'footer.backToTop')}
+          </a>
+        </div>
       </div>
     </footer>
 
-    <script is:inline>
-      (function () {
-        var menuBtn = document.getElementById('mobile-menu-toggle');
-        var drawer = document.getElementById('mobile-nav');
-        if (menuBtn && drawer) {
-          menuBtn.addEventListener('click', function () {
-            var open = drawer.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          });
-        }
-        var btn = document.getElementById('theme-toggle');
-        if (!btn) return;
-        function sync() {
-          var current = document.documentElement.getAttribute('data-theme') || 'light';
-          btn.textContent =
-            current === 'dark'
-              ? btn.getAttribute('data-label-light')
-              : btn.getAttribute('data-label-dark');
-          btn.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-        }
-        sync();
-        btn.addEventListener('click', function () {
-          var next =
-            document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('rollcall-theme', next);
-          sync();
-        });
-      })();
-    </script>
-    <script defer src="/a11y/a11y-panel.js"></script>
+    <script src="../scripts/shell.ts"></script>
+    <script is:inline defer src="/a11y/a11y-panel.js"></script>
   </body>
 </html>

@@ -1,8 +1,10 @@
 ---
 /*
- * Displays the official data source attribution and timestamp on every screen,
- * or a clear "not connected yet" notice when no snapshot is present.
+ * Displays the official data source attribution and timestamp on every screen, labels a
+ * snapshot older than three refresh intervals as stale, or shows a clear "not connected
+ * yet" notice when no snapshot is present.
  */
+import { isStale } from '../lib/data';
 import { formatIsoDate, t, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const { locale, source, sourceUrl, updatedAt } = Astro.props;
+const stale = isStale(updatedAt);
 ---
 
 <aside class="source-bar" aria-label={t(locale, 'app.status')}>
@@ -20,7 +23,7 @@ const { locale, source, sourceUrl, updatedAt } = Astro.props;
     source && updatedAt ? (
       <>
         <span>
-          {t(locale, 'source.attribution', { source: '' })}
+          {t(locale, 'source.attributionPrefix')}{' '}
           {sourceUrl ? (
             <a href={sourceUrl} rel="noopener noreferrer" target="_blank">
               {source}
@@ -29,7 +32,12 @@ const { locale, source, sourceUrl, updatedAt } = Astro.props;
             source
           )}
         </span>
-        <span>{t(locale, 'source.updated', { date: formatIsoDate(updatedAt, locale) })}</span>
+        <span>
+          <time datetime={updatedAt}>
+            {t(locale, 'source.updated', { date: formatIsoDate(updatedAt, locale) })}
+          </time>
+        </span>
+        {stale && <span class="stale-flag">{t(locale, 'source.stale')}</span>}
       </>
     ) : (
       <span>{t(locale, 'source.notConnected')}</span>

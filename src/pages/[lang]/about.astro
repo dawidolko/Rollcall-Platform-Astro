@@ -1,0 +1,87 @@
+---
+/*
+ * About page (/pl/about/ and /en/about/): what Rollcall is, the neutrality rules and exactly
+ * how attendance and votes against the group are counted, including known limits.
+ */
+import NextSteps from '../../components/NextSteps.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const sections = [
+  { id: 'purpose', label: t(locale, 'about.purposeTitle') },
+  { id: 'neutrality', label: t(locale, 'neutrality.title') },
+  { id: 'method', label: t(locale, 'about.methodTitle') },
+  { id: 'limits', label: t(locale, 'about.limitsTitle') },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'about.title')}
+  description={t(locale, 'about.lead')}
+  pathname={localizedPath(locale, 'about')}
+  sections={sections}
+>
+  <PageHeader locale={locale} title={t(locale, 'about.title')} lead={t(locale, 'about.lead')} />
+
+  <section id="purpose" class="section" aria-labelledby="purpose-heading" data-reveal>
+    <h2 id="purpose-heading">{t(locale, 'about.purposeTitle')}</h2>
+    <p>{t(locale, 'about.purposeBody')}</p>
+  </section>
+
+  <section
+    id="neutrality"
+    class="section notice-box"
+    aria-labelledby="neutrality-heading"
+    data-reveal
+  >
+    <h2 id="neutrality-heading">{t(locale, 'neutrality.title')}</h2>
+    <p>{t(locale, 'neutrality.body')}</p>
+  </section>
+
+  <section id="method" class="section" aria-labelledby="method-heading" data-reveal>
+    <h2 id="method-heading">{t(locale, 'about.methodTitle')}</h2>
+    <ul class="credit-list">
+      <li>{t(locale, 'about.method1')}</li>
+      <li>{t(locale, 'about.method2')}</li>
+      <li>{t(locale, 'about.method3')}</li>
+      <li>{t(locale, 'about.method4')}</li>
+    </ul>
+  </section>
+
+  <section id="limits" class="section" aria-labelledby="limits-heading" data-reveal>
+    <h2 id="limits-heading">{t(locale, 'about.limitsTitle')}</h2>
+    <ul class="credit-list">
+      <li>{t(locale, 'about.limit1')}</li>
+      <li>{t(locale, 'about.limit2')}</li>
+      <li>{t(locale, 'about.limit3')}</li>
+    </ul>
+  </section>
+
+  <NextSteps
+    locale={locale}
+    links={[
+      {
+        href: localizedPath(locale, 'sources'),
+        label: t(locale, 'nav.sources'),
+        hint: t(locale, 'next.sources'),
+      },
+      {
+        href: localizedPath(locale, 'sejm'),
+        label: t(locale, 'nav.sejm'),
+        hint: t(locale, 'next.sejm'),
+      },
+      {
+        href: localizedPath(locale, 'europarl'),
+        label: t(locale, 'nav.europarl'),
+        hint: t(locale, 'next.ep'),
+      },
+    ]}
+  />
+</BaseLayout>
