@@ -1,0 +1,42 @@
+name: Refresh parliamentary data
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch Sejm and EP snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch latest Sejm and European Parliament data
+        run: npm run fetch:all
+
+      - name: Commit updated snapshots if changed
+        run: |
+          if [ -n "$(git status --porcelain data public/data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data public/data
+            git commit -m "chore(data): refresh Sejm and European Parliament snapshots"
+            git push
+          fi

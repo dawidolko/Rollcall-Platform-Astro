@@ -1,0 +1,143 @@
+---
+/*
+ * Detail page for a single European Parliament roll-call vote: shows full EP chamber totals,
+ * Polish MEP breakdown by political group in HTML, and on-demand Polish MEP ballot list.
+ */
+import BallotLoader from '../../../../components/BallotLoader.vue';
+import SourceBar from '../../../../components/SourceBar.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { loadEpData, type EpVote } from '../../../../lib/data';
+import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
+
+export function getStaticPaths() {
+  const ep = loadEpData();
+  return LOCALES.flatMap((lang) =>
+    ep.votes.map((vote) => ({
+      params: { lang, id: vote.id },
+      props: { vote, meta: ep.meta },
+    })),
+  );
+}
+
+const locale = Astro.params.lang as Locale;
+const { vote, meta } = Astro.props as { vote: EpVote; meta: ReturnType<typeof loadEpData>['meta'] };
+const topic = locale === 'pl' ? vote.topicPl : vote.topicEn;
+
+function majorityLabel(code: string | null) {
+  if (code === 'YES') return t(locale, 'vote.valueYes');
+  if (code === 'NO') return t(locale, 'vote.valueNo');
+  if (code === 'ABSTAIN') return t(locale, 'vote.valueAbstain');
+  return t(locale, 'vote.valueTie');
+}
+
+const loaderLabels = {
+  loadButton: t(locale, 'vote.ballotsLoad'),
+  loading: t(locale, 'vote.ballotsLoading'),
+  error: t(locale, 'vote.ballotsError'),
+  filterLabel: t(locale, 'vote.ballotsFilterLabel'),
+  filterPlaceholder: t(locale, 'vote.ballotsFilterPlaceholder'),
+  colMember: t(locale, 'vote.colMember'),
+  colClub: t(locale, 'vote.colClub'),
+  colBallot: t(locale, 'vote.colBallot'),
+  valueYes: t(locale, 'vote.valueYes'),
+  valueNo: t(locale, 'vote.valueNo'),
+  valueAbstain: t(locale, 'vote.valueAbstain'),
+  valueAbsent: t(locale, 'vote.valueAbsent'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={topic}
+  description={`${topic} — ${t(locale, 'votes.meeting', { meeting: vote.meetingId })}`}
+  pathname={localizedPath(locale, `europarl/votes/${vote.id}`)}
+>
+  <p><a href={localizedPath(locale, 'europarl/votes')}>← {t(locale, 'vote.backEp')}</a></p>
+
+  <p class="eyebrow">
+    {formatIsoDate(vote.date, locale)} · {t(locale, 'votes.meeting', { meeting: vote.meetingId })}
+  </p>
+  <h1>{topic}</h1>
+
+  <SourceBar
+    locale={locale}
+    source={meta?.source}
+    sourceUrl={meta?.sourceUrl}
+    updatedAt={meta?.updatedAt}
+  />
+
+  <p class="notice-box">
+    {t(locale, 'vote.epTotalNote', { yes: vote.yes, no: vote.no, abstain: vote.abstain })}
+  </p>
+
+  <section class="section grid-4">
+    <div class="card">
+      <p class="stat-value">{vote.plYes}</p>
+      <p class="stat-label">{t(locale, 'vote.yes')} (PL)</p>
+    </div>
+    <div class="card">
+      <p class="stat-value">{vote.plNo}</p>
+      <p class="stat-label">{t(locale, 'vote.no')} (PL)</p>
+    </div>
+    <div class="card">
+      <p class="stat-value">{vote.plAbstain}</p>
+      <p class="stat-label">{t(locale, 'vote.abstain')} (PL)</p>
+    </div>
+    <div class="card">
+      <p class="stat-value">{vote.plAbsent}</p>
+      <p class="stat-label">{t(locale, 'vote.absent')} (PL)</p>
+    </div>
+  </section>
+
+  <p>
+    <a class="btn-secondary" href={vote.sourceUrl} rel="noopener noreferrer" target="_blank">
+      {t(locale, 'vote.officialSource')} ↗
+    </a>
+  </p>
+
+  <section class="section" aria-labelledby="ep-by-group-heading">
+    <h2 id="ep-by-group-heading">{t(locale, 'vote.byClubTitle')}</h2>
+    <p class="muted">{t(locale, 'vote.byClubNote')}</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'vote.colClub')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.yes')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.no')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.abstain')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.absent')}</th>
+            <th scope="col" class="num">{t(locale, 'vote.total')}</th>
+            <th scope="col">{t(locale, 'vote.majority')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            vote.byClub.map((row) => (
+              <tr>
+                <td>{row.club}</td>
+                <td class="num">{row.yes}</td>
+                <td class="num">{row.no}</td>
+                <td class="num">{row.abstain}</td>
+                <td class="num">{row.absent}</td>
+                <td class="num">{row.total}</td>
+                <td>{majorityLabel(row.majority)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ep-ballots-heading">
+    <h2 id="ep-ballots-heading">{t(locale, 'vote.ballotsTitle')}</h2>
+    <BallotLoader
+      client:load
+      dataUrl={`/data/europarl/meeting-${vote.meetingId}.json`}
+      voteId={vote.id}
+      labels={loaderLabels}
+    />
+  </section>
+</BaseLayout>

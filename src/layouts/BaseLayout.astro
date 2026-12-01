@@ -1,0 +1,212 @@
+---
+/*
+ * Root page layout for Rollcall: provides bilingual SEO metadata (canonical, hreflang,
+ * Open Graph, Twitter, JSON-LD), skip link, light/dark theme toggle, accessibility panel,
+ * navigation landmarks, and footer with GitHub Sponsors and conditional Patronite links.
+ */
+import '../styles/global.css';
+import {
+  alternateLocale,
+  localizedPath,
+  SITE_URL,
+  switchLocalePath,
+  t,
+  type Locale,
+} from '../lib/i18n';
+import {
+  GITHUB_REPO_URL,
+  GITHUB_SPONSORS_URL,
+  PATRONITE_URL,
+  RELATED_VERIFIRM_URL,
+} from '../lib/support';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  pathname: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, pathname, noindex = false } = Astro.props;
+const pageDescription = description ?? t(locale, 'app.description');
+const fullTitle =
+  title === t(locale, 'app.name')
+    ? `${title} — ${t(locale, 'app.tagline')}`
+    : `${title} · ${t(locale, 'app.name')}`;
+const canonicalUrl = new URL(pathname, SITE_URL).href;
+const plUrl = new URL(switchLocalePath(pathname, 'pl'), SITE_URL).href;
+const enUrl = new URL(switchLocalePath(pathname, 'en'), SITE_URL).href;
+const ogImageUrl = new URL('/og-image.svg', SITE_URL).href;
+const altLang = alternateLocale(locale);
+const altHref = switchLocalePath(pathname, altLang);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: t(locale, 'app.name'),
+  url: SITE_URL,
+  inLanguage: locale,
+  description: pageDescription,
+  publisher: {
+    '@type': 'Person',
+    name: 'Dawid Olko',
+    url: 'https://dawidolko.pl',
+  },
+};
+
+const navItems = [
+  { href: localizedPath(locale), label: t(locale, 'nav.home') },
+  { href: localizedPath(locale, 'sejm'), label: t(locale, 'nav.sejm') },
+  { href: localizedPath(locale, 'europarl'), label: t(locale, 'nav.europarl') },
+  { href: localizedPath(locale, 'sejm/votes'), label: t(locale, 'nav.votes') },
+  { href: `${localizedPath(locale)}#support`, label: t(locale, 'nav.support') },
+];
+---
+
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="pl" href={plUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={plUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t(locale, 'app.name')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="stylesheet" href="/a11y/a11y-panel.css" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        var saved = localStorage.getItem('rollcall-theme');
+        var preferred =
+          saved ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light');
+        document.documentElement.setAttribute(
+          'data-theme',
+          preferred === 'dark' ? 'dark' : 'light',
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(locale, 'nav.skip')}</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={localizedPath(locale)}>
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          <span>{t(locale, 'app.name')}</span>
+        </a>
+
+        <nav aria-label={t(locale, 'nav.primaryLabel')}>
+          <ul class="nav-list">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="header-controls">
+          <a class="btn-secondary" href={altHref} hreflang={altLang}>
+            {t(locale, 'nav.langSwitch')}
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn-secondary"
+            aria-label={t(locale, 'nav.themeToggle')}
+            data-label-light={t(locale, 'nav.themeLight')}
+            data-label-dark={t(locale, 'nav.themeDark')}
+          >
+            {t(locale, 'nav.themeDark')}
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container" data-pagefind-body>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="margin: 0 0 0.35rem;">{t(locale, 'footer.license')}</p>
+          <p style="margin: 0;">
+            {t(locale, 'footer.related')}{' '}
+            <a href={RELATED_VERIFIRM_URL} rel="noopener noreferrer" target="_blank">Verifirm</a>
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank">
+              {t(locale, 'footer.sponsors')}
+            </a>
+          </li>
+          {
+            PATRONITE_URL && (
+              <li>
+                <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
+                  {t(locale, 'support.patronite')}
+                </a>
+              </li>
+            )
+          }
+          <li>
+            <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank">
+              {t(locale, 'footer.sourceCode')}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        function sync() {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          btn.textContent =
+            current === 'dark'
+              ? btn.getAttribute('data-label-light')
+              : btn.getAttribute('data-label-dark');
+          btn.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var next =
+            document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('rollcall-theme', next);
+          sync();
+        });
+      })();
+    </script>
+    <script defer src="/a11y/a11y-panel.js"></script>
+  </body>
+</html>

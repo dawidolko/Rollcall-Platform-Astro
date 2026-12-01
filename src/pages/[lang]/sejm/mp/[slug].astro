@@ -1,0 +1,189 @@
+---
+/*
+ * Individual Polish Sejm MP profile showing parliamentary club, constituency, snapshot
+ * attendance, votes against own club majority, and recent roll-call voting history.
+ */
+import SourceBar from '../../../../components/SourceBar.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { loadSejmData, type SejmMember } from '../../../../lib/data';
+import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
+
+export function getStaticPaths() {
+  const sejm = loadSejmData();
+  return LOCALES.flatMap((lang) =>
+    sejm.members.map((member) => ({
+      params: { lang, slug: member.slug },
+      props: { member, meta: sejm.meta },
+    })),
+  );
+}
+
+const locale = Astro.params.lang as Locale;
+const { member, meta } = Astro.props as {
+  member: SejmMember;
+  meta: ReturnType<typeof loadSejmData>['meta'];
+};
+const compared = member.stats.votesWithClub + member.stats.votesAgainstClub;
+
+function voteLabel(code: string | null) {
+  if (code === 'YES') return t(locale, 'vote.valueYes');
+  if (code === 'NO') return t(locale, 'vote.valueNo');
+  if (code === 'ABSTAIN') return t(locale, 'vote.valueAbstain');
+  if (code === 'ABSENT') return t(locale, 'vote.valueAbsent');
+  return t(locale, 'vote.valueTie');
+}
+
+function pillClass(code: string) {
+  if (code === 'YES') return 'pill pill-yes';
+  if (code === 'NO') return 'pill pill-no';
+  if (code === 'ABSTAIN') return 'pill pill-abstain';
+  return 'pill pill-absent';
+}
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${member.fullName} (${member.club})`}
+  description={`${member.fullName} — ${member.club}. ${t(locale, 'app.description')}`}
+  pathname={localizedPath(locale, `sejm/mp/${member.slug}`)}
+>
+  <p><a href={localizedPath(locale, 'sejm')}>← {t(locale, 'member.backSejm')}</a></p>
+
+  <h1>{member.fullName}</h1>
+
+  <SourceBar
+    locale={locale}
+    source={meta?.source}
+    sourceUrl={meta?.sourceUrl}
+    updatedAt={meta?.updatedAt}
+  />
+
+  <section class="section card">
+    <dl class="meta-list">
+      <div>
+        <dt>{t(locale, 'member.club')}</dt>
+        <dd>{member.club}</dd>
+      </div>
+      {
+        member.districtName && (
+          <div>
+            <dt>{t(locale, 'member.district')}</dt>
+            <dd>
+              {member.districtName}
+              {member.districtNum ? ` (#${member.districtNum})` : ''}
+            </dd>
+          </div>
+        )
+      }
+      {
+        member.voivodeship && (
+          <div>
+            <dt>{t(locale, 'member.voivodeship')}</dt>
+            <dd>{member.voivodeship}</dd>
+          </div>
+        )
+      }
+      {
+        member.profession && (
+          <div>
+            <dt>{t(locale, 'member.profession')}</dt>
+            <dd>{member.profession}</dd>
+          </div>
+        )
+      }
+      {
+        member.oathDate && (
+          <div>
+            <dt>{t(locale, 'member.oathDate')}</dt>
+            <dd>{formatIsoDate(member.oathDate, locale)}</dd>
+          </div>
+        )
+      }
+      {
+        member.numberOfVotes !== null && (
+          <div>
+            <dt>{t(locale, 'member.electionVotes')}</dt>
+            <dd>{member.numberOfVotes.toLocaleString(locale === 'pl' ? 'pl-PL' : 'en-GB')}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </section>
+
+  <section class="section grid-2">
+    <div class="card">
+      <p class="stat-value">
+        {
+          member.stats.attendancePct === null
+            ? t(locale, 'member.noData')
+            : `${member.stats.attendancePct.toFixed(1)}%`
+        }
+      </p>
+      <p class="stat-label">{t(locale, 'member.attendance')}</p>
+      <p class="muted" style="margin: 0.35rem 0 0; font-size: 0.85rem;">
+        {
+          t(locale, 'member.attendanceDetail', {
+            cast: member.stats.votesCast,
+            eligible: member.stats.votesEligible,
+          })
+        }
+      </p>
+    </div>
+    <div class="card">
+      <p class="stat-value">
+        {
+          member.stats.rebellionPct === null
+            ? t(locale, 'member.noData')
+            : `${member.stats.rebellionPct.toFixed(1)}%`
+        }
+      </p>
+      <p class="stat-label">{t(locale, 'member.rebellion')}</p>
+      <p class="muted" style="margin: 0.35rem 0 0; font-size: 0.85rem;">
+        {t(locale, 'member.rebellionDetail', { against: member.stats.votesAgainstClub, compared })}
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="record-heading">
+    <h2 id="record-heading">{t(locale, 'member.recentVotesTitle')}</h2>
+    <p class="muted">{t(locale, 'member.recentVotesNote')}</p>
+
+    {
+      member.recentVotes.length > 0 ? (
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t(locale, 'member.colDate')}</th>
+                <th scope="col">{t(locale, 'member.colTopic')}</th>
+                <th scope="col">{t(locale, 'member.colVote')}</th>
+                <th scope="col">{t(locale, 'member.colClubAtVote')}</th>
+                <th scope="col">{t(locale, 'member.colClubMajority')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {member.recentVotes.map((entry) => (
+                <tr>
+                  <td style="white-space: nowrap;">{formatIsoDate(entry.date, locale)}</td>
+                  <td>
+                    <a href={localizedPath(locale, `sejm/votes/${entry.voteId}`)}>{entry.topic}</a>
+                  </td>
+                  <td>
+                    <span class={pillClass(entry.vote)}>{voteLabel(entry.vote)}</span>
+                    {entry.againstClub && (
+                      <span class="pill pill-rebel">{t(locale, 'member.againstBadge')}</span>
+                    )}
+                  </td>
+                  <td>{entry.clubAtVote}</td>
+                  <td>{voteLabel(entry.clubMajority)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p class="card muted">{t(locale, 'member.noVotes')}</p>
+      )
+    }
+  </section>
+</BaseLayout>

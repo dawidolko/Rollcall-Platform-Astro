@@ -1,0 +1,69 @@
+---
+/*
+ * Renders the chamber hemicycle SVG visual together with a full accessible HTML table
+ * alternative listing exact seat counts and shares per parliamentary club.
+ */
+import { buildHemicycle, type ClubSeatCount } from '../lib/hemicycle';
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  clubs: readonly ClubSeatCount[];
+}
+
+const { locale, clubs } = Astro.props;
+const seats = buildHemicycle(clubs, 10);
+const totalSeats = clubs.reduce((sum, club) => sum + club.membersCount, 0);
+---
+
+<section class="section" aria-labelledby="hemicycle-heading">
+  <h2 id="hemicycle-heading">{t(locale, 'hemicycle.title')}</h2>
+  <p class="muted">{t(locale, 'hemicycle.subtitle')}</p>
+
+  {
+    seats.length > 0 && (
+      <div class="hemicycle-wrap">
+        <svg
+          class="hemicycle-svg"
+          viewBox="0 0 560 290"
+          role="img"
+          aria-label={t(locale, 'hemicycle.ariaLabel')}
+        >
+          {seats.map((seat) => (
+            <circle cx={seat.x} cy={seat.y} r="4.2" fill={`var(--seat-${seat.toneIndex})`}>
+              <title>{seat.club}</title>
+            </circle>
+          ))}
+        </svg>
+      </div>
+    )
+  }
+
+  <div class="table-scroll">
+    <table>
+      <caption>{t(locale, 'hemicycle.tableCaption')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t(locale, 'hemicycle.colClub')}</th>
+          <th scope="col" class="num">{t(locale, 'hemicycle.colSeats')}</th>
+          <th scope="col" class="num">{t(locale, 'hemicycle.colShare')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          clubs.map((club) => {
+            const share =
+              totalSeats > 0 ? ((club.membersCount / totalSeats) * 100).toFixed(1) : '0.0';
+            return (
+              <tr>
+                <td>{club.id}</td>
+                <td class="num">{club.membersCount}</td>
+                <td class="num">{share}%</td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

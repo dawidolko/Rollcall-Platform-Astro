@@ -1,0 +1,172 @@
+---
+/*
+ * Bilingual home page (/pl/ and /en/) showing chamber metrics, the neutral Sejm hemicycle,
+ * recent roll-call votes from both parliaments, neutrality statement and Support section.
+ */
+import HemicycleChart from '../../components/HemicycleChart.astro';
+import SourceBar from '../../components/SourceBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadEpData, loadSejmData } from '../../lib/data';
+import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
+import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const sejm = loadSejmData();
+const ep = loadEpData();
+const recentSejmVotes = sejm.votes.slice(0, 5);
+const recentEpVotes = ep.votes.slice(0, 5);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'app.name')}
+  description={t(locale, 'app.description')}
+  pathname={localizedPath(locale)}
+>
+  <section class="hero">
+    <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
+    <h1>{t(locale, 'hero.title')}</h1>
+    <p class="lead">{t(locale, 'hero.lead')}</p>
+    <div class="cta-row">
+      <a class="btn" href={localizedPath(locale, 'sejm')}>{t(locale, 'hero.ctaSejm')}</a>
+      <a class="btn-secondary" href={localizedPath(locale, 'europarl')}>{t(locale, 'hero.ctaEp')}</a
+      >
+      <a class="btn-secondary" href={localizedPath(locale, 'sejm/votes')}>
+        {t(locale, 'hero.ctaVotes')}
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-label={t(locale, 'app.status')}>
+    <div class="grid-4">
+      <div class="card">
+        <p class="stat-value">{sejm.meta?.totalMembers ?? 0}</p>
+        <p class="stat-label">{t(locale, 'stats.sejmMembers')}</p>
+      </div>
+      <div class="card">
+        <p class="stat-value">{sejm.meta?.fetchedVotes ?? 0}</p>
+        <p class="stat-label">{t(locale, 'stats.sejmVotes')}</p>
+      </div>
+      <div class="card">
+        <p class="stat-value">{ep.meta?.totalMembers ?? 0}</p>
+        <p class="stat-label">{t(locale, 'stats.epMembers')}</p>
+      </div>
+      <div class="card">
+        <p class="stat-value">{ep.meta?.fetchedVotes ?? 0}</p>
+        <p class="stat-label">{t(locale, 'stats.epVotes')}</p>
+      </div>
+    </div>
+  </section>
+
+  <SourceBar
+    locale={locale}
+    source={sejm.meta?.source}
+    sourceUrl={sejm.meta?.sourceUrl}
+    updatedAt={sejm.meta?.updatedAt}
+  />
+
+  <HemicycleChart locale={locale} clubs={sejm.clubs} />
+
+  <section class="section" aria-labelledby="recent-votes-heading">
+    <h2 id="recent-votes-heading">{t(locale, 'recentVotes.title')}</h2>
+    <p class="muted">{t(locale, 'recentVotes.subtitle')}</p>
+
+    <div class="grid-2">
+      <div>
+        <h3>{t(locale, 'nav.sejm')}</h3>
+        <ul class="vote-list">
+          {
+            recentSejmVotes.map((vote) => (
+              <li class="vote-item">
+                <p class="vote-item-meta">
+                  {formatIsoDate(vote.date, locale)} ·{' '}
+                  {t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })}
+                </p>
+                <p class="vote-item-title">
+                  <a href={localizedPath(locale, `sejm/votes/${vote.id}`)}>{vote.topic}</a>
+                </p>
+                <div class="vote-counts">
+                  <span class="pill pill-yes">
+                    {t(locale, 'vote.yes')}: {vote.yes}
+                  </span>
+                  <span class="pill pill-no">
+                    {t(locale, 'vote.no')}: {vote.no}
+                  </span>
+                  <span class="pill pill-abstain">
+                    {t(locale, 'vote.abstain')}: {vote.abstain}
+                  </span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p style="margin-top: 0.9rem;">
+          <a href={localizedPath(locale, 'sejm/votes')}>{t(locale, 'recentVotes.allSejm')} →</a>
+        </p>
+      </div>
+
+      <div>
+        <h3>{t(locale, 'nav.europarl')}</h3>
+        <ul class="vote-list">
+          {
+            recentEpVotes.map((vote) => (
+              <li class="vote-item">
+                <p class="vote-item-meta">
+                  {formatIsoDate(vote.date, locale)} ·{' '}
+                  {t(locale, 'votes.meeting', { meeting: vote.meetingId })}
+                </p>
+                <p class="vote-item-title">
+                  <a href={localizedPath(locale, `europarl/votes/${vote.id}`)}>
+                    {locale === 'pl' ? vote.topicPl : vote.topicEn}
+                  </a>
+                </p>
+                <div class="vote-counts">
+                  <span class="pill pill-yes">
+                    {t(locale, 'vote.yes')}: {vote.yes}
+                  </span>
+                  <span class="pill pill-no">
+                    {t(locale, 'vote.no')}: {vote.no}
+                  </span>
+                  <span class="pill pill-abstain">
+                    {t(locale, 'vote.abstain')}: {vote.abstain}
+                  </span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p style="margin-top: 0.9rem;">
+          <a href={localizedPath(locale, 'europarl/votes')}>{t(locale, 'recentVotes.allEp')} →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="neutrality-heading">
+    <div class="notice-box">
+      <h2 id="neutrality-heading">{t(locale, 'neutrality.title')}</h2>
+      <p style="margin: 0;">{t(locale, 'neutrality.body')}</p>
+    </div>
+  </section>
+
+  <section id="support" class="section card" aria-labelledby="support-heading">
+    <h2 id="support-heading">{t(locale, 'support.title')}</h2>
+    <p class="muted">{t(locale, 'support.body')}</p>
+    <div class="cta-row">
+      <a class="btn" href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank">
+        {t(locale, 'support.githubSponsors')}
+      </a>
+      {
+        PATRONITE_URL && (
+          <a class="btn-secondary" href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
+            {t(locale, 'support.patronite')}
+          </a>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

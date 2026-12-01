@@ -1,0 +1,18 @@
+---
+/*
+ * Custom 404 page for Rollcall with links back to both Polish and English home pages.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../lib/i18n';
+---
+
+<BaseLayout locale="pl" title={t('pl', 'notFound.title')} pathname="/pl/" noindex>
+  <section class="hero">
+    <h1>{t('pl', 'notFound.title')} / {t('en', 'notFound.title')}</h1>
+    <p class="lead">{t('pl', 'notFound.body')} {t('en', 'notFound.body')}</p>
+    <div class="cta-row">
+      <a class="btn" href="/pl/">{t('pl', 'notFound.home')}</a>
+      <a class="btn-secondary" href="/en/">{t('en', 'notFound.home')}</a>
+    </div>
+  </section>
+</BaseLayout>

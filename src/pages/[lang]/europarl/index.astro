@@ -1,0 +1,74 @@
+---
+/*
+ * Searchable and filterable directory of current Polish Members of the European Parliament.
+ */
+import MemberDirectory from '../../../components/MemberDirectory.vue';
+import SourceBar from '../../../components/SourceBar.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { loadEpData } from '../../../lib/data';
+import { LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const ep = loadEpData();
+const items = ep.members.map((member) => ({
+  slug: member.slug,
+  fullName: member.fullName,
+  club: member.group,
+  district: member.country,
+  active: true,
+  attendancePct: member.stats.attendancePct,
+  rebellionPct: member.stats.rebellionPct,
+  href: localizedPath(locale, `europarl/mep/${member.slug}`),
+}));
+const groups = [...new Set(ep.members.map((member) => member.group))].sort((a, b) =>
+  a.localeCompare(b),
+);
+const labels = {
+  searchLabel: t(locale, 'directory.searchLabel'),
+  searchPlaceholder: t(locale, 'directory.searchPlaceholder'),
+  clubLabel: t(locale, 'directory.clubLabel'),
+  clubAll: t(locale, 'directory.clubAll'),
+  statusLabel: t(locale, 'directory.statusLabel'),
+  statusActive: t(locale, 'directory.statusActive'),
+  statusAll: t(locale, 'directory.statusAll'),
+  countTemplate: t(locale, 'directory.count'),
+  empty: t(locale, 'directory.empty'),
+  colName: t(locale, 'directory.colName'),
+  colClub: t(locale, 'directory.colClub'),
+  colDistrict: t(locale, 'directory.colDistrict'),
+  colAttendance: t(locale, 'directory.colAttendance'),
+  colRebellion: t(locale, 'directory.colRebellion'),
+  inactive: t(locale, 'directory.inactive'),
+  noData: t(locale, 'member.noData'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'directory.epTitle')}
+  description={t(locale, 'directory.epSubtitle')}
+  pathname={localizedPath(locale, 'europarl')}
+>
+  <h1>{t(locale, 'directory.epTitle')}</h1>
+  <p class="lead">{t(locale, 'directory.epSubtitle')}</p>
+
+  <SourceBar
+    locale={locale}
+    source={ep.meta?.source}
+    sourceUrl={ep.meta?.sourceUrl}
+    updatedAt={ep.meta?.updatedAt}
+  />
+
+  <MemberDirectory
+    client:load
+    items={items}
+    clubs={groups}
+    showStatusFilter={false}
+    showDistrict={false}
+    labels={labels}
+  />
+</BaseLayout>

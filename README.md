@@ -24,10 +24,10 @@ The Polish Sejm comes first. The European Parliament covers members from every E
 
 ## 📡 Data Sources
 
-| Source | What it gives | Access | Terms |
-| ------ | ------------- | ------ | ----- |
-| Sejm API | MPs, clubs, sittings, votes, interpellations | Public, no key | Public information |
-| European Parliament Open Data Portal | MEPs, plenary sittings, votes | Public, no key | Free reuse with attribution |
+| Source                               | What it gives                                | Access         | Terms                       |
+| ------------------------------------ | -------------------------------------------- | -------------- | --------------------------- |
+| Sejm API                             | MPs, clubs, sittings, votes, interpellations | Public, no key | Public information          |
+| European Parliament Open Data Portal | MEPs, plenary sittings, votes                | Public, no key | Free reuse with attribution |
 
 Data refresh: **daily**. Every screen names its source and the time of the last update. The terms of each source are checked again before launch.
 
@@ -37,13 +37,13 @@ A daily job fetches new sittings and votes and writes them into `data/`. Astro p
 
 ## 🛠️ Technology Stack
 
-| Area | Choice |
-| ---- | ------ |
-| Framework | Astro 5 with Vue 3 islands, TypeScript |
-| Search | Pagefind, built at deploy time |
-| Charts | Apache ECharts |
+| Area      | Choice                                    |
+| --------- | ----------------------------------------- |
+| Framework | Astro 5 with Vue 3 islands, TypeScript    |
+| Search    | Pagefind, built at deploy time            |
+| Charts    | Apache ECharts                            |
 | Data jobs | Node 24 scripts, scheduled GitHub Actions |
-| Hosting | GitHub Pages |
+| Hosting   | GitHub Pages                              |
 
 ## 🎨 Design
 

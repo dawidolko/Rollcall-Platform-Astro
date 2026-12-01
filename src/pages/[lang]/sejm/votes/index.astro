@@ -1,0 +1,55 @@
+---
+/*
+ * Searchable list of Polish Sejm roll-call votes in the current snapshot.
+ */
+import SourceBar from '../../../../components/SourceBar.astro';
+import VoteDirectory from '../../../../components/VoteDirectory.vue';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { loadSejmData } from '../../../../lib/data';
+import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const sejm = loadSejmData();
+const items = sejm.votes.map((vote) => ({
+  id: vote.id,
+  date: formatIsoDate(vote.date, locale),
+  meta: t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber }),
+  topic: vote.topic,
+  yes: vote.yes,
+  no: vote.no,
+  abstain: vote.abstain,
+  href: localizedPath(locale, `sejm/votes/${vote.id}`),
+}));
+const labels = {
+  searchLabel: t(locale, 'votes.searchLabel'),
+  searchPlaceholder: t(locale, 'votes.searchPlaceholder'),
+  countTemplate: t(locale, 'votes.count'),
+  empty: t(locale, 'votes.empty'),
+  yes: t(locale, 'vote.yes'),
+  no: t(locale, 'vote.no'),
+  abstain: t(locale, 'vote.abstain'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'votes.sejmTitle')}
+  description={t(locale, 'votes.sejmSubtitle')}
+  pathname={localizedPath(locale, 'sejm/votes')}
+>
+  <h1>{t(locale, 'votes.sejmTitle')}</h1>
+  <p class="lead">{t(locale, 'votes.sejmSubtitle')}</p>
+
+  <SourceBar
+    locale={locale}
+    source={sejm.meta?.source}
+    sourceUrl={sejm.meta?.sourceUrl}
+    updatedAt={sejm.meta?.updatedAt}
+  />
+
+  <VoteDirectory client:load items={items} labels={labels} />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+/*
+ * Displays the official data source attribution and timestamp on every screen,
+ * or a clear "not connected yet" notice when no snapshot is present.
+ */
+import { formatIsoDate, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  source?: string | null;
+  sourceUrl?: string | null;
+  updatedAt?: string | null;
+}
+
+const { locale, source, sourceUrl, updatedAt } = Astro.props;
+---
+
+<aside class="source-bar" aria-label={t(locale, 'app.status')}>
+  {
+    source && updatedAt ? (
+      <>
+        <span>
+          {t(locale, 'source.attribution', { source: '' })}
+          {sourceUrl ? (
+            <a href={sourceUrl} rel="noopener noreferrer" target="_blank">
+              {source}
+            </a>
+          ) : (
+            source
+          )}
+        </span>
+        <span>{t(locale, 'source.updated', { date: formatIsoDate(updatedAt, locale) })}</span>
+      </>
+    ) : (
+      <span>{t(locale, 'source.notConnected')}</span>
+    )
+  }
+</aside>

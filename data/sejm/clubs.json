@@ -1,0 +1,62 @@
+[
+  {
+    "id": "KO",
+    "name": "Klub Parlamentarny Koalicja Obywatelska - Platforma Obywatelska, Nowoczesna, Inicjatywa Polska, Zieloni",
+    "membersCount": 155
+  },
+  {
+    "id": "PiS",
+    "name": "Klub Parlamentarny Prawo i Sprawiedliwość",
+    "membersCount": 147
+  },
+  {
+    "id": "RozwojPlus",
+    "name": "Klub Parlamentarny Rozwój Plus",
+    "membersCount": 40
+  },
+  {
+    "id": "PSL-TD",
+    "name": "Klub Parlamentarny Polskie Stronnictwo Ludowe - Trzecia Droga",
+    "membersCount": 32
+  },
+  {
+    "id": "Lewica",
+    "name": "Koalicyjny Klub Parlamentarny Lewicy (Nowa Lewica, PPS, Unia Pracy)",
+    "membersCount": 21
+  },
+  {
+    "id": "Konfederacja",
+    "name": "Klub Poselski Konfederacja",
+    "membersCount": 17
+  },
+  {
+    "id": "Centrum",
+    "name": "Klub Parlamentarny Centrum",
+    "membersCount": 15
+  },
+  {
+    "id": "Polska2050",
+    "name": "Klub Parlamentarny Polska 2050",
+    "membersCount": 15
+  },
+  {
+    "id": "niez.",
+    "name": "Posłowie niezrzeszeni",
+    "membersCount": 8
+  },
+  {
+    "id": "Razem",
+    "name": "Koło Poselskie Razem",
+    "membersCount": 4
+  },
+  {
+    "id": "Demokracja",
+    "name": "Koło Poselskie Demokracja Bezpośrednia",
+    "membersCount": 3
+  },
+  {
+    "id": "Konfederacja_KP",
+    "name": "Koło Poselskie Konfederacja Korony Polskiej",
+    "membersCount": 3
+  }
+]

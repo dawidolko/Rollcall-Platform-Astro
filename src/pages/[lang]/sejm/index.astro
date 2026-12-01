@@ -1,0 +1,76 @@
+---
+/*
+ * Searchable and filterable directory of Polish Sejm Term 10 MPs (/pl/sejm/ and /en/sejm/).
+ */
+import MemberDirectory from '../../../components/MemberDirectory.vue';
+import SourceBar from '../../../components/SourceBar.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { loadSejmData } from '../../../lib/data';
+import { LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const sejm = loadSejmData();
+const items = sejm.members.map((member) => ({
+  slug: member.slug,
+  fullName: member.fullName,
+  club: member.club,
+  district: member.districtName
+    ? `${member.districtName}${member.districtNum ? ` (${member.districtNum})` : ''}`
+    : '',
+  active: member.active,
+  attendancePct: member.stats.attendancePct,
+  rebellionPct: member.stats.rebellionPct,
+  href: localizedPath(locale, `sejm/mp/${member.slug}`),
+}));
+const clubs = [...new Set(sejm.members.map((member) => member.club))].sort((a, b) =>
+  a.localeCompare(b, 'pl'),
+);
+const labels = {
+  searchLabel: t(locale, 'directory.searchLabel'),
+  searchPlaceholder: t(locale, 'directory.searchPlaceholder'),
+  clubLabel: t(locale, 'directory.clubLabel'),
+  clubAll: t(locale, 'directory.clubAll'),
+  statusLabel: t(locale, 'directory.statusLabel'),
+  statusActive: t(locale, 'directory.statusActive'),
+  statusAll: t(locale, 'directory.statusAll'),
+  countTemplate: t(locale, 'directory.count'),
+  empty: t(locale, 'directory.empty'),
+  colName: t(locale, 'directory.colName'),
+  colClub: t(locale, 'directory.colClub'),
+  colDistrict: t(locale, 'directory.colDistrict'),
+  colAttendance: t(locale, 'directory.colAttendance'),
+  colRebellion: t(locale, 'directory.colRebellion'),
+  inactive: t(locale, 'directory.inactive'),
+  noData: t(locale, 'member.noData'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'directory.sejmTitle')}
+  description={t(locale, 'directory.sejmSubtitle')}
+  pathname={localizedPath(locale, 'sejm')}
+>
+  <h1>{t(locale, 'directory.sejmTitle')}</h1>
+  <p class="lead">{t(locale, 'directory.sejmSubtitle')}</p>
+
+  <SourceBar
+    locale={locale}
+    source={sejm.meta?.source}
+    sourceUrl={sejm.meta?.sourceUrl}
+    updatedAt={sejm.meta?.updatedAt}
+  />
+
+  <MemberDirectory
+    client:load
+    items={items}
+    clubs={clubs}
+    showStatusFilter={true}
+    showDistrict={true}
+    labels={labels}
+  />
+</BaseLayout>

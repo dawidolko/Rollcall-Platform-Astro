@@ -2,10 +2,10 @@
 
 Checked on 2026-11-30. Each source is checked again before v1.0.0: the endpoint, the rate limits, the terms and the attribution text.
 
-| Source | What it gives | Access | Terms |
-| ------ | ------------- | ------ | ----- |
-| Sejm API | MPs, clubs, sittings, votes, interpellations | Public, no key | Public information |
-| European Parliament Open Data Portal | MEPs, plenary sittings, votes | Public, no key | Free reuse with attribution |
+| Source                               | What it gives                                | Access         | Terms                       |
+| ------------------------------------ | -------------------------------------------- | -------------- | --------------------------- |
+| Sejm API                             | MPs, clubs, sittings, votes, interpellations | Public, no key | Public information          |
+| European Parliament Open Data Portal | MEPs, plenary sittings, votes                | Public, no key | Free reuse with attribution |
 
 Refresh: daily.
 

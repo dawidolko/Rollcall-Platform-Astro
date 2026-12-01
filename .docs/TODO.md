@@ -4,7 +4,7 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-01)
 
-Only the plan and the folder structure exist. No application code yet. Research notes: Sejm API term 10 is open (499 MPs, about 5,450 votes, about 45 KB per vote detail; the club in a vote is the club at that time). European Parliament Open Data gives 53 current Polish MEPs and roll-call votes under `/meetings/{id}/decisions`. Full member lists on every vote page would be about 300 MB: keep the by-club table in HTML and load member lists from compact per-sitting JSON.
+Data jobs, real snapshots (499 Sejm MPs, 12 clubs, 160 Sejm votes across proceedings 68–69; 53 Polish MEPs, 7 groups, 274 EP roll-call votes across 4 November 2026 plenary meetings), bilingual Astro 5 + Vue 3 screens, Pagefind search index, accessibility panel (`public/a11y/`), SEO endpoints (`robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`), GitHub Actions workflows, unit tests and Playwright + axe WCAG 2.2 AA tests are implemented and passing. Remaining before launch: visual screenshot review and README banner/screenshots, GitHub Pages activation on `rollcall.dawidolko.pl`, optional `PATRONITE_URL` from the owner, and release tag.
 
 ## Rules
 
@@ -24,25 +24,25 @@ Only the plan and the folder structure exist. No application code yet. Research 
 
 ### 1. Application
 
-- [ ] **Data jobs** for the Sejm API and the European Parliament portal.
-- [ ] **Screens:** find a representative, voting record, attendance and votes against own club, one vote explained. Strictly neutral: no scores, no rankings.
+- [x] **Data jobs** for the Sejm API and the European Parliament portal.
+- [x] **Screens:** find a representative, voting record, attendance and votes against own club, one vote explained. Strictly neutral: no scores, no rankings.
 
 ### 2. Quality
 
-- [ ] **Scripts.** `check:secrets`, `typecheck`, `lint`, `format:check`, `test`, `build` and `verify` all exist and pass.
-- [ ] **Tests.** Unit tests of the data jobs and Playwright tests of the main flows and both themes.
-- [ ] **Accessibility, WCAG 2.2 AA.** Landmarks, one h1, skip link, visible focus, full keyboard use (a table alternative for every map and chart), contrast, reduced motion, form labels, 360 px layout. An axe test passes on the main pages.
-- [ ] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
+- [x] **Scripts.** `check:secrets`, `typecheck`, `lint`, `format:check`, `test`, `build` and `verify` all exist and pass.
+- [x] **Tests.** Unit tests of the data jobs and Playwright tests of the main flows and both themes.
+- [x] **Accessibility, WCAG 2.2 AA.** Landmarks, one h1, skip link, visible focus, full keyboard use (a table alternative for every map and chart), contrast, reduced motion, form labels, 360 px layout. An axe test passes on the main pages.
+- [x] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
 - [ ] **Design.** Matches the Design section of the README, differs from the other apps, light and dark, reviewed on screenshots.
 
 ### 3. Support
 
-- [ ] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
+- [x] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
 - [ ] **Patronite.** Read from one `PATRONITE_URL` constant, hidden while empty. The owner gives the address; then add the `custom:` entry to `.github/FUNDING.yml`.
 
 ### 4. Publication
 
-- [ ] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
+- [x] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
 - [ ] **Go live.** Pages with the workflow source, custom domain `rollcall.dawidolko.pl`, HTTPS enforced, the live site checked.
 - [ ] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
 - [ ] **Release.** Version bump, tag and GitHub release with user-facing notes.
