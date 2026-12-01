@@ -45,4 +45,4 @@ Data jobs, real snapshots (499 Sejm MPs, 12 clubs, 160 Sejm votes across proceed
 - [x] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
 - [x] **Go live.** Pages with the workflow source, custom domain `rollcall.dawidolko.pl`, HTTPS enforced, the live site checked.
 - [x] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
-- [ ] **Release.** Version bump, tag and GitHub release with user-facing notes.
+- [x] **Release.** Version bump, tag and GitHub release with user-facing notes.
