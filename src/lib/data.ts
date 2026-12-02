@@ -110,6 +110,8 @@ export interface EpVote {
   date: string;
   topicPl: string;
   topicEn: string;
+  subjectPl?: string | null;
+  subjectEn?: string | null;
   outcome: string | null;
   yes: number;
   no: number;

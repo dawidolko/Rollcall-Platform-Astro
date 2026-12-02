@@ -2,13 +2,14 @@
   "source": "European Parliament Open Data Portal (data.europarl.europa.eu)",
   "sourceUrl": "https://data.europarl.europa.eu/",
   "country": "PL",
-  "updatedAt": "2026-12-01T19:43:20.935Z",
+  "updatedAt": "2026-12-02T17:01:36.991Z",
   "fetchedMeetings": [
     "MTG-PL-2026-11-26",
     "MTG-PL-2026-11-25",
     "MTG-PL-2026-11-24",
-    "MTG-PL-2026-11-12"
+    "MTG-PL-2026-11-12",
+    "MTG-PL-2026-10-22"
   ],
   "totalMembers": 53,
-  "fetchedVotes": 274
+  "fetchedVotes": 350
 }

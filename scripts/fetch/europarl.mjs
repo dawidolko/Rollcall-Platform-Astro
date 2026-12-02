@@ -1,7 +1,8 @@
 /*
  * Fetches official European Parliament Open Data (current Polish MEPs and recent plenary
  * roll-call votes) from data.europarl.europa.eu and writes compact snapshots into
- * data/europarl/ and public/data/europarl/.
+ * data/europarl/ and public/data/europarl/. Each roll call also carries the agenda item it
+ * belongs to (the Polish and English titles the Parliament publishes in vote-results).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -53,6 +54,31 @@ function pickLabel(labelObj, lang) {
     Object.values(labelObj)[0] ||
     ''
   );
+}
+
+async function fetchSubjects(meetingId) {
+  const subjects = new Map();
+  let payload;
+  try {
+    payload = await fetchJsonLd(`/meetings/${meetingId}/vote-results?limit=1000`);
+  } catch (error) {
+    console.log(`vote-results unavailable for ${meetingId}: ${error.message}`);
+    return subjects;
+  }
+  for (const item of Array.isArray(payload?.data) ? payload.data : []) {
+    const label = item.activity_label;
+    if (!label || typeof label !== 'object') continue;
+    const subject = {
+      pl: String(label.pl || '').trim() || null,
+      en: String(label.en || '').trim() || null,
+    };
+    if (!subject.pl && !subject.en) continue;
+    subjects.set(item.activity_id || personIdOf(item.id), subject);
+    for (const child of Array.isArray(item.consists_of) ? item.consists_of : []) {
+      subjects.set(personIdOf(typeof child === 'string' ? child : child?.id), subject);
+    }
+  }
+  return subjects;
 }
 
 async function main() {
@@ -120,6 +146,7 @@ async function main() {
 
     fetchedMeetings.push(meetingId);
     const meetingBallots = {};
+    const subjectByDecision = await fetchSubjects(meetingId);
 
     for (const decision of rollCalls) {
       const voteId = decision.activity_id || personIdOf(decision.id);
@@ -145,6 +172,10 @@ async function main() {
       const topicEn = pickLabel(decision.activity_label, 'en') || topicPl;
       const date = decision.activity_start_date || decision.activity_date || meetingId.slice(7);
       const byClub = computeVoteBreakdown(ballots);
+      const subject =
+        subjectByDecision.get(voteId) ??
+        subjectByDecision.get(personIdOf((decision.inverse_consists_of ?? [])[0])) ??
+        null;
 
       voteRecordsForStats.push({
         id: voteId,
@@ -160,6 +191,8 @@ async function main() {
         date,
         topicPl,
         topicEn,
+        subjectPl: subject?.pl ?? null,
+        subjectEn: subject?.en ?? null,
         outcome: decision.decision_outcome ? personIdOf(decision.decision_outcome) : null,
         yes: Number(decision.number_of_votes_favor) || favorSet.size,
         no: Number(decision.number_of_votes_against) || againstSet.size,
