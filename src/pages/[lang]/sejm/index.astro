@@ -5,12 +5,14 @@
  */
 import MemberDirectory from '../../../components/MemberDirectory.vue';
 import NextSteps from '../../../components/NextSteps.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-import ShareBars from '../../../components/ShareBars.astro';
+import Carousel from '../../../components/Carousel.astro';
+import ClubCard from '../../../components/ClubCard.astro';
+import PageHero from '../../../components/PageHero.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { loadSejmData } from '../../../lib/data';
-import { LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
+import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
 import { memberDirectoryLabels } from '../../../lib/labels';
+import { clubShort, toneClass } from '../../../lib/names';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -23,6 +25,8 @@ const items = sejm.members.map((member) => ({
   fullName: member.fullName,
   sortName: `${member.lastName} ${member.firstName}`,
   club: member.club,
+  clubLabel: clubShort(member.club),
+  tone: toneClass('sejm', member.club),
   district: member.districtName
     ? `${member.districtName}${member.districtNum ? ` (${member.districtNum})` : ''}`
     : '',
@@ -34,8 +38,10 @@ const items = sejm.members.map((member) => ({
 const clubs = [...new Set(sejm.members.map((member) => member.club))].sort((a, b) =>
   a.localeCompare(b, 'pl'),
 );
+const latest = sejm.votes[0];
+const totalSeats = sejm.clubs.reduce((sum, club) => sum + club.membersCount, 0);
 const sections = [
-  { id: 'overview', label: t(locale, 'page.overview') },
+  { id: 'overview', label: t(locale, 'rail.clubsTitle') },
   { id: 'directory', label: t(locale, 'page.directory') },
   { id: 'data-note', label: t(locale, 'page.dataNote') },
 ];
@@ -59,37 +65,64 @@ const dataset = {
   pathname={localizedPath(locale, 'sejm')}
   sections={sections}
   extraJsonLd={[dataset]}
+  heroPreload="sejm-hall"
 >
-  <PageHeader
+  <PageHero
+    slot="hero"
     locale={locale}
+    image="sejm-hall"
+    imageAlt={t(locale, 'hero.sejmPhotoAlt')}
     title={t(locale, 'directory.sejmTitle')}
     lead={t(locale, 'directory.sejmSubtitle')}
+    actions={[
+      { href: '#directory', label: t(locale, 'page.directory'), primary: true },
+      { href: localizedPath(locale, 'sejm/votes'), label: t(locale, 'nav.votes') },
+    ]}
+    figures={[
+      {
+        value: sejm.meta?.activeMembers ?? 0,
+        count: sejm.meta?.activeMembers ?? 0,
+        label: t(locale, 'stats.sejmMembers'),
+        note: t(locale, 'stats.ofTotal', { total: sejm.meta?.totalMembers ?? 0 }),
+      },
+      { value: sejm.clubs.length, count: sejm.clubs.length, label: t(locale, 'stats.clubs') },
+      {
+        value: sejm.meta?.fetchedVotes ?? 0,
+        count: sejm.meta?.fetchedVotes ?? 0,
+        label: t(locale, 'stats.sejmVotes'),
+        note: t(locale, 'stats.ofTerm', { total: sejm.meta?.totalVotesInTerm ?? 0 }),
+      },
+      {
+        value: latest ? formatIsoDate(latest.date, locale) : '–',
+        label: t(locale, 'hero.sejmLatestSitting'),
+        note: latest ? t(locale, 'hero.sejmSittingNote', { sitting: latest.sitting }) : undefined,
+      },
+    ]}
     source={sejm.meta}
   />
 
-  <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
-    <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>
-    <div class="grid-4">
-      <div class="card">
-        <p class="stat-value">{sejm.meta?.activeMembers ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.sejmMembers')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{sejm.clubs.length}</p>
-        <p class="stat-label">{t(locale, 'stats.clubs')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{sejm.meta?.fetchedVotes ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.sejmVotes')}</p>
-      </div>
-    </div>
-    <h3 class="gap-top">{t(locale, 'hemicycle.tableCaption')}</h3>
-    <div class="card">
-      <ShareBars
-        caption={t(locale, 'hemicycle.tableCaption')}
-        rows={sejm.clubs.map((club) => ({ label: club.id, count: club.membersCount }))}
-      />
-    </div>
+  <section id="overview" class="section" aria-labelledby="clubs-heading" data-reveal>
+    <Carousel
+      locale={locale}
+      id="clubs"
+      title={t(locale, 'rail.clubsTitle')}
+      lead={t(locale, 'rail.clubsLead')}
+    >
+      {
+        sejm.clubs.map((club) => (
+          <li>
+            <ClubCard
+              locale={locale}
+              parliament="sejm"
+              id={club.id}
+              seats={club.membersCount}
+              total={totalSeats}
+              href={`${localizedPath(locale, 'sejm')}?club=${encodeURIComponent(club.id)}#directory`}
+            />
+          </li>
+        ))
+      }
+    </Carousel>
   </section>
 
   <section id="directory" class="section" aria-labelledby="directory-heading">

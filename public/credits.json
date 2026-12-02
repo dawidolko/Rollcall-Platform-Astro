@@ -1,11 +1,20 @@
 [
   {
     "id": "sejm-hall",
-    "title": "Sala posiedzeń plenarnych Sejmu (Sejm plenary chamber)",
+    "title": "Sala posiedzeń plenarnych Sejmu",
     "author": "Piotr Waglowski (VaGla)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:100B7152_sala_posiedzen_plenarnych_sejm.jpg",
     "license": "Public domain",
     "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
     "usedFor": "Home page hero, Open Graph image"
+  },
+  {
+    "id": "europarl-hall",
+    "title": "European Parliament hemicycle",
+    "author": "European Parliament (Laia Ros), © European Union 2023, source: EP",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_Parliament_hemicycle.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "usedFor": "European Parliament pages hero"
   }
 ]

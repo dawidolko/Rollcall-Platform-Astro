@@ -1,9 +1,11 @@
 ---
 /*
  * Labelled bar chart (SVG) with a value axis and a data table alternative. Used for the
- * number of roll-call votes per sitting day in the current snapshot.
+ * number of roll-call votes per sitting day in the current snapshot. Ticks are whole numbers
+ * in the page locale.
  */
 import { t, type Locale } from '../lib/i18n';
+import { formatNumber } from '../lib/names';
 
 interface Props {
   locale: Locale;
@@ -25,7 +27,7 @@ const max = Math.max(1, ...rows.map(([, count]) => count));
 const niceMax = Math.ceil(max / 5) * 5 || 5;
 const slot = rows.length > 0 ? (width - left - 8) / rows.length : 0;
 const barWidth = Math.min(48, slot * 0.7);
-const ticks = [0, niceMax / 2, niceMax];
+const ticks = [0, Math.round(niceMax / 2), niceMax];
 const plotHeight = height - bottom - top;
 ---
 
@@ -39,7 +41,7 @@ const plotHeight = height - bottom - top;
           <>
             <line class="axis" x1={left} x2={width - 8} y1={y} y2={y} />
             <text x={left - 6} y={y + 4} text-anchor="end">
-              {tick}
+              {formatNumber(tick, locale)}
             </text>
           </>
         );

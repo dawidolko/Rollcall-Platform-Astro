@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (2026-12-02)
+
+- Polish pages are Polish throughout: European Parliament votes show the agenda title the Parliament publishes in Polish (new `vote-results` step in the data job), political groups, Sejm clubs, country, majority type and outcome come from Polish dictionaries, the source names are translated, image credits are translated, the 404 page shows one language, and numbers, percentages and plurals use `pl-PL`.
+- Every vote now shows its outcome (adopted or rejected) and, for the Sejm, the majority it needed; the breakdown table has full club names, a split bar per club and stacks into cards on phones.
+- Photo headers with live figures on the Sejm, European Parliament and both vote-list pages (new European Parliament chamber photograph, CC BY, credited), card rails with scroll snap and arrow buttons for clubs, groups and the latest matters, and the chamber chart in a muted club palette with a legend that highlights a club's seats.
+- Member pages: profile card with monogram and club colour, attendance and votes-against-club meters, and the voting record grouped by agenda item.
+
 ## 0.3.0 (2026-12-02)
 
 - Lighthouse on the live site: Performance 100, Accessibility 100, Best Practices 100, SEO 100 (mobile and desktop); language switch name now contains its visible text; `llms.txt` uses Markdown links.

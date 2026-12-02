@@ -2,7 +2,7 @@
 /*
  * Displays the official data source attribution and timestamp on every screen, labels a
  * snapshot older than three refresh intervals as stale, or shows a clear "not connected
- * yet" notice when no snapshot is present.
+ * yet" notice when no snapshot is present. Known sources are named in the page language.
  */
 import { isStale } from '../lib/data';
 import { formatIsoDate, t, type Locale } from '../lib/i18n';
@@ -16,6 +16,11 @@ interface Props {
 
 const { locale, source, sourceUrl, updatedAt } = Astro.props;
 const stale = isStale(updatedAt);
+const sourceName = sourceUrl?.includes('sejm.gov.pl')
+  ? t(locale, 'source.sejmName')
+  : sourceUrl?.includes('europarl.europa.eu')
+    ? t(locale, 'source.epName')
+    : source;
 ---
 
 <aside class="source-bar" aria-label={t(locale, 'app.status')}>
@@ -26,10 +31,10 @@ const stale = isStale(updatedAt);
           {t(locale, 'source.attributionPrefix')}{' '}
           {sourceUrl ? (
             <a href={sourceUrl} rel="noopener noreferrer" target="_blank">
-              {source}
+              {sourceName}
             </a>
           ) : (
-            source
+            sourceName
           )}
         </span>
         <span>

@@ -1,0 +1,44 @@
+---
+/*
+ * One roll-call vote as a card for the card rails: date and sitting, outcome, the agenda
+ * title (the link), the item voted on, the result bar and the three counts in text.
+ */
+import ResultBar from './ResultBar.astro';
+import { t, type Locale } from '../lib/i18n';
+import type { Outcome } from '../lib/names';
+
+interface Props {
+  locale: Locale;
+  href: string;
+  meta: string;
+  heading: string;
+  sub?: string;
+  outcome: Outcome;
+  yes: number;
+  no: number;
+  abstain: number;
+}
+
+const { locale, href, meta, heading, sub, outcome, yes, no, abstain } = Astro.props;
+---
+
+<article class={`rail-card vote-card${outcome ? ` is-${outcome}` : ''}`}>
+  <div class="vote-item-head">
+    <p class="vote-item-meta">{meta}</p>
+    {
+      outcome && (
+        <span class={`outcome outcome-${outcome}`}>
+          {t(locale, outcome === 'adopted' ? 'outcome.adopted' : 'outcome.rejected')}
+        </span>
+      )
+    }
+  </div>
+  <h3 class="vote-item-title"><a href={href}>{heading}</a></h3>
+  {sub && <p class="vote-item-sub">{sub}</p>}
+  <ResultBar yes={yes} no={no} abstain={abstain} />
+  <div class="vote-counts">
+    <span class="pill pill-yes">{t(locale, 'vote.yes')}: {yes}</span>
+    <span class="pill pill-no">{t(locale, 'vote.no')}: {no}</span>
+    <span class="pill pill-abstain">{t(locale, 'vote.abstain')}: {abstain}</span>
+  </div>
+</article>

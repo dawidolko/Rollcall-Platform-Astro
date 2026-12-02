@@ -5,12 +5,20 @@
  * and closing call to action.
  */
 import HemicycleChart from '../../components/HemicycleChart.astro';
-import ResultBar from '../../components/ResultBar.astro';
+import Carousel from '../../components/Carousel.astro';
+import VoteCard from '../../components/VoteCard.astro';
 import Hero from '../../components/Hero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { isStale, loadEpData, loadSejmData } from '../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
 import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
+import {
+  capitalize,
+  epOutcome,
+  sejmOutcome,
+  splitAgendaTitle,
+  type Outcome,
+} from '../../lib/names';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -19,8 +27,28 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const sejm = loadSejmData();
 const ep = loadEpData();
-const recentSejmVotes = sejm.votes.slice(0, 5);
-const recentEpVotes = ep.votes.slice(0, 5);
+function distinctHeadings<T extends { heading: string }>(items: T[], limit: number): T[] {
+  const seen = new Set<string>();
+  return items.filter((item) => !seen.has(item.heading) && seen.add(item.heading)).slice(0, limit);
+}
+const sejmItems = sejm.votes.slice(0, 120).map((vote) => ({
+  ...vote,
+  heading: splitAgendaTitle(vote.title).text,
+  sub: vote.topic ? capitalize(vote.topic) : '',
+  result: sejmOutcome(vote.yes, vote.majorityVotes) as Outcome,
+}));
+const recentSejmVotes = distinctHeadings(sejmItems, 9);
+const epItems = ep.votes.slice(0, 200).map((vote) => {
+  const reference = locale === 'pl' ? vote.topicPl : vote.topicEn;
+  const subject = (locale === 'pl' ? vote.subjectPl : vote.subjectEn) ?? null;
+  return {
+    ...vote,
+    heading: subject ?? reference,
+    sub: subject ? reference : '',
+    result: epOutcome(vote.outcome),
+  };
+});
+const recentEpVotes = distinctHeadings(epItems, 9);
 const sections = [
   { id: 'chamber', label: t(locale, 'home.chamberNav') },
   { id: 'latest', label: t(locale, 'recentVotes.title') },
@@ -81,74 +109,53 @@ const statusRows = [
     <h2 id="recent-votes-heading">{t(locale, 'recentVotes.title')}</h2>
     <p class="muted">{t(locale, 'recentVotes.subtitle')}</p>
 
-    <div class="grid-2">
+    <div class="rail-columns">
       <div>
-        <h3>{t(locale, 'nav.sejm')}</h3>
-        <ul class="vote-list">
+        <Carousel locale={locale} id="rail-sejm" title={t(locale, 'nav.sejm')} headingLevel="h3">
           {
             recentSejmVotes.map((vote) => (
-              <li class="vote-item">
-                <p class="vote-item-meta">
-                  {formatIsoDate(vote.date, locale)} ·{' '}
-                  {t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })}
-                </p>
-                <p class="vote-item-title">
-                  <a href={localizedPath(locale, `sejm/votes/${vote.id}`)}>{vote.topic}</a>
-                </p>
-                <ResultBar yes={vote.yes} no={vote.no} abstain={vote.abstain} />
-                <div class="vote-counts">
-                  <span class="pill pill-yes">
-                    {t(locale, 'vote.yes')}: {vote.yes}
-                  </span>
-                  <span class="pill pill-no">
-                    {t(locale, 'vote.no')}: {vote.no}
-                  </span>
-                  <span class="pill pill-abstain">
-                    {t(locale, 'vote.abstain')}: {vote.abstain}
-                  </span>
-                </div>
+              <li>
+                <VoteCard
+                  locale={locale}
+                  href={localizedPath(locale, `sejm/votes/${vote.id}`)}
+                  meta={`${formatIsoDate(vote.date, locale)}, ${t(locale, 'votes.sittingShort', { sitting: vote.sitting, num: vote.votingNumber })}`}
+                  heading={vote.heading}
+                  sub={vote.sub}
+                  outcome={vote.result}
+                  yes={vote.yes}
+                  no={vote.no}
+                  abstain={vote.abstain}
+                />
               </li>
             ))
           }
-        </ul>
-        <p>
-          <a href={localizedPath(locale, 'sejm/votes')}>{t(locale, 'recentVotes.allSejm')} →</a>
+        </Carousel>
+        <p class="flush">
+          <a href={localizedPath(locale, 'sejm/votes')}>{t(locale, 'recentVotes.allSejm')}</a>
         </p>
       </div>
-
       <div>
-        <h3>{t(locale, 'nav.europarl')}</h3>
-        <ul class="vote-list">
+        <Carousel locale={locale} id="rail-ep" title={t(locale, 'nav.europarl')} headingLevel="h3">
           {
             recentEpVotes.map((vote) => (
-              <li class="vote-item">
-                <p class="vote-item-meta">
-                  {formatIsoDate(vote.date, locale)} ·{' '}
-                  {t(locale, 'votes.meeting', { meeting: vote.meetingId })}
-                </p>
-                <p class="vote-item-title">
-                  <a href={localizedPath(locale, `europarl/votes/${vote.id}`)}>
-                    {locale === 'pl' ? vote.topicPl : vote.topicEn}
-                  </a>
-                </p>
-                <ResultBar yes={vote.yes} no={vote.no} abstain={vote.abstain} />
-                <div class="vote-counts">
-                  <span class="pill pill-yes">
-                    {t(locale, 'vote.yes')}: {vote.yes}
-                  </span>
-                  <span class="pill pill-no">
-                    {t(locale, 'vote.no')}: {vote.no}
-                  </span>
-                  <span class="pill pill-abstain">
-                    {t(locale, 'vote.abstain')}: {vote.abstain}
-                  </span>
-                </div>
+              <li>
+                <VoteCard
+                  locale={locale}
+                  href={localizedPath(locale, `europarl/votes/${vote.id}`)}
+                  meta={`${formatIsoDate(vote.date, locale)}, ${t(locale, 'votes.meeting')}`}
+                  heading={vote.heading}
+                  sub={vote.sub}
+                  outcome={vote.result}
+                  yes={vote.yes}
+                  no={vote.no}
+                  abstain={vote.abstain}
+                />
               </li>
             ))
           }
-        </ul>
-        <p>
-          <a href={localizedPath(locale, 'europarl/votes')}>{t(locale, 'recentVotes.allEp')} →</a>
+        </Carousel>
+        <p class="flush">
+          <a href={localizedPath(locale, 'europarl/votes')}>{t(locale, 'recentVotes.allEp')}</a>
         </p>
       </div>
     </div>

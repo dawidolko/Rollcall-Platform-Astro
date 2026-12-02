@@ -1,0 +1,91 @@
+---
+/*
+ * Photographic header for the main inner pages (Sejm, European Parliament and both vote
+ * lists): breadcrumb, the single h1, one-sentence purpose, actions, live figures from the
+ * latest snapshot and the data source line, over a licensed chamber photograph with a solid
+ * scrim that keeps text above 4.5:1 contrast.
+ */
+import SourceBar from './SourceBar.astro';
+import { localizedPath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  image: 'sejm-hall' | 'europarl-hall';
+  imageAlt: string;
+  title: string;
+  lead: string;
+  crumb?: { href: string; label: string };
+  actions?: Array<{ href: string; label: string; primary?: boolean }>;
+  figures: Array<{ value: string | number; label: string; note?: string; count?: number }>;
+  source?: { source?: string | null; sourceUrl?: string | null; updatedAt?: string | null } | null;
+}
+
+const { locale, image, imageAlt, title, lead, crumb, actions = [], figures, source } = Astro.props;
+const set = (format: string) =>
+  [640, 1024, 1600].map((width) => `/images/${image}-${width}.${format} ${width}w`).join(', ');
+---
+
+<section class={`hero page-hero page-hero-${image}`} aria-labelledby="page-hero-title">
+  <div class="hero-photo">
+    <picture>
+      <source type="image/avif" srcset={set('avif')} sizes="100vw" />
+      <source type="image/webp" srcset={set('webp')} sizes="100vw" />
+      <img
+        src={`/images/${image}-1024.jpg`}
+        srcset={set('jpg')}
+        sizes="100vw"
+        width="1600"
+        height="1067"
+        alt={imageAlt}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
+  <div class="container page-hero-inner">
+    <p class="crumbs">
+      <a href={localizedPath(locale)}>{t(locale, 'nav.home')}</a>
+      {crumb && <span aria-hidden="true"> / </span>}
+      {crumb && <a href={crumb.href}>{crumb.label}</a>}
+    </p>
+    <h1 id="page-hero-title">{title}</h1>
+    <p class="lead">{lead}</p>
+    {
+      actions.length > 0 && (
+        <div class="cta-row">
+          {actions.map((action) => (
+            <a class={action.primary ? 'btn' : 'btn-secondary'} href={action.href}>
+              {action.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+    <ul class="hero-tiles page-hero-tiles" aria-label={t(locale, 'hero.tilesLabel')}>
+      {
+        figures.map((figure) => (
+          <li class="tile">
+            <p
+              class={typeof figure.value === 'string' ? 'tile-value is-text' : 'tile-value'}
+              data-count={figure.count}
+            >
+              {figure.value}
+            </p>
+            <p class="tile-label">{figure.label}</p>
+            {figure.note && <p class="tile-note">{figure.note}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    {
+      source !== undefined && (
+        <SourceBar
+          locale={locale}
+          source={source?.source}
+          sourceUrl={source?.sourceUrl}
+          updatedAt={source?.updatedAt}
+        />
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+/*
+ * One club, circle or political group as a card for the card rails: short name with its
+ * colour, full name, seats, share of the chamber with a meter, and a link that opens the
+ * member list filtered to that group.
+ */
+import { t, type Locale } from '../lib/i18n';
+import { clubShort, formatPercent, groupName, toneClass, type Parliament } from '../lib/names';
+
+interface Props {
+  locale: Locale;
+  parliament: Parliament;
+  id: string;
+  seats: number;
+  total: number;
+  href: string;
+}
+
+const { locale, parliament, id, seats, total, href } = Astro.props;
+const share = total > 0 ? (seats / total) * 100 : 0;
+---
+
+<article class={`rail-card club-card ${toneClass(parliament, id)}`}>
+  <h3 class="flush"><span class="club-chip">{clubShort(id)}</span></h3>
+  <p class="club-full">{groupName(parliament, id, locale)}</p>
+  <p class="club-seats">{seats}</p>
+  <p class="share-note">
+    {
+      t(locale, parliament === 'sejm' ? 'club.seats' : 'club.meps', {
+        share: formatPercent(share, locale),
+      })
+    }
+  </p>
+  <div class="meter" aria-hidden="true">
+    <svg viewBox="0 0 100 4" preserveAspectRatio="none" focusable="false">
+      <rect class="meter-fill" x="0" y="0" width={share.toFixed(1)} height="4"></rect>
+    </svg>
+  </div>
+  <a class="card-link" href={href}>
+    {t(locale, 'club.showMembers', { club: clubShort(id) })}
+  </a>
+</article>

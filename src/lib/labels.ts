@@ -26,6 +26,8 @@ export function voteDirectoryLabels(locale: Locale) {
     yes: t(locale, 'vote.yes'),
     no: t(locale, 'vote.no'),
     abstain: t(locale, 'vote.abstain'),
+    adopted: t(locale, 'outcome.adopted'),
+    rejected: t(locale, 'outcome.rejected'),
     pager: pagerLabels(locale),
   };
 }

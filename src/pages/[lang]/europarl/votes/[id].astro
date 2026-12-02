@@ -6,6 +6,7 @@
 import VoteView from '../../../../components/VoteView.astro';
 import { loadEpData, type EpVote } from '../../../../lib/data';
 import { LOCALES, t, type Locale } from '../../../../lib/i18n';
+import { epOutcome } from '../../../../lib/names';
 
 export function getStaticPaths() {
   const ep = loadEpData();
@@ -19,25 +20,29 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Locale;
 const { vote, meta } = Astro.props as { vote: EpVote; meta: ReturnType<typeof loadEpData>['meta'] };
-const topic = locale === 'pl' ? vote.topicPl : vote.topicEn;
+const reference = locale === 'pl' ? vote.topicPl : vote.topicEn;
+const subject = (locale === 'pl' ? vote.subjectPl : vote.subjectEn) ?? null;
 ---
 
 <VoteView
   locale={locale}
   parliament="europarl"
   id={vote.id}
-  topic={topic}
+  topic={subject ?? reference}
+  subtitle={subject ? reference : undefined}
+  documentTitle={subject ? `${reference}: ${subject}` : reference}
   date={vote.date}
-  metaLine={t(locale, 'votes.meeting', { meeting: vote.meetingId })}
+  metaLine={t(locale, 'votes.meeting')}
+  outcome={epOutcome(vote.outcome)}
+  outcomeNote={t(locale, 'vote.epChamber', { yes: vote.yes, no: vote.no, abstain: vote.abstain })}
   tiles={[
-    { value: vote.plYes, label: `${t(locale, 'vote.yes')} (PL)` },
-    { value: vote.plNo, label: `${t(locale, 'vote.no')} (PL)` },
-    { value: vote.plAbstain, label: `${t(locale, 'vote.abstain')} (PL)` },
-    { value: vote.plAbsent, label: `${t(locale, 'vote.absent')} (PL)` },
+    { value: vote.plYes, label: `${t(locale, 'vote.yes')} (PL)`, kind: 'yes' },
+    { value: vote.plNo, label: `${t(locale, 'vote.no')} (PL)`, kind: 'no' },
+    { value: vote.plAbstain, label: `${t(locale, 'vote.abstain')} (PL)`, kind: 'abstain' },
+    { value: vote.plAbsent, label: `${t(locale, 'vote.absent')} (PL)`, kind: 'absent' },
   ]}
   bar={{ yes: vote.plYes, no: vote.plNo, abstain: vote.plAbstain }}
-  notice={t(locale, 'vote.epTotalNote', { yes: vote.yes, no: vote.no, abstain: vote.abstain })}
-  officialUrl="https://data.europarl.europa.eu/en/home"
+  officialUrl={`https://data.europarl.europa.eu/${locale}/home`}
   officialLabel={t(locale, 'vote.officialSource')}
   byClub={vote.byClub}
   ballotsUrl={`/data/europarl/meeting-${vote.meetingId}.json`}

@@ -1,8 +1,9 @@
 ---
 /*
- * Shared body of a Sejm or European Parliament roll-call vote page: result tiles with a
- * proportional bar, breakdown by club or group, on-demand paginated member ballot list and
- * the link to the official record.
+ * Shared body of a Sejm or European Parliament roll-call vote page: the outcome (adopted or
+ * rejected) with the required majority, result tiles with shares and a proportional bar, the
+ * breakdown by club or group with full names and split bars, the on-demand paginated member
+ * ballot list and the link to the official record.
  */
 import BallotLoader from './BallotLoader.vue';
 import NextSteps from './NextSteps.astro';
@@ -12,6 +13,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { ClubBreakdownRow } from '../lib/data';
 import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
 import { ballotLabels } from '../lib/labels';
+import { ballotShare } from '../lib/data';
+import { clubShort, formatPercent, groupName, toneClass, type Outcome } from '../lib/names';
 
 interface Props {
   locale: Locale;
@@ -19,9 +22,12 @@ interface Props {
   id: string;
   topic: string;
   subtitle?: string;
+  documentTitle?: string;
   date: string;
   metaLine: string;
-  tiles: Array<{ value: number; label: string }>;
+  tiles: Array<{ value: number; label: string; kind: 'yes' | 'no' | 'abstain' | 'absent' }>;
+  outcome: Outcome;
+  outcomeNote?: string;
   bar: { yes: number; no: number; abstain: number };
   notice?: string;
   officialUrl: string | null;
@@ -37,9 +43,12 @@ const {
   id,
   topic,
   subtitle,
+  documentTitle,
   date,
   metaLine,
   tiles,
+  outcome,
+  outcomeNote,
   bar,
   notice,
   officialUrl,
@@ -63,12 +72,30 @@ function majorityLabel(code: string | null) {
   return t(locale, 'vote.valueTie');
 }
 const listHref = localizedPath(locale, `${parliament}/votes`);
+const tileTotal = tiles.reduce((sum, tile) => sum + tile.value, 0);
+const castTotal = bar.yes + bar.no + bar.abstain;
+function tileShare(tile: { value: number; kind: string }) {
+  if (tile.kind === 'absent') {
+    return t(locale, 'vote.shareOfMembers', {
+      pct: formatPercent(tileTotal > 0 ? (tile.value / tileTotal) * 100 : 0, locale),
+    });
+  }
+  return t(locale, 'vote.shareOfCast', {
+    pct: formatPercent(castTotal > 0 ? (tile.value / castTotal) * 100 : 0, locale),
+  });
+}
+function majorityPill(code: string | null) {
+  if (code === 'YES') return 'pill pill-yes';
+  if (code === 'NO') return 'pill pill-no';
+  if (code === 'ABSTAIN') return 'pill pill-abstain';
+  return 'pill pill-absent';
+}
 ---
 
 <BaseLayout
   locale={locale}
-  title={topic}
-  description={`${topic} — ${metaLine}`}
+  title={documentTitle ?? topic}
+  description={`${documentTitle ?? topic} — ${formatIsoDate(date, locale)}, ${metaLine}`}
   pathname={localizedPath(locale, `${parliament}/votes/${id}`)}
   sections={sections}
 >
@@ -83,24 +110,61 @@ const listHref = localizedPath(locale, `${parliament}/votes`);
 
   <section id="result" class="section" aria-labelledby="result-heading" data-reveal>
     <h2 id="result-heading">{t(locale, 'vote.resultNav')}</h2>
-    {notice && <p class="notice-box">{notice}</p>}
-    <ResultBar yes={bar.yes} no={bar.no} abstain={bar.abstain} />
-    <div class="grid-4">
+    <div class="card result-panel">
       {
-        tiles.map((tile) => (
-          <div class="card">
-            <p class="stat-value">{tile.value}</p>
-            <p class="stat-label">{tile.label}</p>
+        (outcome || outcomeNote) && (
+          <div class="result-panel-head">
+            {outcome && (
+              <span class={`outcome outcome-${outcome}`}>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  {outcome === 'adopted' ? (
+                    <path
+                      d="M3 8.5l3 3 7-7"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  ) : (
+                    <path
+                      d="M4 4l8 8M12 4l-8 8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  )}
+                </svg>
+                {t(locale, outcome === 'adopted' ? 'outcome.adopted' : 'outcome.rejected')}
+              </span>
+            )}
+            {outcomeNote && <p>{outcomeNote}</p>}
           </div>
-        ))
+        )
       }
+      {notice && <p class="muted flush">{notice}</p>}
+      <ResultBar yes={bar.yes} no={bar.no} abstain={bar.abstain} />
+      <ul class="result-tiles">
+        {
+          tiles.map((tile) => (
+            <li class={`result-tile is-${tile.kind}`}>
+              <p class="stat-value" data-count={tile.value}>
+                {tile.value}
+              </p>
+              <p class="stat-label">{tile.label}</p>
+              <p class="share">{tileShare(tile)}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
   <section id="by-club" class="section" aria-labelledby="by-club-heading" data-reveal>
     <h2 id="by-club-heading">{t(locale, 'vote.byClubTitle')}</h2>
     <p class="muted">{t(locale, isSejm ? 'vote.byClubNote' : 'vote.byGroupNoteEp')}</p>
-    <div class="table-scroll">
+    <div class="table-scroll stack-table">
       <table>
         <caption>{t(locale, 'vote.byClubTitle')}</caption>
         <thead>
@@ -116,17 +180,60 @@ const listHref = localizedPath(locale, `${parliament}/votes`);
         </thead>
         <tbody>
           {
-            byClub.map((row) => (
-              <tr>
-                <td>{row.club}</td>
-                <td class="num">{row.yes}</td>
-                <td class="num">{row.no}</td>
-                <td class="num">{row.abstain}</td>
-                <td class="num">{row.absent}</td>
-                <td class="num">{row.total}</td>
-                <td>{majorityLabel(row.majority)}</td>
-              </tr>
-            ))
+            byClub.map((row) => {
+              const [yesPct, noPct, abstainPct] = ballotShare(row.yes, row.no, row.abstain);
+              return (
+                <tr>
+                  <td class="stack-head">
+                    <span class={`club-chip ${toneClass(parliament, row.club)}`}>
+                      {clubShort(row.club)}
+                    </span>
+                    <span class="club-full">{groupName(parliament, row.club, locale)}</span>
+                    <svg
+                      class="split-bar"
+                      viewBox="0 0 100 6"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect class="result-yes" x="0" y="0" width={yesPct.toFixed(2)} height="6" />
+                      <rect
+                        class="result-no"
+                        x={yesPct.toFixed(2)}
+                        y="0"
+                        width={noPct.toFixed(2)}
+                        height="6"
+                      />
+                      <rect
+                        class="result-abstain"
+                        x={(yesPct + noPct).toFixed(2)}
+                        y="0"
+                        width={abstainPct.toFixed(2)}
+                        height="6"
+                      />
+                    </svg>
+                  </td>
+                  <td class="num" data-label={t(locale, 'vote.yes')}>
+                    {row.yes}
+                  </td>
+                  <td class="num" data-label={t(locale, 'vote.no')}>
+                    {row.no}
+                  </td>
+                  <td class="num" data-label={t(locale, 'vote.abstain')}>
+                    {row.abstain}
+                  </td>
+                  <td class="num" data-label={t(locale, 'vote.absent')}>
+                    {row.absent}
+                  </td>
+                  <td class="num" data-label={t(locale, 'vote.total')}>
+                    {row.total}
+                  </td>
+                  <td data-label={t(locale, 'vote.majority')}>
+                    <span class={majorityPill(row.majority)}>{majorityLabel(row.majority)}</span>
+                  </td>
+                </tr>
+              );
+            })
           }
         </tbody>
       </table>

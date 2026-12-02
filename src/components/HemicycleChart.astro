@@ -1,10 +1,12 @@
 ---
 /*
- * Renders the chamber hemicycle SVG visual together with a full accessible HTML table
- * alternative listing exact seat counts and shares per parliamentary club.
+ * Renders the chamber hemicycle SVG in the muted club palette, a legend of toggle buttons that
+ * highlight one club's seats, and a full accessible HTML table alternative listing the full
+ * club name, exact seat count and share (pl-PL or en-GB number format).
  */
 import { buildHemicycle, type ClubSeatCount } from '../lib/hemicycle';
 import { t, type Locale } from '../lib/i18n';
+import { clubShort, formatPercent, groupName, toneClass } from '../lib/names';
 
 interface Props {
   locale: Locale;
@@ -22,7 +24,7 @@ const totalSeats = clubs.reduce((sum, club) => sum + club.membersCount, 0);
 
   {
     seats.length > 0 && (
-      <div class="hemicycle-wrap">
+      <div class="hemicycle-wrap" data-hemicycle>
         <svg
           class="hemicycle-svg"
           viewBox="0 0 560 290"
@@ -30,16 +32,30 @@ const totalSeats = clubs.reduce((sum, club) => sum + club.membersCount, 0);
           aria-label={t(locale, 'hemicycle.ariaLabel')}
         >
           {seats.map((seat) => (
-            <circle cx={seat.x} cy={seat.y} r="4.2" fill={`var(--seat-${seat.toneIndex})`}>
-              <title>{seat.club}</title>
+            <circle
+              cx={seat.x}
+              cy={seat.y}
+              r="4.6"
+              class={`seat ${toneClass('sejm', seat.club)}`}
+              data-club={seat.club}
+            >
+              <title>{clubShort(seat.club)}</title>
             </circle>
           ))}
         </svg>
-        <ul class="legend">
-          {clubs.map((club, index) => (
+        <ul class="legend" aria-label={t(locale, 'hemicycle.legendLabel')}>
+          {clubs.map((club) => (
             <li>
-              <span class={`swatch seat-bg-${index % 12}`} />
-              {club.id} ({club.membersCount})
+              <button
+                type="button"
+                class={`legend-btn ${toneClass('sejm', club.id)}`}
+                aria-pressed="false"
+                data-club={club.id}
+                title={groupName('sejm', club.id, locale)}
+              >
+                <span class="swatch" aria-hidden="true" />
+                {clubShort(club.id)} <strong>{club.membersCount}</strong>
+              </button>
             </li>
           ))}
         </ul>
@@ -47,31 +63,40 @@ const totalSeats = clubs.reduce((sum, club) => sum + club.membersCount, 0);
     )
   }
 
-  <div class="table-scroll">
-    <table>
-      <caption>{t(locale, 'hemicycle.tableCaption')}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{t(locale, 'hemicycle.colClub')}</th>
-          <th scope="col" class="num">{t(locale, 'hemicycle.colSeats')}</th>
-          <th scope="col" class="num">{t(locale, 'hemicycle.colShare')}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          clubs.map((club) => {
-            const share =
-              totalSeats > 0 ? ((club.membersCount / totalSeats) * 100).toFixed(1) : '0.0';
-            return (
+  <details class="table-details">
+    <summary>{t(locale, 'chart.showTable')}</summary>
+    <div class="table-scroll">
+      <table>
+        <caption>{t(locale, 'hemicycle.tableCaption')}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'hemicycle.colClub')}</th>
+            <th scope="col" class="num">{t(locale, 'hemicycle.colSeats')}</th>
+            <th scope="col" class="num">{t(locale, 'hemicycle.colShare')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            clubs.map((club) => (
               <tr>
-                <td>{club.id}</td>
+                <td>
+                  <span class={`club-chip ${toneClass('sejm', club.id)}`}>
+                    {clubShort(club.id)}
+                  </span>
+                  <span class="club-full">{groupName('sejm', club.id, locale)}</span>
+                </td>
                 <td class="num">{club.membersCount}</td>
-                <td class="num">{share}%</td>
+                <td class="num">
+                  {formatPercent(
+                    totalSeats > 0 ? (club.membersCount / totalSeats) * 100 : 0,
+                    locale,
+                  )}
+                </td>
               </tr>
-            );
-          })
-        }
-      </tbody>
-    </table>
-  </div>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
 </section>

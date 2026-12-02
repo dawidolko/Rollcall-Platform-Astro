@@ -1,6 +1,7 @@
 /*
  * Bilingual dictionary loader and translation helper for Polish (pl) and English (en).
- * All visible strings are sourced strictly from lang/pl.json and lang/en.json.
+ * All visible strings are sourced strictly from lang/pl.json and lang/en.json; tp() picks the
+ * Polish or English plural form with Intl.PluralRules.
  */
 import en from '../../lang/en.json';
 import pl from '../../lang/pl.json';
@@ -23,6 +24,27 @@ export function t(
   return template.replace(/\{(\w+)\}/g, (_, token: string) =>
     Object.hasOwn(params, token) ? String(params[token]) : `{${token}}`,
   );
+}
+
+const PLURAL_KEYS = {
+  'stats.groups': {
+    one: 'stats.groups.one',
+    few: 'stats.groups.few',
+    many: 'stats.groups.many',
+    other: 'stats.groups.other',
+  },
+  'stats.meetings': {
+    one: 'stats.meetings.one',
+    few: 'stats.meetings.few',
+    many: 'stats.meetings.many',
+    other: 'stats.meetings.other',
+  },
+} as const satisfies Record<string, Record<'one' | 'few' | 'many' | 'other', MessageKey>>;
+
+export function tp(locale: Locale, base: keyof typeof PLURAL_KEYS, count: number): string {
+  const rule = new Intl.PluralRules(locale === 'pl' ? 'pl-PL' : 'en-GB').select(count);
+  const form = rule === 'one' || rule === 'few' || rule === 'many' ? rule : 'other';
+  return t(locale, PLURAL_KEYS[base][form], { count });
 }
 
 export function alternateLocale(locale: Locale): Locale {

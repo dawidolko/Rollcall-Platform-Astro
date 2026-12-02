@@ -4,7 +4,8 @@
  * preloaded as the LCP image) behind the headline, plus live tiles built from the latest
  * Sejm and European Parliament snapshots. A solid scrim keeps text above 4.5:1 contrast.
  */
-import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
+import { formatIsoDate, localizedPath, t, tp, type Locale } from '../lib/i18n';
+import { capitalize, splitAgendaTitle } from '../lib/names';
 import type { EpMeta, EpVote, SejmMeta, SejmVote } from '../lib/data';
 import { votesPerDay } from '../lib/data';
 import Sparkline from './Sparkline.astro';
@@ -74,8 +75,11 @@ const asOf = (iso?: string | null) => (iso ? formatIsoDate(iso, locale) : '');
         <div class="hero-latest">
           <h2>{t(locale, 'hero.latest')}</h2>
           <p>
-            <a href={localizedPath(locale, `sejm/votes/${latest.id}`)}>{latest.topic}</a>
+            <a href={localizedPath(locale, `sejm/votes/${latest.id}`)}>
+              {splitAgendaTitle(latest.title).text}
+            </a>
           </p>
+          <p class="tile-note">{capitalize(latest.topic)}</p>
           <p class="tile-note">
             {formatIsoDate(latest.date, locale)} ·{' '}
             {t(locale, 'votes.sitting', { sitting: latest.sitting, num: latest.votingNumber })}
@@ -122,14 +126,14 @@ const asOf = (iso?: string | null) => (iso ? formatIsoDate(iso, locale) : '');
         <p class="tile-value" data-count={epMeta?.totalMembers ?? 0}>{epMeta?.totalMembers ?? 0}</p>
         <p class="tile-label">{t(locale, 'stats.epMembers')}</p>
         <p class="tile-note">
-          {t(locale, 'stats.groups', { count: epGroups })} · {asOf(epMeta?.updatedAt)}
+          {tp(locale, 'stats.groups', epGroups)} · {asOf(epMeta?.updatedAt)}
         </p>
       </li>
       <li class="tile">
         <p class="tile-value" data-count={epMeta?.fetchedVotes ?? 0}>{epMeta?.fetchedVotes ?? 0}</p>
         <p class="tile-label">{t(locale, 'stats.epVotes')}</p>
         <p class="tile-note">
-          {t(locale, 'stats.meetings', { count: epMeta?.fetchedMeetings.length ?? 0 })}
+          {tp(locale, 'stats.meetings', epMeta?.fetchedMeetings.length ?? 0)}
         </p>
         <Sparkline values={epDays} />
       </li>

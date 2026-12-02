@@ -1,14 +1,22 @@
 ---
 /*
  * Sources page (/pl/sources/ and /en/sources/): the official data sources with their terms and
- * last update, plus the visible image credits read from public/credits.json.
+ * last update, plus the visible image credits read from public/credits.json (title, use and
+ * licence translated through the language files).
  */
 import NextSteps from '../../components/NextSteps.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import credits from '../../../public/credits.json';
 import { loadEpData, loadSejmData } from '../../lib/data';
-import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
+import {
+  formatIsoDate,
+  LOCALES,
+  localizedPath,
+  t,
+  type Locale,
+  type MessageKey,
+} from '../../lib/i18n';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -22,6 +30,17 @@ const sections = [
   { id: 'refresh', label: t(locale, 'sources.refreshTitle') },
   { id: 'image-credits', label: t(locale, 'sources.creditsTitle') },
 ];
+const CREDIT_KEYS: Record<string, { title: MessageKey; usedFor: MessageKey }> = {
+  'sejm-hall': { title: 'credits.sejmHall.title', usedFor: 'credits.sejmHall.usedFor' },
+  'europarl-hall': { title: 'credits.europarlHall.title', usedFor: 'credits.europarlHall.usedFor' },
+};
+function creditText(id: string, field: 'title' | 'usedFor', fallback: string) {
+  const keys = CREDIT_KEYS[id];
+  return keys ? t(locale, keys[field]) : fallback;
+}
+function licenseText(license: string) {
+  return license === 'Public domain' ? t(locale, 'credits.publicDomain') : license;
+}
 const rows = [
   { name: t(locale, 'status.sejmName'), meta: sejm.meta, terms: t(locale, 'sources.sejmTerms') },
   { name: t(locale, 'status.epName'), meta: ep.meta, terms: t(locale, 'sources.epTerms') },
@@ -88,9 +107,10 @@ const rows = [
         credits.map((credit) => (
           <li>
             <a href={credit.sourceUrl} rel="noopener noreferrer" target="_blank">
-              {credit.title}
-            </a>
-            — {credit.author}, {credit.license}. {credit.usedFor}.
+              {creditText(credit.id, 'title', credit.title)}
+            </a>{' '}
+            — {credit.author}, {licenseText(credit.license)}.{' '}
+            {creditText(credit.id, 'usedFor', credit.usedFor)}.
           </li>
         ))
       }

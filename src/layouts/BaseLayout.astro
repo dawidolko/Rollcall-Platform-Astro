@@ -29,7 +29,7 @@ interface Props {
   description?: string;
   pathname: string;
   noindex?: boolean;
-  heroPreload?: boolean;
+  heroPreload?: boolean | 'sejm-hall' | 'europarl-hall';
   sections?: Array<{ id: string; label: string }>;
   extraJsonLd?: Record<string, unknown>[];
 }
@@ -84,6 +84,7 @@ const isCurrent = (href: string) => {
   if (href === sejmHref) return pathname.startsWith(sejmHref) && !pathname.startsWith(votesHref);
   return pathname.startsWith(href);
 };
+const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
 ---
 
 <!doctype html>
@@ -118,12 +119,12 @@ const isCurrent = (href: string) => {
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     {
-      heroPreload && (
+      preloadImage && (
         <link
           rel="preload"
           as="image"
           type="image/avif"
-          imagesrcset="/images/sejm-hall-640.avif 640w, /images/sejm-hall-1024.avif 1024w, /images/sejm-hall-1600.avif 1600w"
+          imagesrcset={`/images/${preloadImage}-640.avif 640w, /images/${preloadImage}-1024.avif 1024w, /images/${preloadImage}-1600.avif 1600w`}
           imagesizes="100vw"
           fetchpriority="high"
         />
@@ -264,7 +265,7 @@ const isCurrent = (href: string) => {
           <p class="footer-title">{t(locale, 'app.name')}</p>
           <p>{t(locale, 'footer.license')}</p>
           <p>
-            {t(locale, 'footer.related')}
+            {t(locale, 'footer.related')}{' '}
             <a href={RELATED_VERIFIRM_URL} rel="noopener noreferrer" target="_blank">Verifirm</a>
           </p>
         </div>

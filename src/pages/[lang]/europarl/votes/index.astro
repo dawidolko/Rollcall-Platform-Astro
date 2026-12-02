@@ -5,12 +5,15 @@
  */
 import BarChart from '../../../../components/BarChart.astro';
 import NextSteps from '../../../../components/NextSteps.astro';
-import PageHeader from '../../../../components/PageHeader.astro';
+import Carousel from '../../../../components/Carousel.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import VoteCard from '../../../../components/VoteCard.astro';
 import VoteDirectory from '../../../../components/VoteDirectory.vue';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { loadEpData, votesPerDay } from '../../../../lib/data';
-import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
+import { formatIsoDate, LOCALES, localizedPath, t, tp, type Locale } from '../../../../lib/i18n';
 import { voteDirectoryLabels } from '../../../../lib/labels';
+import { epOutcome } from '../../../../lib/names';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -18,19 +21,33 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Locale;
 const data = loadEpData();
-const items = data.votes.map((vote) => ({
-  id: vote.id,
-  date: formatIsoDate(vote.date, locale),
-  sortDate: `${vote.date}-${vote.id}`,
-  meta: t(locale, 'votes.meeting', { meeting: vote.meetingId }),
-  topic: locale === 'pl' ? vote.topicPl : vote.topicEn,
-  yes: vote.yes,
-  no: vote.no,
-  abstain: vote.abstain,
-  href: localizedPath(locale, `europarl/votes/${vote.id}`),
-}));
+const items = data.votes.map((vote) => {
+  const reference = locale === 'pl' ? vote.topicPl : vote.topicEn;
+  const subject = (locale === 'pl' ? vote.subjectPl : vote.subjectEn) ?? null;
+  return {
+    id: vote.id,
+    date: formatIsoDate(vote.date, locale),
+    sortDate: `${vote.date}-${vote.id}`,
+    meta: t(locale, 'votes.meeting'),
+    topic: subject ?? reference,
+    sub: subject ? reference : undefined,
+    outcome: epOutcome(vote.outcome),
+    yes: vote.yes,
+    no: vote.no,
+    abstain: vote.abstain,
+    href: localizedPath(locale, `europarl/votes/${vote.id}`),
+  };
+});
 const days = votesPerDay(data.votes);
+const seenHeadings = new Set<string>();
+const latestItems = [...items]
+  .sort((left, right) => right.sortDate.localeCompare(left.sortDate))
+  .filter((item) => !seenHeadings.has(item.topic) && seenHeadings.add(item.topic))
+  .slice(0, 9);
+const adopted = items.filter((item) => item.outcome === 'adopted').length;
+const latestDate = data.votes[0]?.date ?? null;
 const sections = [
+  { id: 'latest', label: t(locale, 'rail.latestTitle') },
   { id: 'overview', label: t(locale, 'page.overview') },
   { id: 'list', label: t(locale, 'page.voteList') },
   { id: 'data-note', label: t(locale, 'page.dataNote') },
@@ -43,13 +60,67 @@ const sections = [
   description={t(locale, 'votes.epSubtitle')}
   pathname={localizedPath(locale, 'europarl/votes')}
   sections={sections}
+  heroPreload="europarl-hall"
 >
-  <PageHeader
+  <PageHero
+    slot="hero"
     locale={locale}
+    image="europarl-hall"
+    imageAlt={t(locale, 'hero.epPhotoAlt')}
     title={t(locale, 'votes.epTitle')}
     lead={t(locale, 'votes.epSubtitle')}
+    crumb={{
+      href: localizedPath(locale, 'europarl'),
+      label: t(locale, 'nav.europarl'),
+    }}
+    actions={[{ href: '#list', label: t(locale, 'page.voteList'), primary: true }]}
+    figures={[
+      {
+        value: items.length,
+        count: items.length,
+        label: t(locale, 'stats.epVotes'),
+        note: tp(locale, 'stats.meetings', data.meta?.fetchedMeetings.length ?? 0),
+      },
+      {
+        value: adopted,
+        count: adopted,
+        label: t(locale, 'hero.votesAdopted'),
+        note: t(locale, 'hero.votesAdoptedNote', { total: items.length }),
+      },
+      {
+        value: latestDate ? formatIsoDate(latestDate, locale) : '–',
+        label: t(locale, 'hero.epLatestSitting'),
+      },
+    ]}
     source={data.meta}
   />
+
+  <section id="latest" class="section" aria-labelledby="latest-rail-heading" data-reveal>
+    <Carousel
+      locale={locale}
+      id="latest-rail"
+      title={t(locale, 'rail.latestTitle')}
+      lead={t(locale, 'rail.latestLead')}
+    >
+      {
+        latestItems.map((item) => (
+          <li>
+            <VoteCard
+              locale={locale}
+              href={item.href}
+              meta={item.date}
+              heading={item.topic}
+              sub={item.sub}
+              outcome={item.outcome}
+              yes={item.yes}
+              no={item.no}
+              abstain={item.abstain}
+            />
+          </li>
+        ))
+      }
+    </Carousel>
+  </section>
 
   <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
     <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>

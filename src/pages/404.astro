@@ -1,18 +1,42 @@
 ---
 /*
- * Custom 404 page for Rollcall with links back to both Polish and English home pages.
+ * Custom 404 page for Rollcall. GitHub Pages serves one file for every missing path, so the
+ * page holds a Polish and an English block; the Polish one shows by default and the shell
+ * script swaps to English under /en/.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { t } from '../lib/i18n';
+import { t, type Locale } from '../lib/i18n';
+
+const blocks: Locale[] = ['pl', 'en'];
 ---
 
 <BaseLayout locale="pl" title={t('pl', 'notFound.title')} pathname="/pl/" noindex>
-  <section class="hero">
-    <h1>{t('pl', 'notFound.title')} / {t('en', 'notFound.title')}</h1>
-    <p class="lead">{t('pl', 'notFound.body')} {t('en', 'notFound.body')}</p>
-    <div class="cta-row">
-      <a class="btn" href="/pl/">{t('pl', 'notFound.home')}</a>
-      <a class="btn-secondary" href="/en/">{t('en', 'notFound.home')}</a>
-    </div>
-  </section>
+  {
+    blocks.map((lang) => (
+      <section
+        class="notfound"
+        lang={lang}
+        data-notfound-lang={lang}
+        data-title={`${t(lang, 'notFound.title')} · Rollcall`}
+        hidden={lang !== 'pl'}
+      >
+        <p class="code" aria-hidden="true">
+          {t(lang, 'notFound.code')}
+        </p>
+        <h1>{t(lang, 'notFound.title')}</h1>
+        <p class="lead">{t(lang, 'notFound.body')}</p>
+        <div class="cta-row">
+          <a class="btn" href={`/${lang}/`}>
+            {t(lang, 'notFound.home')}
+          </a>
+          <a class="btn-secondary" href={`/${lang}/sejm/`}>
+            {t(lang, 'nav.sejm')}
+          </a>
+          <a class="btn-secondary" href={`/${lang}/europarl/`}>
+            {t(lang, 'nav.europarl')}
+          </a>
+        </div>
+      </section>
+    ))
+  }
 </BaseLayout>

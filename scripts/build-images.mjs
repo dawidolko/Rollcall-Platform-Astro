@@ -1,15 +1,23 @@
 /*
- * Builds the responsive hero photograph (AVIF, WebP, JPEG at three widths), the 1200x630
- * Open Graph image, the PNG favicons and the credits.json file from one public-domain
- * source photograph. Usage: node scripts/build-images.mjs <path-to-original.jpg>
+ * Builds the responsive hero photographs (AVIF, WebP, JPEG at three widths), the 1200x630
+ * Open Graph image, the PNG favicons and the credits.json file. The Sejm chamber photograph
+ * (public domain) drives the home hero, the Open Graph image and the icons; the European
+ * Parliament chamber photograph (CC BY, (c) European Union, source: EP) drives the hero of
+ * the European Parliament pages.
+ * Usage: node scripts/build-images.mjs <sejm-original.jpg> [<europarl-original.jpg>]
+ *        node scripts/build-images.mjs --europarl-only <europarl-original.jpg>
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 
-const source = process.argv[2];
-if (!source) {
-  console.error('Usage: node scripts/build-images.mjs <path-to-original.jpg>');
+const europarlOnly = process.argv[2] === '--europarl-only';
+const source = europarlOnly ? null : process.argv[2];
+const europarlSource = europarlOnly ? process.argv[3] : process.argv[3];
+if (!source && !europarlSource) {
+  console.error(
+    'Usage: node scripts/build-images.mjs <sejm-original.jpg> [<europarl-original.jpg>]',
+  );
   process.exit(1);
 }
 
@@ -18,15 +26,24 @@ mkdirSync(outDir, { recursive: true });
 
 const WIDTHS = [640, 1024, 1600];
 
-for (const width of WIDTHS) {
-  const base = sharp(source).resize({ width, withoutEnlargement: true });
-  await base.clone().avif({ quality: 50, effort: 6 }).toFile(`${outDir}/sejm-hall-${width}.avif`);
-  await base.clone().webp({ quality: 68, effort: 6 }).toFile(`${outDir}/sejm-hall-${width}.webp`);
-  await base
-    .clone()
-    .jpeg({ quality: 70, mozjpeg: true })
-    .toFile(`${outDir}/sejm-hall-${width}.jpg`);
+async function buildResponsive(input, name) {
+  for (const width of WIDTHS) {
+    const base = sharp(input).resize({ width, withoutEnlargement: true });
+    await base.clone().avif({ quality: 50, effort: 6 }).toFile(`${outDir}/${name}-${width}.avif`);
+    await base.clone().webp({ quality: 68, effort: 6 }).toFile(`${outDir}/${name}-${width}.webp`);
+    await base
+      .clone()
+      .jpeg({ quality: 70, mozjpeg: true })
+      .toFile(`${outDir}/${name}-${width}.jpg`);
+  }
 }
+
+if (europarlSource) await buildResponsive(europarlSource, 'europarl-hall');
+if (europarlOnly) {
+  console.log('European Parliament hero images written.');
+  process.exit(0);
+}
+await buildResponsive(source, 'sejm-hall');
 
 const ogOverlay = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
@@ -66,13 +83,22 @@ await sharp(icon).resize(180, 180).png().toFile(resolve('public/apple-touch-icon
 const credits = [
   {
     id: 'sejm-hall',
-    title: 'Sala posiedzeń plenarnych Sejmu (Sejm plenary chamber)',
+    title: 'Sala posiedzeń plenarnych Sejmu',
     author: 'Piotr Waglowski (VaGla)',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:100B7152_sala_posiedzen_plenarnych_sejm.jpg',
     license: 'Public domain',
     licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain',
     usedFor: 'Home page hero, Open Graph image',
+  },
+  {
+    id: 'europarl-hall',
+    title: 'European Parliament hemicycle',
+    author: 'European Parliament (Laia Ros), © European Union 2023, source: EP',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:European_Parliament_hemicycle.jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    usedFor: 'European Parliament pages hero',
   },
 ];
 writeFileSync(resolve('public/credits.json'), `${JSON.stringify(credits, null, 2)}\n`, 'utf8');

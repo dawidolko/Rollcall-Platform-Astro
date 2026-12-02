@@ -6,6 +6,7 @@
 import VoteView from '../../../../components/VoteView.astro';
 import { loadSejmData, safeHttpUrl, type SejmVote } from '../../../../lib/data';
 import { LOCALES, t, type Locale } from '../../../../lib/i18n';
+import { capitalize, majorityTypeName, sejmOutcome, splitAgendaTitle } from '../../../../lib/names';
 
 export function getStaticPaths() {
   const sejm = loadSejmData();
@@ -22,21 +23,30 @@ const { vote, meta } = Astro.props as {
   vote: SejmVote;
   meta: ReturnType<typeof loadSejmData>['meta'];
 };
+const agenda = splitAgendaTitle(vote.title);
+const majority = majorityTypeName(vote.majorityType, locale);
+const metaParts = [t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })];
+if (agenda.point) metaParts.push(t(locale, 'votes.agendaPoint', { point: agenda.point }));
 ---
 
 <VoteView
   locale={locale}
   parliament="sejm"
   id={vote.id}
-  topic={vote.topic}
-  subtitle={vote.title !== vote.topic ? vote.title : undefined}
+  topic={agenda.text}
+  subtitle={vote.topic && vote.topic !== vote.title ? capitalize(vote.topic) : undefined}
+  documentTitle={`${capitalize(vote.topic || agenda.text)}: ${agenda.text}`}
   date={vote.date}
-  metaLine={t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber })}
+  metaLine={metaParts.join(' · ')}
+  outcome={sejmOutcome(vote.yes, vote.majorityVotes)}
+  outcomeNote={majority && vote.majorityVotes !== null
+    ? t(locale, 'vote.required', { type: majority, votes: vote.majorityVotes })
+    : undefined}
   tiles={[
-    { value: vote.yes, label: t(locale, 'vote.yes') },
-    { value: vote.no, label: t(locale, 'vote.no') },
-    { value: vote.abstain, label: t(locale, 'vote.abstain') },
-    { value: vote.notParticipating, label: t(locale, 'vote.absent') },
+    { value: vote.yes, label: t(locale, 'vote.yes'), kind: 'yes' },
+    { value: vote.no, label: t(locale, 'vote.no'), kind: 'no' },
+    { value: vote.abstain, label: t(locale, 'vote.abstain'), kind: 'abstain' },
+    { value: vote.notParticipating, label: t(locale, 'vote.absent'), kind: 'absent' },
   ]}
   bar={{ yes: vote.yes, no: vote.no, abstain: vote.abstain }}
   officialUrl={safeHttpUrl(vote.pdfUrl, ['sejm.gov.pl'])}

@@ -5,12 +5,15 @@
  */
 import BarChart from '../../../../components/BarChart.astro';
 import NextSteps from '../../../../components/NextSteps.astro';
-import PageHeader from '../../../../components/PageHeader.astro';
+import Carousel from '../../../../components/Carousel.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import VoteCard from '../../../../components/VoteCard.astro';
 import VoteDirectory from '../../../../components/VoteDirectory.vue';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { loadSejmData, votesPerDay } from '../../../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../../lib/i18n';
 import { voteDirectoryLabels } from '../../../../lib/labels';
+import { capitalize, sejmOutcome, splitAgendaTitle } from '../../../../lib/names';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -23,14 +26,24 @@ const items = data.votes.map((vote) => ({
   date: formatIsoDate(vote.date, locale),
   sortDate: `${vote.date}-${vote.id}`,
   meta: t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber }),
-  topic: vote.topic,
+  topic: splitAgendaTitle(vote.title).text,
+  sub: vote.topic ? capitalize(vote.topic) : undefined,
+  outcome: sejmOutcome(vote.yes, vote.majorityVotes),
   yes: vote.yes,
   no: vote.no,
   abstain: vote.abstain,
   href: localizedPath(locale, `sejm/votes/${vote.id}`),
 }));
 const days = votesPerDay(data.votes);
+const seenHeadings = new Set<string>();
+const latestItems = [...items]
+  .sort((left, right) => right.sortDate.localeCompare(left.sortDate))
+  .filter((item) => !seenHeadings.has(item.topic) && seenHeadings.add(item.topic))
+  .slice(0, 9);
+const adopted = items.filter((item) => item.outcome === 'adopted').length;
+const latestDate = data.votes[0]?.date ?? null;
 const sections = [
+  { id: 'latest', label: t(locale, 'rail.latestTitle') },
   { id: 'overview', label: t(locale, 'page.overview') },
   { id: 'list', label: t(locale, 'page.voteList') },
   { id: 'data-note', label: t(locale, 'page.dataNote') },
@@ -43,13 +56,67 @@ const sections = [
   description={t(locale, 'votes.sejmSubtitle')}
   pathname={localizedPath(locale, 'sejm/votes')}
   sections={sections}
+  heroPreload="sejm-hall"
 >
-  <PageHeader
+  <PageHero
+    slot="hero"
     locale={locale}
+    image="sejm-hall"
+    imageAlt={t(locale, 'hero.sejmPhotoAlt')}
     title={t(locale, 'votes.sejmTitle')}
     lead={t(locale, 'votes.sejmSubtitle')}
+    crumb={{
+      href: localizedPath(locale, 'sejm'),
+      label: t(locale, 'nav.sejm'),
+    }}
+    actions={[{ href: '#list', label: t(locale, 'page.voteList'), primary: true }]}
+    figures={[
+      {
+        value: items.length,
+        count: items.length,
+        label: t(locale, 'stats.sejmVotes'),
+        note: t(locale, 'stats.ofTerm', { total: data.meta?.totalVotesInTerm ?? 0 }),
+      },
+      {
+        value: adopted,
+        count: adopted,
+        label: t(locale, 'hero.votesAdopted'),
+        note: t(locale, 'hero.votesAdoptedNote', { total: items.length }),
+      },
+      {
+        value: latestDate ? formatIsoDate(latestDate, locale) : '–',
+        label: t(locale, 'hero.sejmLatestSitting'),
+      },
+    ]}
     source={data.meta}
   />
+
+  <section id="latest" class="section" aria-labelledby="latest-rail-heading" data-reveal>
+    <Carousel
+      locale={locale}
+      id="latest-rail"
+      title={t(locale, 'rail.latestTitle')}
+      lead={t(locale, 'rail.latestLead')}
+    >
+      {
+        latestItems.map((item) => (
+          <li>
+            <VoteCard
+              locale={locale}
+              href={item.href}
+              meta={item.date}
+              heading={item.topic}
+              sub={item.sub}
+              outcome={item.outcome}
+              yes={item.yes}
+              no={item.no}
+              abstain={item.abstain}
+            />
+          </li>
+        ))
+      }
+    </Carousel>
+  </section>
 
   <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
     <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>

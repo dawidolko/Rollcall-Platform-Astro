@@ -6,21 +6,41 @@
 import MemberView from '../../../../components/MemberView.astro';
 import { loadSejmData, type SejmMember } from '../../../../lib/data';
 import { formatIsoDate, LOCALES, t, type Locale } from '../../../../lib/i18n';
+import { capitalize, splitAgendaTitle } from '../../../../lib/names';
+
+type VoteTitles = Record<string, { heading: string; sub?: string }>;
 
 export function getStaticPaths() {
   const sejm = loadSejmData();
+  const titles = new Map(
+    sejm.votes.map((vote) => [
+      vote.id,
+      {
+        heading: splitAgendaTitle(vote.title).text,
+        sub: vote.topic ? capitalize(vote.topic) : undefined,
+      },
+    ]),
+  );
   return LOCALES.flatMap((lang) =>
-    sejm.members.map((member) => ({
-      params: { lang, slug: member.slug },
-      props: { member, meta: sejm.meta },
-    })),
+    sejm.members.map((member) => {
+      const voteTitles: VoteTitles = {};
+      for (const entry of member.recentVotes) {
+        const found = titles.get(entry.voteId);
+        if (found) voteTitles[entry.voteId] = found;
+      }
+      return {
+        params: { lang, slug: member.slug },
+        props: { member, meta: sejm.meta, voteTitles },
+      };
+    }),
   );
 }
 
 const locale = Astro.params.lang as Locale;
-const { member, meta } = Astro.props as {
+const { member, meta, voteTitles } = Astro.props as {
   member: SejmMember;
   meta: ReturnType<typeof loadSejmData>['meta'];
+  voteTitles: VoteTitles;
 };
 const facts = [
   member.districtName
@@ -52,5 +72,6 @@ const facts = [
   facts={facts}
   stats={member.stats}
   recentVotes={member.recentVotes}
+  voteTitles={voteTitles}
   meta={meta}
 />

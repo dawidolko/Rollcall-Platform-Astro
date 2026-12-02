@@ -1,0 +1,74 @@
+---
+/*
+ * Horizontal card rail with CSS scroll snap. The heading and the previous/next buttons sit in
+ * one row above the rail, so no control is placed outside the viewport. The rail is a
+ * focusable list that scrolls with arrow keys, touch swipe and the buttons; the shell script
+ * disables a button at either end and skips smooth scrolling under reduced motion.
+ */
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  title: string;
+  lead?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { locale, id, title, lead, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<div class="carousel" data-carousel>
+  <div class="carousel-head">
+    <div>
+      <Heading id={`${id}-heading`}>{title}</Heading>
+      {lead && <p class="muted flush">{lead}</p>}
+    </div>
+    <div class="carousel-controls">
+      <button
+        type="button"
+        class="icon-btn carousel-btn"
+        data-carousel-prev
+        aria-controls={`${id}-track`}
+        aria-label={t(locale, 'carousel.previous')}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="icon-btn carousel-btn"
+        data-carousel-next
+        aria-controls={`${id}-track`}
+        aria-label={t(locale, 'carousel.next')}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M9 5l7 7-7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <ul
+    class="carousel-track"
+    id={`${id}-track`}
+    tabindex="0"
+    aria-labelledby={`${id}-heading`}
+    data-carousel-track
+  >
+    <slot />
+  </ul>
+</div>

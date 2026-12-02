@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /*
  * Interactive Vue 3 island for searching, sorting by date and paginating Sejm or European
- * Parliament roll-call votes. Search, sort and page live in the URL.
+ * Parliament roll-call votes. Each item shows the agenda title, the item voted on, the
+ * outcome and the result bar. Search, sort and page live in the URL.
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import Pager, { type PagerLabels } from './Pager.vue';
@@ -13,6 +14,8 @@ export interface VoteDirectoryItem {
   sortDate: string;
   meta: string;
   topic: string;
+  sub?: string;
+  outcome?: 'adopted' | 'rejected' | null;
   yes: number;
   no: number;
   abstain: number;
@@ -30,6 +33,8 @@ export interface VoteDirectoryLabels {
   yes: string;
   no: string;
   abstain: string;
+  adopted: string;
+  rejected: string;
   pager: PagerLabels;
 }
 
@@ -59,7 +64,7 @@ const filtered = computed(() => {
   const needle = query.value.trim().toLowerCase();
   const rows = needle
     ? props.items.filter((item) =>
-        `${item.topic} ${item.meta} ${item.date}`.toLowerCase().includes(needle),
+        `${item.topic} ${item.sub ?? ''} ${item.meta} ${item.date}`.toLowerCase().includes(needle),
       )
     : [...props.items];
   rows.sort((a, b) => a.sortDate.localeCompare(b.sortDate));
@@ -126,11 +131,22 @@ watch([query, order, page, size], () => {
     <p class="muted" aria-live="polite">{{ countText }}</p>
 
     <ul v-if="filtered.length > 0" class="vote-list">
-      <li v-for="item in visible" :key="item.id" class="vote-item">
-        <p class="vote-item-meta">{{ item.date }} · {{ item.meta }}</p>
+      <li
+        v-for="item in visible"
+        :key="item.id"
+        class="vote-item"
+        :class="item.outcome ? `is-${item.outcome}` : ''"
+      >
+        <div class="vote-item-head">
+          <p class="vote-item-meta">{{ item.date }} · {{ item.meta }}</p>
+          <span v-if="item.outcome" class="outcome" :class="`outcome-${item.outcome}`">
+            {{ item.outcome === 'adopted' ? labels.adopted : labels.rejected }}
+          </span>
+        </div>
         <h3 class="vote-item-title">
           <a :href="item.href">{{ item.topic }}</a>
         </h3>
+        <p v-if="item.sub" class="vote-item-sub">{{ item.sub }}</p>
         <svg
           class="result-bar"
           viewBox="0 0 100 6"

@@ -6,25 +6,41 @@
 import MemberView from '../../../../components/MemberView.astro';
 import { loadEpData, safeHttpUrl, type EpMember } from '../../../../lib/data';
 import { LOCALES, t, type Locale } from '../../../../lib/i18n';
+import { countryName } from '../../../../lib/names';
+
+type VoteTitles = Record<string, { heading: string; sub?: string }>;
 
 export function getStaticPaths() {
   const ep = loadEpData();
+  const votes = new Map(ep.votes.map((vote) => [vote.id, vote]));
   return LOCALES.flatMap((lang) =>
-    ep.members.map((member) => ({
-      params: { lang, slug: member.slug },
-      props: { member, meta: ep.meta },
-    })),
+    ep.members.map((member) => {
+      const voteTitles: VoteTitles = {};
+      for (const entry of member.recentVotes) {
+        const vote = votes.get(entry.voteId);
+        if (!vote) continue;
+        const reference = lang === 'pl' ? vote.topicPl : vote.topicEn;
+        const subject = (lang === 'pl' ? vote.subjectPl : vote.subjectEn) ?? null;
+        voteTitles[entry.voteId] = subject
+          ? { heading: subject, sub: reference }
+          : { heading: reference };
+      }
+      return { params: { lang, slug: member.slug }, props: { member, meta: ep.meta, voteTitles } };
+    }),
   );
 }
 
 const locale = Astro.params.lang as Locale;
-const { member, meta } = Astro.props as {
+const { member, meta, voteTitles } = Astro.props as {
   member: EpMember;
   meta: ReturnType<typeof loadEpData>['meta'];
+  voteTitles: VoteTitles;
 };
-const profileUrl = safeHttpUrl(member.profileUrl, ['europarl.europa.eu']);
+const profileUrl = safeHttpUrl(member.profileUrl.replace('/meps/en/', `/meps/${locale}/`), [
+  'europarl.europa.eu',
+]);
 const facts = [
-  { label: t(locale, 'member.country'), value: member.country },
+  { label: t(locale, 'member.country'), value: countryName(member.country, locale) },
   profileUrl
     ? { label: t(locale, 'member.officialProfile'), value: 'europarl.europa.eu', href: profileUrl }
     : null,
@@ -40,5 +56,6 @@ const facts = [
   facts={facts}
   stats={member.stats}
   recentVotes={member.recentVotes}
+  voteTitles={voteTitles}
   meta={meta}
 />

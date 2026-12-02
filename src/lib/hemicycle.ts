@@ -1,6 +1,6 @@
 /*
  * Computes neutral parliamentary hemicycle SVG coordinates for chamber seat counts.
- * Uses restrained monochrome-slate tones so no political party colour dominates the layout.
+ * Seats are listed club by club; the colour of each club comes from the muted palette in names.ts.
  */
 
 export interface HemicycleSeat {

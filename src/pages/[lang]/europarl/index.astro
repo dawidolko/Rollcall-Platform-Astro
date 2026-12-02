@@ -5,12 +5,14 @@
  */
 import MemberDirectory from '../../../components/MemberDirectory.vue';
 import NextSteps from '../../../components/NextSteps.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-import ShareBars from '../../../components/ShareBars.astro';
+import Carousel from '../../../components/Carousel.astro';
+import ClubCard from '../../../components/ClubCard.astro';
+import PageHero from '../../../components/PageHero.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { loadEpData } from '../../../lib/data';
-import { LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
+import { formatIsoDate, LOCALES, localizedPath, t, tp, type Locale } from '../../../lib/i18n';
 import { memberDirectoryLabels } from '../../../lib/labels';
+import { clubShort, toneClass } from '../../../lib/names';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -23,6 +25,8 @@ const items = ep.members.map((member) => ({
   fullName: member.fullName,
   sortName: `${member.lastName} ${member.firstName}`,
   club: member.group,
+  clubLabel: clubShort(member.group),
+  tone: toneClass('europarl', member.group),
   district: '',
   active: true,
   votesCast: member.stats.votesCast,
@@ -32,8 +36,9 @@ const items = ep.members.map((member) => ({
 const groups = [...new Set(ep.members.map((member) => member.group))].sort((a, b) =>
   a.localeCompare(b),
 );
+const latest = ep.votes[0];
 const sections = [
-  { id: 'overview', label: t(locale, 'page.overview') },
+  { id: 'overview', label: t(locale, 'rail.groupsTitle') },
   { id: 'directory', label: t(locale, 'page.directory') },
   { id: 'data-note', label: t(locale, 'page.dataNote') },
 ];
@@ -56,37 +61,62 @@ const dataset = {
   pathname={localizedPath(locale, 'europarl')}
   sections={sections}
   extraJsonLd={[dataset]}
+  heroPreload="europarl-hall"
 >
-  <PageHeader
+  <PageHero
+    slot="hero"
     locale={locale}
+    image="europarl-hall"
+    imageAlt={t(locale, 'hero.epPhotoAlt')}
     title={t(locale, 'directory.epTitle')}
     lead={t(locale, 'directory.epSubtitle')}
+    actions={[
+      { href: '#directory', label: t(locale, 'page.directory'), primary: true },
+      { href: localizedPath(locale, 'europarl/votes'), label: t(locale, 'nav.epVotes') },
+    ]}
+    figures={[
+      {
+        value: ep.meta?.totalMembers ?? 0,
+        count: ep.meta?.totalMembers ?? 0,
+        label: t(locale, 'stats.epMembers'),
+      },
+      { value: ep.groups.length, count: ep.groups.length, label: t(locale, 'stats.epGroups') },
+      {
+        value: ep.meta?.fetchedVotes ?? 0,
+        count: ep.meta?.fetchedVotes ?? 0,
+        label: t(locale, 'stats.epVotes'),
+        note: tp(locale, 'stats.meetings', ep.meta?.fetchedMeetings.length ?? 0),
+      },
+      {
+        value: latest ? formatIsoDate(latest.date, locale) : '–',
+        label: t(locale, 'hero.epLatestSitting'),
+      },
+    ]}
     source={ep.meta}
   />
 
-  <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
-    <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>
-    <div class="grid-4">
-      <div class="card">
-        <p class="stat-value">{ep.meta?.totalMembers ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.epMembers')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{ep.groups.length}</p>
-        <p class="stat-label">{t(locale, 'stats.epGroups')}</p>
-      </div>
-      <div class="card">
-        <p class="stat-value">{ep.meta?.fetchedVotes ?? 0}</p>
-        <p class="stat-label">{t(locale, 'stats.epVotes')}</p>
-      </div>
-    </div>
-    <h3 class="gap-top">{t(locale, 'ep.groupsCaption')}</h3>
-    <div class="card">
-      <ShareBars
-        caption={t(locale, 'ep.groupsCaption')}
-        rows={ep.groups.map((group) => ({ label: group.id, count: group.membersCount }))}
-      />
-    </div>
+  <section id="overview" class="section" aria-labelledby="groups-heading" data-reveal>
+    <Carousel
+      locale={locale}
+      id="groups"
+      title={t(locale, 'rail.groupsTitle')}
+      lead={t(locale, 'rail.groupsLead')}
+    >
+      {
+        ep.groups.map((group) => (
+          <li>
+            <ClubCard
+              locale={locale}
+              parliament="europarl"
+              id={group.id}
+              seats={group.membersCount}
+              total={ep.members.length}
+              href={`${localizedPath(locale, 'europarl')}?club=${encodeURIComponent(group.id)}#directory`}
+            />
+          </li>
+        ))
+      }
+    </Carousel>
   </section>
 
   <section id="directory" class="section" aria-labelledby="directory-heading">

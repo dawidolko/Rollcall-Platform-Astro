@@ -1,6 +1,8 @@
 /*
  * Client behaviour shared by every page: theme toggle, accessible mobile menu with focus trap,
- * scroll-spy for the section sidebar, reveal-on-scroll, count-up tiles and back-to-top.
+ * scroll-spy for the section sidebar, reveal-on-scroll, count-up tiles, back-to-top, the
+ * hemicycle legend that highlights one club's seats, the scroll-snap card rails, and the
+ * language of the shared 404 page.
  * All motion is skipped when the visitor prefers reduced motion.
  */
 
@@ -173,7 +175,74 @@ function initBackToTop(): void {
   });
 }
 
+function initHemicycle(): void {
+  for (const wrap of document.querySelectorAll<HTMLElement>('[data-hemicycle]')) {
+    const buttons = Array.from(wrap.querySelectorAll<HTMLButtonElement>('.legend-btn'));
+    const seats = Array.from(wrap.querySelectorAll<SVGCircleElement>('.seat'));
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const club = button.dataset.club ?? '';
+        const active = button.getAttribute('aria-pressed') !== 'true';
+        for (const other of buttons) other.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', String(active));
+        if (active) wrap.dataset.focus = club;
+        else delete wrap.dataset.focus;
+        for (const seat of seats)
+          seat.classList.toggle('is-focus', active && seat.dataset.club === club);
+      });
+    }
+  }
+}
+
+function initCarousels(): void {
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || !prev || !next) continue;
+    const behavior: ScrollBehavior = reduceMotion ? 'auto' : 'smooth';
+    const step = (): number => {
+      const card = track.querySelector<HTMLElement>(':scope > li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const one = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      return Math.max(one, Math.floor(track.clientWidth / one) * one);
+    };
+    const update = (): void => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      root.classList.toggle('is-static', max <= 0);
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+    track.addEventListener('keydown', (event) => {
+      if (event.target !== track) return;
+      if (event.key === 'ArrowRight') track.scrollBy({ left: step(), behavior });
+      else if (event.key === 'ArrowLeft') track.scrollBy({ left: -step(), behavior });
+      else return;
+      event.preventDefault();
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+}
+
+function initNotFoundLanguage(): void {
+  const blocks = document.querySelectorAll<HTMLElement>('[data-notfound-lang]');
+  if (blocks.length === 0) return;
+  const lang = window.location.pathname.startsWith('/en') ? 'en' : 'pl';
+  for (const block of blocks) {
+    block.hidden = block.dataset.notfoundLang !== lang;
+    if (!block.hidden && block.dataset.title) document.title = block.dataset.title;
+  }
+  document.documentElement.lang = lang;
+}
+
 initTheme();
+initNotFoundLanguage();
+initHemicycle();
+initCarousels();
 initDrawer();
 initScrollSpy();
 initReveal();

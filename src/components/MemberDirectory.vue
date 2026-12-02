@@ -13,6 +13,8 @@ export interface DirectoryItem {
   fullName: string;
   sortName: string;
   club: string;
+  clubLabel?: string;
+  tone?: string;
   district: string;
   active: boolean;
   votesCast: number;
@@ -153,7 +155,9 @@ watch([query, selectedClub, statusFilter, sortKey, sortDir, page, size], () => {
         <label for="member-club">{{ labels.clubLabel }}</label>
         <select id="member-club" v-model="selectedClub">
           <option value="">{{ labels.clubAll }}</option>
-          <option v-for="club in clubs" :key="club" :value="club">{{ club }}</option>
+          <option v-for="club in clubs" :key="club" :value="club">
+            {{ club.replace(/_/g, ' ') }}
+          </option>
         </select>
       </div>
       <div v-if="showStatusFilter" class="field">
@@ -202,7 +206,9 @@ watch([query, selectedClub, statusFilter, sortKey, sortDir, page, size], () => {
               <a :href="item.href">{{ item.fullName }}</a>
               <span v-if="!item.active" class="pill pill-absent">{{ labels.inactive }}</span>
             </td>
-            <td>{{ item.club }}</td>
+            <td>
+              <span class="club-chip" :class="item.tone">{{ item.clubLabel ?? item.club }}</span>
+            </td>
             <td v-if="showDistrict">{{ item.district }}</td>
             <td class="num">{{ item.votesCast }} / {{ item.votesEligible }}</td>
           </tr>
