@@ -247,6 +247,8 @@
   "sources.refreshTitle": "Refresh",
   "sources.refreshBody": "A scheduled GitHub Actions job fetches the data daily, commits the snapshot and triggers a new publication of the site.",
   "sources.creditsTitle": "Image credits",
+  "sources.fontCredit": "Heading typeface: Source Serif 4 (Adobe), SIL Open Font License 1.1, served from this domain.",
+  "sources.fontLicense": "Licence text",
   "a11y.title": "Accessibility",
   "a11y.lead": "Rollcall should be readable and usable by everyone.",
   "a11y.targetTitle": "Target",

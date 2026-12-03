@@ -2,6 +2,9 @@
 
 ## Unreleased (2026-12-02)
 
+- Headings are set in Source Serif 4, self-hosted and preloaded (OFL, credited on the sources page), for the look of a printed parliamentary record; section titles carry a paragraph mark and the vote outcome reads as a record stamp.
+- One control system: filters, sort and page-size selects share the 44 px height, one radius and a drawn chevron in both themes; labels and small headings are in sentence case.
+- On phones the club breakdown of a vote is a compact tally (three figures per row) instead of a tall list.
 - Polish pages are Polish throughout: European Parliament votes show the agenda title the Parliament publishes in Polish (new `vote-results` step in the data job), political groups, Sejm clubs, country, majority type and outcome come from Polish dictionaries, the source names are translated, image credits are translated, the 404 page shows one language, and numbers, percentages and plurals use `pl-PL`.
 - Every vote now shows its outcome (adopted or rejected) and, for the Sejm, the majority it needed; the breakdown table has full club names, a split bar per club and stacks into cards on phones.
 - Photo headers with live figures on the Sejm, European Parliament and both vote-list pages (new European Parliament chamber photograph, CC BY, credited), card rails with scroll snap and arrow buttons for clubs, groups and the latest matters, and the chamber chart in a muted club palette with a legend that highlights a club's seats.
