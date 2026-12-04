@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased (2026-12-02)
+## Unreleased (2026-12-04)
+
+- The record and the tally board: Crimson Pro sets the titles like a statute book, Archivo sets the text, and Archivo's condensed cut sets every count, as on the result board in the plenary hall. Both are self-hosted under the OFL, credited on the sources page and backed by metric-matched local fallbacks. Source Serif 4 is gone, so Rollcall no longer shares its type with Verifirm.
+- Every vote shows yes, no and abstain as a three-cell tally with a colour key (vote cards, the vote list, the latest vote in the hero) instead of pills that wrapped onto a second line; a vote's result is one ruled board of four large figures.
+- Stray coloured bars on card edges are gone (vote cards, club cards, the vote list, the latest-vote box, result figures, the notice box); the outcome badge and the club dot already carry that meaning.
+- "How it works" drops its 1-2-3 markers, because the three points are not steps.
+- The member directory stacks into one card per member on phones, with the sort buttons kept above the list; the odd hero tile spans the row; chart disclosures have their chevron back; the chart card is full width on phones; the 404 numeral passes contrast.
+- Build: the Search Console verification file is left out of the CSP pass, which stopped the build.
+
+## Earlier (2026-12-02)
 
 - Headings are set in Source Serif 4, self-hosted and preloaded (OFL, credited on the sources page), for the look of a printed parliamentary record; section titles carry a paragraph mark and the vote outcome reads as a record stamp.
 - One control system: filters, sort and page-size selects share the 44 px height, one radius and a drawn chevron in both themes; labels and small headings are in sentence case.
