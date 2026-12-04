@@ -2,19 +2,22 @@
  * Adds a strict Content-Security-Policy meta tag to every built HTML page. Each inline script
  * and style block is allowed by its SHA-256 hash, so the policy needs no unsafe-inline for
  * scripts and no unsafe-eval at all. GitHub Pages cannot send headers, hence the meta tag.
+ * Search Console verification files (google<token>.html) are served byte for byte, so they
+ * are left out.
  */
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const DIST = resolve('dist');
+const VERIFICATION = /^google[0-9a-f]+\.html$/;
 
 function htmlFiles(dir) {
   const found = [];
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) found.push(...htmlFiles(full));
-    else if (name.endsWith('.html')) found.push(full);
+    else if (name.endsWith('.html') && !VERIFICATION.test(name)) found.push(full);
   }
   return found;
 }
