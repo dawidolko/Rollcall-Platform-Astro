@@ -2,7 +2,7 @@
   "source": "Sejm API (api.sejm.gov.pl)",
   "sourceUrl": "https://api.sejm.gov.pl/",
   "term": 10,
-  "updatedAt": "2026-12-03T03:51:00.564Z",
+  "updatedAt": "2026-12-04T05:15:21.539Z",
   "totalSittings": 70,
   "fetchedSittings": [
     70,
@@ -10,6 +10,6 @@
   ],
   "totalMembers": 499,
   "activeMembers": 460,
-  "totalVotesInTerm": 5455,
-  "fetchedVotes": 154
+  "totalVotesInTerm": 5539,
+  "fetchedVotes": 238
 }
