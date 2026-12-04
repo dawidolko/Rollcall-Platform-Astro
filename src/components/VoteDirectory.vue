@@ -170,11 +170,20 @@ watch([query, order, page, size], () => {
             height="6"
           />
         </svg>
-        <div class="vote-counts">
-          <span class="pill pill-yes">{{ labels.yes }}: {{ item.yes }}</span>
-          <span class="pill pill-no">{{ labels.no }}: {{ item.no }}</span>
-          <span class="pill pill-abstain">{{ labels.abstain }}: {{ item.abstain }}</span>
-        </div>
+        <dl class="tally">
+          <div class="is-yes">
+            <dt>{{ labels.yes }}</dt>
+            <dd>{{ item.yes }}</dd>
+          </div>
+          <div class="is-no">
+            <dt>{{ labels.no }}</dt>
+            <dd>{{ item.no }}</dd>
+          </div>
+          <div class="is-abstain">
+            <dt>{{ labels.abstain }}</dt>
+            <dd>{{ item.abstain }}</dd>
+          </div>
+        </dl>
       </li>
     </ul>
     <p v-else class="card muted">{{ labels.empty }}</p>

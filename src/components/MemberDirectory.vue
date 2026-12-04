@@ -171,7 +171,7 @@ watch([query, selectedClub, statusFilter, sortKey, sortDir, page, size], () => {
 
     <p class="muted" aria-live="polite">{{ countText }}</p>
 
-    <div v-if="filtered.length > 0" class="table-scroll">
+    <div v-if="filtered.length > 0" class="table-scroll stack-table stack-sortable">
       <table>
         <caption>
           {{
@@ -202,15 +202,17 @@ watch([query, selectedClub, statusFilter, sortKey, sortDir, page, size], () => {
         </thead>
         <tbody>
           <tr v-for="item in visible" :key="item.slug">
-            <td>
+            <td class="stack-head">
               <a :href="item.href">{{ item.fullName }}</a>
               <span v-if="!item.active" class="pill pill-absent">{{ labels.inactive }}</span>
             </td>
-            <td>
+            <td :data-label="labels.colClub">
               <span class="club-chip" :class="item.tone">{{ item.clubLabel ?? item.club }}</span>
             </td>
-            <td v-if="showDistrict">{{ item.district }}</td>
-            <td class="num">{{ item.votesCast }} / {{ item.votesEligible }}</td>
+            <td v-if="showDistrict" :data-label="labels.colDistrict">{{ item.district }}</td>
+            <td class="num" :data-label="labels.colVotes">
+              {{ item.votesCast }} / {{ item.votesEligible }}
+            </td>
           </tr>
         </tbody>
       </table>
