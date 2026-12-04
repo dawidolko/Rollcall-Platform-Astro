@@ -1,7 +1,8 @@
 ---
 /*
  * One roll-call vote as a card for the card rails: date and sitting, outcome, the agenda
- * title (the link), the item voted on, the result bar and the three counts in text.
+ * title (the link), the item voted on, the result bar and the three counts as a small tally
+ * board, each with its colour key and its word.
  */
 import ResultBar from './ResultBar.astro';
 import { t, type Locale } from '../lib/i18n';
@@ -36,9 +37,9 @@ const { locale, href, meta, heading, sub, outcome, yes, no, abstain } = Astro.pr
   <h3 class="vote-item-title"><a href={href}>{heading}</a></h3>
   {sub && <p class="vote-item-sub">{sub}</p>}
   <ResultBar yes={yes} no={no} abstain={abstain} />
-  <div class="vote-counts">
-    <span class="pill pill-yes">{t(locale, 'vote.yes')}: {yes}</span>
-    <span class="pill pill-no">{t(locale, 'vote.no')}: {no}</span>
-    <span class="pill pill-abstain">{t(locale, 'vote.abstain')}: {abstain}</span>
-  </div>
+  <dl class="tally">
+    <div class="is-yes"><dt>{t(locale, 'vote.yes')}</dt><dd>{yes}</dd></div>
+    <div class="is-no"><dt>{t(locale, 'vote.no')}</dt><dd>{no}</dd></div>
+    <div class="is-abstain"><dt>{t(locale, 'vote.abstain')}</dt><dd>{abstain}</dd></div>
+  </dl>
 </article>

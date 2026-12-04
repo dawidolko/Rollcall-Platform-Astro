@@ -1,18 +1,20 @@
 /*
- * Global archival public-record stylesheet for Rollcall (light and dark themes), including the hero,
- * section sidebar, pagination, drawer and motion rules.
- * Enforces WCAG 2.2 AA contrast, visible keyboard focus, 360px mobile layout,
- * reduced motion support, and a muted club palette (tone-0 … tone-11) that copies no party branding.
- * Headings are set in Source Serif 4 (self-hosted, OFL), the face of a printed parliamentary record;
- * every control shares one 44px height, one 0.3rem radius and a drawn chevron, and labels stay in
- * sentence case. Section titles carry a paragraph mark, results read as a record stamp.
+ * Global stylesheet for Rollcall (light and dark themes): the printed parliamentary record and the
+ * tally board of the chamber. Crimson Pro (self-hosted, OFL) sets the titles the way a statute book
+ * or a Sejm print sets them; Archivo (self-hosted, OFL, variable width) sets the text, and its
+ * condensed cut sets every tally, like the result board in the plenary hall. Votes read as a
+ * board: yes, no and abstain side by side with a small colour key, never as coloured bars on
+ * card edges. Enforces WCAG 2.2 AA contrast, visible keyboard focus, a 360px mobile layout and
+ * reduced motion, and keeps a muted club palette (club-0 to club-11) that copies no party
+ * branding. Every control shares one 44px height, one 0.3rem radius and a drawn chevron; labels
+ * stay in sentence case and section titles carry a paragraph mark.
  */
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'Crimson Pro';
   font-style: normal;
   font-display: optional;
   font-weight: 200 900;
-  src: url('/fonts/source-serif-4-latin-ext-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/crimson-pro-latin-ext-wght-normal.woff2') format('woff2-variations');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -20,14 +22,58 @@
 }
 
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'Crimson Pro';
   font-style: normal;
   font-display: optional;
   font-weight: 200 900;
-  src: url('/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/crimson-pro-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('/fonts/archivo-latin-ext-wdth-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('/fonts/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched local fallbacks, measured against the web fonts, so a late font never moves the layout. */
+@font-face {
+  font-family: 'Crimson Fallback';
+  src: local('Georgia'), local('Gelasio');
+  size-adjust: 81.23%;
+  ascent-override: 110.8%;
+  descent-override: 25.85%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 98.02%;
+  ascent-override: 89.78%;
+  descent-override: 21.42%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -65,8 +111,9 @@
   --club-10: #85852c;
   --club-11: #5a5f9a;
   --club-none: #7d8491;
-  --font-serif: 'Source Serif 4', Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Crimson Pro', 'Crimson Fallback', Georgia, 'Palatino Linotype', serif;
+  --font-sans: 'Archivo', 'Archivo Fallback', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-tally: 'Archivo', 'Archivo Fallback', 'Arial Narrow', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --control-h: 2.75rem;
   --control-radius: 0.3rem;
@@ -478,23 +525,25 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  line-height: 1.25;
+  line-height: 1.15;
   margin-top: 0;
   color: var(--ink);
+  font-weight: 650;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-size: clamp(2rem, 4vw, 2.85rem);
   margin-bottom: 0.75rem;
 }
 
 h2 {
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
   margin-bottom: 0.6rem;
 }
 
 h3 {
-  font-size: 1.1rem;
+  font-size: 1.22rem;
   margin-bottom: 0.5rem;
 }
 
@@ -612,7 +661,6 @@ h3 {
   color: var(--ink);
   border-radius: 0.4rem;
   padding: 1.1rem 1.25rem;
-  border-top: 4px solid #e8d9a8;
 }
 
 .hero-latest h2 {
@@ -657,8 +705,9 @@ h3 {
 }
 
 .tile-value {
-  font-family: var(--font-serif);
-  font-size: 2rem;
+  font-family: var(--font-tally);
+  font-stretch: 75%;
+  font-size: 2.35rem;
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -675,6 +724,11 @@ h3 {
   font-size: 0.78rem;
   color: var(--ink-muted);
   margin: 0;
+}
+
+.tile > .tile-note:first-of-type {
+  margin-top: auto;
+  padding-top: 0.35rem;
 }
 
 .sparkline {
@@ -754,8 +808,9 @@ h3 {
 }
 
 .stat-value {
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-family: var(--font-tally);
+  font-stretch: 75%;
+  font-size: 2.1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
@@ -775,29 +830,13 @@ h3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1rem;
-  counter-reset: step;
 }
 
 .steps li {
-  counter-increment: step;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.4rem;
   padding: 1.1rem 1.25rem 1.25rem;
-}
-
-.steps li::before {
-  content: counter(step);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
-  margin-bottom: 0.6rem;
 }
 
 .steps h3 {
@@ -1119,6 +1158,8 @@ tr:last-child td {
 
 .pill {
   display: inline-block;
+  font-family: var(--font-sans);
+  font-stretch: 100%;
   padding: 0.15rem 0.5rem;
   border-radius: 0.2rem;
   font-size: 0.8rem;
@@ -1205,10 +1246,8 @@ tr:last-child td {
   margin: 0 0 0.5rem;
 }
 
-.vote-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+.vote-item .tally {
+  max-width: 28rem;
 }
 
 .result-bar {
@@ -1255,7 +1294,7 @@ tr:last-child td {
 
 .notice-box {
   background: var(--surface-alt);
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--border);
   padding: 1rem 1.25rem;
   border-radius: 0.25rem;
 }
@@ -1422,6 +1461,9 @@ tr:last-child td {
   .hero-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .hero-tiles > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1490,7 +1532,7 @@ tr:last-child td {
     gap: 0.6rem;
   }
   .tile-value {
-    font-size: 1.6rem;
+    font-size: 2rem;
   }
   th,
   td {
@@ -1539,12 +1581,8 @@ tr:last-child td {
   margin-top: 0.75rem;
 }
 
-.chart-card summary {
-  cursor: pointer;
-  min-height: 2.75rem;
-  display: flex;
-  align-items: center;
-  font-weight: 600;
+.chart-card {
+  margin: 0;
 }
 
 .share-bars {
@@ -1747,18 +1785,6 @@ tr:last-child td {
   color: var(--no-ink);
 }
 
-.vote-item {
-  border-left: 4px solid var(--border);
-}
-
-.vote-item.is-adopted {
-  border-left-color: var(--bar-yes);
-}
-
-.vote-item.is-rejected {
-  border-left-color: var(--bar-no);
-}
-
 .vote-item-head {
   display: flex;
   flex-wrap: wrap;
@@ -1811,46 +1837,121 @@ tr:last-child td {
 .result-tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--border);
+  overflow: hidden;
 }
 
 .result-tile {
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--absent-ink);
-  border-radius: 0.4rem;
-  padding: 0.8rem 0.95rem;
+  --key: var(--club-none);
+  padding: 0.85rem 1rem 0.9rem;
   background: var(--surface);
 }
 
 .result-tile.is-yes {
-  border-top-color: var(--bar-yes);
+  --key: var(--bar-yes);
 }
 
 .result-tile.is-no {
-  border-top-color: var(--bar-no);
+  --key: var(--bar-no);
 }
 
 .result-tile.is-abstain {
-  border-top-color: var(--bar-abstain);
+  --key: var(--bar-abstain);
 }
 
 .result-tile .stat-value {
-  font-size: 1.75rem;
-  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  line-height: 1;
+  margin: 0 0 0.35rem;
 }
 
 .result-tile .stat-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+.result-tile .stat-label::before {
+  content: '';
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--key);
 }
 
 .result-tile .share {
   font-size: 0.8rem;
   color: var(--ink-muted);
   margin: 0.1rem 0 0;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.tally > div {
+  --key: var(--club-none);
+  padding: 0.45rem 0.5rem 0 0;
+  min-width: 0;
+}
+
+.tally > div + div {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--border);
+}
+
+.tally .is-yes {
+  --key: var(--bar-yes);
+}
+
+.tally .is-no {
+  --key: var(--bar-no);
+}
+
+.tally .is-abstain {
+  --key: var(--bar-abstain);
+}
+
+.tally dt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tally dt::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  background: var(--key);
+}
+
+.tally dd {
+  margin: 0;
+  font-family: var(--font-tally);
+  font-stretch: 75%;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .split-bar {
@@ -1945,10 +2046,12 @@ tr:last-child td {
 }
 
 .notfound .code {
-  font-family: var(--font-serif);
+  font-family: var(--font-tally);
+  font-stretch: 75%;
+  font-weight: 700;
   font-size: clamp(4rem, 14vw, 7rem);
   line-height: 1;
-  color: var(--border);
+  color: var(--ink-muted);
   margin: 0 0 0.5rem;
 }
 
@@ -2028,6 +2131,41 @@ tr:last-child td {
   }
   .stack-table td.stack-head::before {
     content: none;
+  }
+  .stack-sortable thead {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    margin-bottom: 0.6rem;
+  }
+  .stack-sortable thead tr {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+  .stack-sortable thead th {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .stack-sortable thead th:not([aria-sort]) {
+    display: none;
+  }
+  .stack-sortable thead .sort-btn {
+    min-height: var(--control-h);
+    padding: 0 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--surface);
   }
   .stack-compact tr {
     flex-direction: row;
@@ -2195,18 +2333,6 @@ tr:last-child td {
   box-shadow: 0 1px 2px rgba(20, 24, 31, 0.05);
 }
 
-.rail-card.vote-card {
-  border-top: 4px solid var(--border);
-}
-
-.rail-card.vote-card.is-adopted {
-  border-top-color: var(--bar-yes);
-}
-
-.rail-card.vote-card.is-rejected {
-  border-top-color: var(--bar-no);
-}
-
 .rail-card .vote-item-title {
   margin: 0;
   display: -webkit-box;
@@ -2227,13 +2353,10 @@ tr:last-child td {
   margin: auto 0 0.2rem;
 }
 
-.club-card {
-  border-top: 4px solid var(--tone, var(--club-none));
-}
-
 .club-card .club-seats {
-  font-family: var(--font-serif);
-  font-size: 2.2rem;
+  font-family: var(--font-tally);
+  font-stretch: 75%;
+  font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;
   margin: 0.2rem 0 0;
@@ -2295,13 +2418,37 @@ tr:last-child td {
   padding-top: 0.35rem;
 }
 
-.table-details > summary {
+.table-details > summary,
+.chart-card summary {
   cursor: pointer;
   font-weight: 600;
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
   color: var(--accent);
+  list-style: none;
+}
+
+.table-details > summary::-webkit-details-marker,
+.chart-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.table-details > summary::before,
+.chart-card summary::before {
+  content: '';
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--chevron) center / 0.9rem no-repeat;
+  transform: rotate(-90deg);
+  transition: transform 0.15s ease;
+}
+
+.table-details[open] > summary::before,
+.chart-card details[open] summary::before {
+  transform: none;
 }
 
 .table-details[open] > summary {
@@ -2345,8 +2492,9 @@ tr:last-child td {
     padding: 0;
     border-bottom: 0;
     text-align: left;
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
+    font-family: var(--font-tally);
+    font-stretch: 75%;
+    font-size: 1.45rem;
     font-weight: 700;
   }
   .stack-tally td[data-label]::before {

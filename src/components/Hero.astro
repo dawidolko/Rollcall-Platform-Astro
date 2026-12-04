@@ -81,20 +81,27 @@ const asOf = (iso?: string | null) => (iso ? formatIsoDate(iso, locale) : '');
           </p>
           <p class="tile-note">{capitalize(latest.topic)}</p>
           <p class="tile-note">
-            {formatIsoDate(latest.date, locale)} ·{' '}
+            {formatIsoDate(latest.date, locale)},{' '}
             {t(locale, 'votes.sitting', { sitting: latest.sitting, num: latest.votingNumber })}
           </p>
-          <div class="vote-counts">
-            <span class="pill pill-yes">
-              {t(locale, 'vote.yes')}: {latest.yes}
-            </span>
-            <span class="pill pill-no">
-              {t(locale, 'vote.no')}: {latest.no}
-            </span>
-            <span class="pill pill-abstain">
-              {t(locale, 'vote.abstain')}: {latest.abstain}
-            </span>
-          </div>
+          <dl class="tally">
+            <div class="is-yes">
+              <>
+                <dt>{t(locale, 'vote.yes')}</dt>
+                <dd>{latest.yes}</dd>
+              </>
+            </div>
+            <div class="is-no">
+              <>
+                <dt>{t(locale, 'vote.no')}</dt>
+                <dd>{latest.no}</dd>
+              </>
+            </div>
+            <div class="is-abstain">
+              <dt>{t(locale, 'vote.abstain')}</dt>
+              <dd>{latest.abstain}</dd>
+            </div>
+          </dl>
         </div>
       )
     }
