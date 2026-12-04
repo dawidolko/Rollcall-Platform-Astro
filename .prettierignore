@@ -4,3 +4,5 @@ package-lock.json
 public/a11y/
 data/
 .astro/
+# Search Console verification file: Google checks its exact content.
+google*.html
