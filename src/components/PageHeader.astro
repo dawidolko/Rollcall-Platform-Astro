@@ -1,10 +1,11 @@
 ---
 /*
- * Inner page header: breadcrumb, eyebrow, the single h1, one-sentence purpose and the
+ * Inner page header: breadcrumb with its BreadcrumbList, eyebrow, the single h1, one-sentence purpose and the
  * data source bar with the date of the last update.
  */
+import Breadcrumbs from './Breadcrumbs.astro';
 import SourceBar from './SourceBar.astro';
-import { localizedPath, t, type Locale } from '../lib/i18n';
+import type { Locale } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -19,11 +20,7 @@ const { locale, title, lead, eyebrow, crumb, source } = Astro.props;
 ---
 
 <header class="page-header">
-  <p class="crumbs">
-    <a href={localizedPath(locale)}>{t(locale, 'nav.home')}</a>
-    {crumb && <span aria-hidden="true"> / </span>}
-    {crumb && <a href={crumb.href}>{crumb.label}</a>}
-  </p>
+  <Breadcrumbs locale={locale} title={title} crumb={crumb} />
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <h1>{title}</h1>
   {lead && <p class="lead">{lead}</p>}

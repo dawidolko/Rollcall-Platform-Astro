@@ -1,7 +1,8 @@
 ---
 /*
  * Root entry page redirecting visitors to the default Polish landing page (/pl/)
- * while providing accessible links to both Polish and English versions.
+ * while providing accessible links to both Polish and English versions. The instant
+ * refresh and the canonical to /pl/ keep only the two language home pages indexed.
  */
 import { SITE_URL } from '../lib/i18n';
 ---
@@ -12,6 +13,10 @@ import { SITE_URL } from '../lib/i18n';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rollcall — Jak naprawdę głosują Twoi reprezentanci</title>
+    <meta
+      name="description"
+      content="Rollcall: oficjalne wyniki głosowań Sejmu RP i polskich europosłów. Official voting records of the Polish Sejm and MEPs."
+    />
     <meta http-equiv="refresh" content="0;url=/pl/" />
     <link rel="canonical" href={`${SITE_URL}/pl/`} />
     <link rel="alternate" hreflang="pl" href={`${SITE_URL}/pl/`} />

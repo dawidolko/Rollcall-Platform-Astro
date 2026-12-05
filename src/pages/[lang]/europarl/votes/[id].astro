@@ -22,6 +22,9 @@ const locale = Astro.params.lang as Locale;
 const { vote, meta } = Astro.props as { vote: EpVote; meta: ReturnType<typeof loadEpData>['meta'] };
 const reference = locale === 'pl' ? vote.topicPl : vote.topicEn;
 const subject = (locale === 'pl' ? vote.subjectPl : vote.subjectEn) ?? null;
+const referenceParts = reference.split(/\s[–-]\s/);
+const titleLead =
+  referenceParts.length > 1 ? `${referenceParts[0]}, ${referenceParts.at(-1)}` : reference;
 ---
 
 <VoteView
@@ -31,6 +34,7 @@ const subject = (locale === 'pl' ? vote.subjectPl : vote.subjectEn) ?? null;
   topic={subject ?? reference}
   subtitle={subject ? reference : undefined}
   documentTitle={subject ? `${reference}: ${subject}` : reference}
+  titleLead={titleLead}
   date={vote.date}
   metaLine={t(locale, 'votes.meeting')}
   outcome={epOutcome(vote.outcome)}

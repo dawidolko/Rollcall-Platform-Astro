@@ -1,0 +1,39 @@
+---
+/*
+ * The breadcrumb of an inner page (home, the parent section when there is one, the page
+ * itself) and its BreadcrumbList JSON-LD, both made from the same trail so they match.
+ */
+import { localizedPath, t, type Locale } from '../lib/i18n';
+import { serializeJsonLd } from '../lib/json-ld';
+import { breadcrumbData, clip, type Crumb } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  crumb?: { href: string; label: string };
+}
+
+const { locale, title, crumb } = Astro.props;
+const trail: Crumb[] = [
+  { name: t(locale, 'nav.home'), path: localizedPath(locale) },
+  ...(crumb ? [{ name: crumb.label, path: crumb.href }] : []),
+  { name: clip(title, 80), path: Astro.url.pathname },
+];
+---
+
+<script type="application/ld+json" set:html={serializeJsonLd(breadcrumbData(trail))} />
+<nav class="crumbs" aria-label={t(locale, 'breadcrumb.label')}>
+  <ol>
+    {
+      trail.map((item, index) =>
+        index < trail.length - 1 ? (
+          <li>
+            <a href={item.path}>{item.name}</a>
+          </li>
+        ) : (
+          <li aria-current="page">{item.name}</li>
+        ),
+      )
+    }
+  </ol>
+</nav>

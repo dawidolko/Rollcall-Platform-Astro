@@ -3,13 +3,16 @@
  * Shared body of a Sejm or European Parliament roll-call vote page: the outcome (adopted or
  * rejected) with the required majority, result tiles with shares and a proportional bar, the
  * breakdown by club or group with full names and split bars, the on-demand paginated member
- * ballot list and the link to the official record.
+ * ballot list and the link to the official record. The search title is the clipped heading
+ * with a tag that tells votes apart (sitting and number, or document and amendment), and the
+ * description gives the date and the tally.
  */
 import BallotLoader from './BallotLoader.vue';
 import NextSteps from './NextSteps.astro';
 import PageHeader from './PageHeader.astro';
 import ResultBar from './ResultBar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { clip, DESCRIPTION_MAX, TITLE_MAX, TITLE_SUFFIX } from '../lib/seo';
 import type { ClubBreakdownRow } from '../lib/data';
 import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
 import { ballotLabels } from '../lib/labels';
@@ -23,6 +26,8 @@ interface Props {
   topic: string;
   subtitle?: string;
   documentTitle?: string;
+  tag?: string;
+  titleLead?: string;
   date: string;
   metaLine: string;
   tiles: Array<{ value: number; label: string; kind: 'yes' | 'no' | 'abstain' | 'absent' }>;
@@ -44,6 +49,8 @@ const {
   topic,
   subtitle,
   documentTitle,
+  tag,
+  titleLead,
   date,
   metaLine,
   tiles,
@@ -58,6 +65,17 @@ const {
   meta,
 } = Astro.props;
 const isSejm = parliament === 'sejm';
+const fullTopic = documentTitle ?? topic;
+const tagText = tag ? ` (${tag})` : '';
+const seoTitle = titleLead
+  ? `${clip(`${titleLead}: ${topic}`, TITLE_MAX - TITLE_SUFFIX.length)}${TITLE_SUFFIX}`
+  : `${clip(topic, TITLE_MAX - TITLE_SUFFIX.length - tagText.length)}${tagText}${TITLE_SUFFIX}`;
+const tally = tiles.map((tile) => `${tile.label}: ${tile.value}`).join(', ');
+const voteLabel = titleLead ?? tag;
+const seoDescription = clip(
+  `${voteLabel ? `${voteLabel}. ` : ''}${formatIsoDate(date, locale)}, ${metaLine}. ${tally}. ${fullTopic}`,
+  DESCRIPTION_MAX,
+);
 const sections = [
   { id: 'result', label: t(locale, 'vote.resultNav') },
   { id: 'by-club', label: t(locale, 'vote.byClubTitle') },
@@ -94,8 +112,9 @@ function majorityPill(code: string | null) {
 
 <BaseLayout
   locale={locale}
-  title={documentTitle ?? topic}
-  description={`${documentTitle ?? topic} — ${formatIsoDate(date, locale)}, ${metaLine}`}
+  title={fullTopic}
+  seoTitle={seoTitle}
+  description={seoDescription}
   pathname={localizedPath(locale, `${parliament}/votes/${id}`)}
   sections={sections}
 >

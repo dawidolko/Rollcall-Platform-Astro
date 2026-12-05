@@ -7,7 +7,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextSteps from './NextSteps.astro';
 import PageHeader from './PageHeader.astro';
-import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
+import { DESCRIPTION_MAX, fitText, TITLE_MAX, TITLE_SUFFIX } from '../lib/seo';
+import { formatIsoDate, localizedPath, t, type Locale, type MessageKey } from '../lib/i18n';
 import type { MemberRecentVote, MemberStats } from '../lib/data';
 import { clubShort, formatPercent, groupName, toneClass } from '../lib/names';
 
@@ -34,6 +35,27 @@ const initials = fullName
   .join('');
 const attendanceShare = stats.votesEligible > 0 ? (stats.votesCast / stats.votesEligible) * 100 : 0;
 const isSejm = parliament === 'sejm';
+const nameVars = { name: fullName, club: clubShort(club) };
+const titleKeys: MessageKey[] = isSejm
+  ? ['meta.member.sejm', 'meta.member.sejm2', 'meta.member.sejm3', 'meta.member.sejm4']
+  : ['meta.member.ep', 'meta.member.ep2', 'meta.member.ep3', 'meta.member.ep4'];
+const descriptionKeys: MessageKey[] = isSejm
+  ? [
+      'meta.member.descSejm',
+      'meta.member.descSejm2',
+      'meta.member.descSejm3',
+      'meta.member.descSejm4',
+    ]
+  : ['meta.member.descEp', 'meta.member.descEp2', 'meta.member.descEp3', 'meta.member.descEp4'];
+const seoTitle = `${fitText(
+  titleKeys.map((key) => t(locale, key, nameVars)),
+  TITLE_MAX,
+  TITLE_SUFFIX.length,
+)}${TITLE_SUFFIX}`;
+const seoDescription = fitText(
+  descriptionKeys.map((key) => t(locale, key, nameVars)),
+  DESCRIPTION_MAX,
+);
 const base = isSejm ? 'sejm' : 'europarl';
 const compared = stats.votesWithClub + stats.votesAgainstClub;
 const groups: Array<{ heading: string | null; entries: MemberRecentVote[] }> = [];
@@ -70,10 +92,8 @@ function pillClass(code: string) {
 <BaseLayout
   locale={locale}
   title={`${fullName} (${clubShort(club)})`}
-  description={t(locale, isSejm ? 'member.descSejm' : 'member.descEp', {
-    name: fullName,
-    club: clubShort(club),
-  })}
+  seoTitle={seoTitle}
+  description={seoDescription}
   pathname={localizedPath(locale, `${base}/${isSejm ? 'mp' : 'mep'}/${slug}`)}
   sections={sections}
 >

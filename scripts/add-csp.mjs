@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { insertAfter } from './lib/inject.mjs';
 
 const DIST = resolve('dist');
 const VERIFICATION = /^google[0-9a-f]+\.html$/;
@@ -56,7 +57,7 @@ for (const file of htmlFiles(DIST)) {
     "form-action 'self'",
   ].join('; ');
   const tag = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
-  const next = html.replace(/<head([^>]*)>/i, `<head$1>${tag}`);
+  const next = insertAfter(html, /<head(\s[^>]*)?>/i, tag);
   if (next === html) throw new Error(`No <head> found in ${file}`);
   writeFileSync(file, next, 'utf8');
   count += 1;

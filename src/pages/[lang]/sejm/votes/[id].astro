@@ -36,6 +36,7 @@ if (agenda.point) metaParts.push(t(locale, 'votes.agendaPoint', { point: agenda.
   topic={agenda.text}
   subtitle={vote.topic && vote.topic !== vote.title ? capitalize(vote.topic) : undefined}
   documentTitle={`${capitalize(vote.topic || agenda.text)}: ${agenda.text}`}
+  tag={t(locale, 'meta.vote.sejmTag', { sitting: vote.sitting, num: vote.votingNumber })}
   date={vote.date}
   metaLine={metaParts.join(' · ')}
   outcome={sejmOutcome(vote.yes, vote.majorityVotes)}

@@ -2,7 +2,7 @@
   "name": "rollcall",
   "version": "0.3.0",
   "private": true,
-  "description": "Rollcall \u2014 official voting records of the Polish Sejm and Polish Members of the European Parliament. Astro 5, Vue 3 islands.",
+  "description": "Rollcall — official voting records of the Polish Sejm and Polish Members of the European Parliament. Astro 5, Vue 3 islands.",
   "type": "module",
   "license": "MIT",
   "author": "Dawid Olko",
@@ -28,8 +28,9 @@
     "format:check": "prettier --check \"**/*.{ts,mts,mjs,js,vue,astro,css,json,md,yml}\"",
     "test:unit": "vitest run",
     "test:e2e": "node tests/e2e.spec.mjs",
+    "test:seo": "node tests/seo.spec.mjs",
     "test": "npm run test:unit && npm run test:e2e",
-    "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run build",
+    "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run build && npm run test:seo",
     "images": "node scripts/build-images.mjs"
   },
   "dependencies": {
