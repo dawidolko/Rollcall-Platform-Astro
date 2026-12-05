@@ -48,6 +48,7 @@ const sections = [
 const dataset = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
+  creator: { '@type': 'Organization', name: 'Kancelaria Sejmu' },
   name: t(locale, 'directory.sejmTitle'),
   description: t(locale, 'directory.sejmSubtitle'),
   url: new URL(localizedPath(locale, 'sejm'), 'https://rollcall.dawidolko.pl').href,
@@ -61,7 +62,8 @@ const dataset = {
 <BaseLayout
   locale={locale}
   title={t(locale, 'directory.sejmTitle')}
-  description={t(locale, 'directory.sejmSubtitle')}
+  seoTitle={t(locale, 'meta.sejm.title')}
+  description={t(locale, 'meta.sejm.description')}
   pathname={localizedPath(locale, 'sejm')}
   sections={sections}
   extraJsonLd={[dataset]}

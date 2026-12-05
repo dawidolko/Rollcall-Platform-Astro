@@ -4,9 +4,13 @@
  * Twitter, JSON-LD), skip link, header with accessible mobile menu, optional hero slot,
  * optional section sidebar with scroll-spy, footer with support links and back-to-top.
  * The Content-Security-Policy meta tag is added to the built HTML by scripts/add-csp.mjs.
+ * A page may pass seoTitle, the full title for search results; otherwise the visible title
+ * is clipped to fit 60 characters with the brand. JSON-LD goes through serializeJsonLd.
  */
 import '../styles/global.css';
 import PageToc from '../components/PageToc.astro';
+import { serializeJsonLd } from '../lib/json-ld';
+import { brandTitle, clip, DESCRIPTION_MAX } from '../lib/seo';
 import {
   alternateLocale,
   localizedPath,
@@ -26,6 +30,7 @@ import {
 interface Props {
   locale: Locale;
   title: string;
+  seoTitle?: string;
   description?: string;
   pathname: string;
   noindex?: boolean;
@@ -37,6 +42,7 @@ interface Props {
 const {
   locale,
   title,
+  seoTitle,
   description,
   pathname,
   noindex = false,
@@ -44,11 +50,8 @@ const {
   sections = [],
   extraJsonLd = [],
 } = Astro.props;
-const pageDescription = description ?? t(locale, 'app.description');
-const fullTitle =
-  title === t(locale, 'app.name')
-    ? `${title} — ${t(locale, 'app.tagline')}`
-    : `${title} · ${t(locale, 'app.name')}`;
+const pageDescription = clip(description ?? t(locale, 'app.description'), DESCRIPTION_MAX);
+const fullTitle = seoTitle ?? brandTitle(title);
 const canonicalUrl = new URL(pathname, SITE_URL).href;
 const plUrl = new URL(switchLocalePath(pathname, 'pl'), SITE_URL).href;
 const enUrl = new URL(switchLocalePath(pathname, 'en'), SITE_URL).href;
@@ -61,10 +64,16 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: t(locale, 'app.name'),
-    url: SITE_URL,
+    url: new URL(localizedPath(locale), SITE_URL).href,
     inLanguage: locale,
     description: t(locale, 'app.description'),
-    publisher: { '@type': 'Person', name: 'Dawid Olko', url: AUTHOR_URL },
+    publisher: {
+      '@type': 'Person',
+      name: 'Dawid Olko',
+      url: AUTHOR_URL,
+      jobTitle: 'Fullstack / AI Developer',
+      sameAs: ['https://github.com/dawidolko'],
+    },
   },
   ...extraJsonLd,
 ];
@@ -145,7 +154,7 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
       )
     }
     <link rel="stylesheet" href="/a11y/a11y-panel.css" />
-    {jsonLd.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
+    {jsonLd.map((entry) => <script type="application/ld+json" set:html={serializeJsonLd(entry)} />)}
     <script is:inline>
       (function () {
         var root = document.documentElement;

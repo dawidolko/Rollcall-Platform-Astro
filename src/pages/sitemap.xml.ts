@@ -1,6 +1,8 @@
 /*
  * Generates sitemap.xml listing all static bilingual pages (home, directories, MPs, MEPs
- * and roll-call votes) with hreflang alternate links.
+ * and roll-call votes) with hreflang alternate links and x-default. The lastmod of a page
+ * is the update time of the snapshot it shows (Sejm or European Parliament); the about,
+ * sources and accessibility pages take the later of the two.
  */
 import { loadEpData, loadSejmData } from '../lib/data';
 import { SITE_URL } from '../lib/i18n';
@@ -17,28 +19,32 @@ function escapeXml(value: string): string {
 export function GET() {
   const sejm = loadSejmData();
   const ep = loadEpData();
-  const routes = [
-    '',
-    'sejm',
-    'sejm/votes',
-    'europarl',
-    'europarl/votes',
-    'about',
-    'sources',
-    'accessibility',
-    ...sejm.members.map((m) => `sejm/mp/${m.slug}`),
-    ...sejm.votes.map((v) => `sejm/votes/${v.id}`),
-    ...ep.members.map((m) => `europarl/mep/${m.slug}`),
-    ...ep.votes.map((v) => `europarl/votes/${v.id}`),
+  const sejmDate = (sejm.meta?.updatedAt ?? '').slice(0, 10);
+  const epDate = (ep.meta?.updatedAt ?? '').slice(0, 10);
+  const latest = [sejmDate, epDate].sort().at(-1) ?? '';
+  const routes: Array<[string, string]> = [
+    ['', latest],
+    ['sejm', sejmDate],
+    ['sejm/votes', sejmDate],
+    ['europarl', epDate],
+    ['europarl/votes', epDate],
+    ['about', latest],
+    ['sources', latest],
+    ['accessibility', latest],
+    ...sejm.members.map((m): [string, string] => [`sejm/mp/${m.slug}`, sejmDate]),
+    ...sejm.votes.map((v): [string, string] => [`sejm/votes/${v.id}`, sejmDate]),
+    ...ep.members.map((m): [string, string] => [`europarl/mep/${m.slug}`, epDate]),
+    ...ep.votes.map((v): [string, string] => [`europarl/votes/${v.id}`, epDate]),
   ];
 
-  const urls = routes.flatMap((route) => {
+  const urls = routes.flatMap(([route, lastmod]) => {
     const suffix = route ? `${route}/` : '';
     const plHref = escapeXml(`${SITE_URL}/pl/${suffix}`);
     const enHref = escapeXml(`${SITE_URL}/en/${suffix}`);
+    const modified = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
     return [plHref, enHref].map(
       (loc) =>
-        `  <url>\n    <loc>${loc}</loc>\n    <xhtml:link rel="alternate" hreflang="pl" href="${plHref}" />\n    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />\n  </url>`,
+        `  <url>\n    <loc>${loc}</loc>${modified}\n    <xhtml:link rel="alternate" hreflang="pl" href="${plHref}" />\n    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />\n    <xhtml:link rel="alternate" hreflang="x-default" href="${plHref}" />\n  </url>`,
     );
   });
 

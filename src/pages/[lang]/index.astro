@@ -11,6 +11,7 @@ import Hero from '../../components/Hero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { isStale, loadEpData, loadSejmData } from '../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
+import { faqData } from '../../lib/seo';
 import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
 import {
   capitalize,
@@ -86,7 +87,9 @@ const statusRows = [
 <BaseLayout
   locale={locale}
   title={t(locale, 'app.name')}
-  description={t(locale, 'app.description')}
+  seoTitle={t(locale, 'meta.home.title')}
+  description={t(locale, 'meta.home.description')}
+  extraJsonLd={[faqData(faq, locale)]}
   pathname={localizedPath(locale)}
   sections={sections}
   heroPreload

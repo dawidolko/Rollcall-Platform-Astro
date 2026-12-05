@@ -1,12 +1,13 @@
 ---
 /*
  * Photographic header for the main inner pages (Sejm, European Parliament and both vote
- * lists): breadcrumb, the single h1, one-sentence purpose, actions, live figures from the
+ * lists): breadcrumb with its BreadcrumbList, the single h1, one-sentence purpose, actions, live figures from the
  * latest snapshot and the data source line, over a licensed chamber photograph with a solid
  * scrim that keeps text above 4.5:1 contrast.
  */
+import Breadcrumbs from './Breadcrumbs.astro';
 import SourceBar from './SourceBar.astro';
-import { localizedPath, t, type Locale } from '../lib/i18n';
+import { t, type Locale } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -43,11 +44,7 @@ const set = (format: string) =>
     </picture>
   </div>
   <div class="container page-hero-inner">
-    <p class="crumbs">
-      <a href={localizedPath(locale)}>{t(locale, 'nav.home')}</a>
-      {crumb && <span aria-hidden="true"> / </span>}
-      {crumb && <a href={crumb.href}>{crumb.label}</a>}
-    </p>
+    <Breadcrumbs locale={locale} title={title} crumb={crumb} />
     <h1 id="page-hero-title">{title}</h1>
     <p class="lead">{lead}</p>
     {

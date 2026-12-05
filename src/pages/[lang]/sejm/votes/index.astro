@@ -53,7 +53,8 @@ const sections = [
 <BaseLayout
   locale={locale}
   title={t(locale, 'votes.sejmTitle')}
-  description={t(locale, 'votes.sejmSubtitle')}
+  seoTitle={t(locale, 'meta.sejmVotes.title')}
+  description={t(locale, 'meta.sejmVotes.description')}
   pathname={localizedPath(locale, 'sejm/votes')}
   sections={sections}
   heroPreload="sejm-hall"
