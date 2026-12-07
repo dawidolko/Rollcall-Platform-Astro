@@ -6,3 +6,5 @@ data/
 .astro/
 # Search Console verification file: Google checks its exact content.
 google*.html
+public/support/
+.github/FUNDING.yml

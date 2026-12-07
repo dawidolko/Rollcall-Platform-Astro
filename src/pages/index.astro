@@ -2,7 +2,8 @@
 /*
  * Root entry page redirecting visitors to the default Polish landing page (/pl/)
  * while providing accessible links to both Polish and English versions. The instant
- * refresh and the canonical to /pl/ keep only the two language home pages indexed.
+ * refresh and the canonical to /pl/ keep only the two language home pages indexed. It links
+ * the Polish web app manifest, whose start page is /pl/.
  */
 import { SITE_URL } from '../lib/i18n';
 ---
@@ -22,6 +23,8 @@ import { SITE_URL } from '../lib/i18n';
     <link rel="alternate" hreflang="pl" href={`${SITE_URL}/pl/`} />
     <link rel="alternate" hreflang="en" href={`${SITE_URL}/en/`} />
     <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/pl/`} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#223854" />
   </head>
   <body>
     <main>

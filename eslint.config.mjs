@@ -12,6 +12,7 @@ export default [
       'node_modules/**',
       '.astro/**',
       'public/a11y/**',
+      'public/support/**',
       'data/**',
       '**/*.astro',
       '**/*.vue',

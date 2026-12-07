@@ -292,6 +292,7 @@ svg {
   font-weight: 500;
   padding: 0 0.7rem;
   color: var(--ink);
+  white-space: nowrap;
   border-bottom: 3px solid transparent;
   transition:
     border-color 160ms ease,
@@ -1407,8 +1408,8 @@ tr:last-child td {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 1.75rem 2rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.75rem 2.5rem;
 }
 
 .footer-grid p {
@@ -1434,8 +1435,85 @@ tr:last-child td {
   min-height: 1.5rem;
 }
 
-.back-top {
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 0.25rem;
+}
+
+.footer-actions .footer-install {
+  display: none;
+}
+
+html[data-pwa] .footer-actions .footer-install {
+  display: inline-flex;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pwa-toast {
+  position: fixed;
+  z-index: 70;
+  inset-inline: 76px 16px;
+  bottom: 16px;
+  max-width: 32rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgb(15 20 28 / 0.16);
+  font-size: 0.92rem;
+}
+
+.pwa-toast p {
+  flex: 1;
+  margin: 0;
+}
+
+.pwa-toast button {
+  flex: none;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-toast button:hover {
+  background: var(--surface-alt);
+}
+
+.pwa-toast .pwa-toast-action {
+  padding: 0 1rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pwa-toast .pwa-toast-action:hover {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
 }
 
 .muted {
@@ -1468,6 +1546,12 @@ tr:last-child td {
   animation-duration: 180ms;
 }
 
+@media (max-width: 79rem) {
+  .site-footer {
+    padding-bottom: 8rem;
+  }
+}
+
 @media (max-width: 62rem) {
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
@@ -1480,6 +1564,9 @@ tr:last-child td {
   }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1523,7 +1610,7 @@ tr:last-child td {
   }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 56rem) {
   .desktop-nav {
     display: none;
   }
@@ -1533,6 +1620,9 @@ tr:last-child td {
   .header-controls {
     margin-left: auto;
   }
+}
+
+@media (max-width: 48rem) {
   .hero-inner {
     padding-top: 2rem;
   }

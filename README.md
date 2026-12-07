@@ -116,7 +116,7 @@ A public record: warm archival paper and serif headings, a photograph of the Sej
 
 ## 💖 Support
 
-Rollcall is free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+Rollcall is free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) (monthly or one-time) or [Buy Coffee](https://buycoffee.to/dawidolko) (one-time, BLIK or card).
 
 ## 📄 License
 

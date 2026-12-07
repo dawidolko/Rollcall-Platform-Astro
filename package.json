@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/add-csp.mjs && node scripts/copy-cname.mjs",
+    "build": "astro build && node scripts/add-csp.mjs && node scripts/copy-cname.mjs && node .tools/scripts/stamp-sw.mjs dist",
     "preview": "astro preview",
     "fetch:sejm": "node scripts/fetch/sejm.mjs",
     "fetch:ep": "node scripts/fetch/europarl.mjs",

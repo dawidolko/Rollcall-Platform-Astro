@@ -340,5 +340,16 @@
   "meta.member.descEp2": "{name}, {club}: European Parliament roll-call voting record, votes cast and votes against the group, from official data. See how they vote.",
   "meta.member.descEp3": "{name}, {club}: European Parliament roll-call voting record, votes cast and votes against the group. See how they vote.",
   "meta.member.descEp4": "{name}, {club}: European Parliament votes and attendance.",
-  "meta.vote.sejmTag": "vote {sitting}/{num}"
+  "meta.vote.sejmTag": "vote {sitting}/{num}",
+  "footer.supportTitle": "Support the project",
+  "footer.supportText": "Like it? Support Rollcall's development.",
+  "footer.coffee": "Buy Coffee",
+  "footer.newTab": "(opens in a new tab)",
+  "footer.install": "Install app",
+  "navSupport.label": "Support",
+  "navSupport.title": "Support Rollcall",
+  "navSupport.pitch": "Like it? Support development",
+  "navSupport.sponsorsNote": "monthly or one-time",
+  "navSupport.coffeeNote": "one-time, BLIK or card",
+  "support.buyCoffee": "Buy a coffee through Buy Coffee"
 }

@@ -72,7 +72,7 @@ function initDrawer(): void {
     if ((event.target as HTMLElement).closest('a')) setOpen(false);
   });
 
-  window.matchMedia('(min-width: 48.01rem)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 56.01rem)').addEventListener('change', (event) => {
     if (event.matches) setOpen(false);
   });
 }

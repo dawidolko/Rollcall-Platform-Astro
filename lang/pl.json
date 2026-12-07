@@ -340,5 +340,16 @@
   "meta.member.descEp2": "{name}, {club}: głosowania imienne w Parlamencie Europejskim, obecność i głosy wbrew grupie, z oficjalnych danych. Sprawdź, jak głosuje.",
   "meta.member.descEp3": "{name}, {club}: głosowania imienne w Parlamencie Europejskim, obecność i głosy wbrew grupie. Sprawdź, jak głosuje.",
   "meta.member.descEp4": "{name}, {club}: głosowania w Parlamencie Europejskim i obecność.",
-  "meta.vote.sejmTag": "głos. {sitting}/{num}"
+  "meta.vote.sejmTag": "głos. {sitting}/{num}",
+  "footer.supportTitle": "Wesprzyj projekt",
+  "footer.supportText": "Podoba Ci się? Wesprzyj rozwój Rollcall.",
+  "footer.coffee": "Buy Coffee",
+  "footer.newTab": "(otwiera się w nowej karcie)",
+  "footer.install": "Zainstaluj aplikację",
+  "navSupport.label": "Wesprzyj",
+  "navSupport.title": "Wesprzyj Rollcall",
+  "navSupport.pitch": "Podoba Ci się? Wesprzyj rozwój",
+  "navSupport.sponsorsNote": "co miesiąc lub jednorazowo",
+  "navSupport.coffeeNote": "jednorazowo, BLIK lub kartą",
+  "support.buyCoffee": "Postaw kawę przez Buy Coffee"
 }

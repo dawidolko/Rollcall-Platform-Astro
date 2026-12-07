@@ -2,17 +2,18 @@
 /*
  * Bilingual home page (/pl/ and /en/): photographic hero with live tiles, chamber composition,
  * latest votes from both parliaments, how it works, data source status, FAQ, support card
- * and closing call to action.
+ * (GitHub Sponsors and Buy Coffee, both in a new tab) and closing call to action.
  */
 import HemicycleChart from '../../components/HemicycleChart.astro';
 import Carousel from '../../components/Carousel.astro';
 import VoteCard from '../../components/VoteCard.astro';
 import Hero from '../../components/Hero.astro';
+import SupportIcon from '../../components/SupportIcon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { isStale, loadEpData, loadSejmData } from '../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
 import { faqData } from '../../lib/seo';
-import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
+import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
 import {
   capitalize,
   epOutcome,
@@ -245,7 +246,14 @@ const statusRows = [
     <p class="muted">{t(locale, 'support.body')}</p>
     <div class="cta-row">
       <a class="btn" href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank">
+        <SupportIcon name="github" />
         {t(locale, 'support.githubSponsors')}
+        <span class="visually-hidden">{` ${t(locale, 'footer.newTab')}`}</span>
+      </a>
+      <a class="btn-secondary" href={BUY_COFFEE_URL} rel="noopener noreferrer" target="_blank">
+        <SupportIcon name="cup" />
+        {t(locale, 'support.buyCoffee')}
+        <span class="visually-hidden">{` ${t(locale, 'footer.newTab')}`}</span>
       </a>
       {
         PATRONITE_URL && (

@@ -1,14 +1,22 @@
 ---
 /*
  * Root page layout for Rollcall: bilingual SEO metadata (canonical, hreflang, Open Graph,
- * Twitter, JSON-LD), skip link, header with accessible mobile menu, optional hero slot,
- * optional section sidebar with scroll-spy, footer with support links and back-to-top.
+ * Twitter, JSON-LD), skip link, header with the support pill and an accessible mobile menu
+ * that ends with the support options, optional hero slot, optional section sidebar with
+ * scroll-spy, and the footer with the support block (GitHub Sponsors and Buy Coffee), the
+ * install button and back-to-top. Each language links its own web app manifest; the shared
+ * accessibility panel, the floating support button above it and public/pwa.js (service
+ * worker and install button) load on every page. Below 1265 px the footer ends with room
+ * for the floating buttons, so they never cover its last row.
  * The Content-Security-Policy meta tag is added to the built HTML by scripts/add-csp.mjs.
  * A page may pass seoTitle, the full title for search results; otherwise the visible title
  * is clipped to fit 60 characters with the brand. JSON-LD goes through serializeJsonLd.
  */
 import '../styles/global.css';
+import NavSupport from '../components/NavSupport.astro';
 import PageToc from '../components/PageToc.astro';
+import SupportIcon from '../components/SupportIcon.astro';
+import SupportLinks from '../components/SupportLinks.astro';
 import { serializeJsonLd } from '../lib/json-ld';
 import { brandTitle, clip, DESCRIPTION_MAX } from '../lib/seo';
 import {
@@ -19,13 +27,7 @@ import {
   t,
   type Locale,
 } from '../lib/i18n';
-import {
-  AUTHOR_URL,
-  GITHUB_REPO_URL,
-  GITHUB_SPONSORS_URL,
-  PATRONITE_URL,
-  RELATED_VERIFIRM_URL,
-} from '../lib/support';
+import { AUTHOR_URL, GITHUB_REPO_URL, RELATED_VERIFIRM_URL } from '../lib/support';
 
 interface Props {
   locale: Locale;
@@ -105,6 +107,7 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
     <meta name="description" content={pageDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#223854" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="pl" href={plUrl} />
@@ -112,7 +115,10 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
     <link rel="alternate" hreflang="x-default" href={plUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="manifest"
+      href={locale === 'pl' ? '/manifest.webmanifest' : '/manifest-en.webmanifest'}
+    />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta property="og:site_name" content={t(locale, 'app.name')} />
@@ -198,6 +204,7 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
         </nav>
 
         <div class="header-controls">
+          <NavSupport locale={locale} />
           <a
             class="icon-btn lang-link"
             href={altHref}
@@ -270,6 +277,7 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
           }
           <li><a href={`${localizedPath(locale)}#support`}>{t(locale, 'nav.support')}</a></li>
         </ul>
+        <NavSupport locale={locale} menu />
       </nav>
     </header>
 
@@ -291,6 +299,7 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
             {t(locale, 'footer.related')}{' '}
             <a href={RELATED_VERIFIRM_URL} rel="noopener noreferrer" target="_blank">Verifirm</a>
           </p>
+          <SupportLinks locale={locale} />
         </div>
         <nav aria-label={t(locale, 'footer.exploreLabel')}>
           <p class="footer-title">{t(locale, 'footer.explore')}</p>
@@ -303,64 +312,57 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
             </li>
           </ul>
         </nav>
-        <nav aria-label={t(locale, 'footer.projectLabel')}>
-          <p class="footer-title">{t(locale, 'footer.project')}</p>
-          <ul class="footer-links">
-            <li><a href={localizedPath(locale, 'sources')}>{t(locale, 'nav.sources')}</a></li>
-            <li>
-              <a href={localizedPath(locale, 'accessibility')}>{t(locale, 'nav.accessibility')}</a>
-            </li>
-            <li><a href={localizedPath(locale, 'about')}>{t(locale, 'nav.about')}</a></li>
-            <li>
-              <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank"
-                >{t(locale, 'footer.sourceCode')}</a
-              >
-            </li>
-            <li>
-              <a href={AUTHOR_URL} rel="noopener noreferrer" target="_blank"
-                >{t(locale, 'footer.author')}</a
-              >
-            </li>
-          </ul>
-        </nav>
         <div>
-          <p class="footer-title">{t(locale, 'support.title')}</p>
-          <ul class="footer-links">
-            <li>
-              <a href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank"
-                >{t(locale, 'footer.sponsors')}</a
-              >
-            </li>
-            {
-              PATRONITE_URL && (
-                <li>
-                  <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
-                    {t(locale, 'support.patronite')}
-                  </a>
-                </li>
-              )
-            }
-            <li>
-              <a href={altHref} hreflang={altLang} lang={altLang}>{t(locale, 'nav.langSwitch')}</a>
-            </li>
-          </ul>
-          <a id="back-to-top" class="btn-secondary back-top" href="#top">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-              <path
-                d="M12 19V5M5 12l7-7 7 7"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-            {t(locale, 'footer.backToTop')}
-          </a>
+          <nav aria-label={t(locale, 'footer.projectLabel')}>
+            <p class="footer-title">{t(locale, 'footer.project')}</p>
+            <ul class="footer-links">
+              <li><a href={localizedPath(locale, 'sources')}>{t(locale, 'nav.sources')}</a></li>
+              <li>
+                <a href={localizedPath(locale, 'accessibility')}>{t(locale, 'nav.accessibility')}</a
+                >
+              </li>
+              <li><a href={localizedPath(locale, 'about')}>{t(locale, 'nav.about')}</a></li>
+              <li>
+                <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank"
+                  >{t(locale, 'footer.sourceCode')}</a
+                >
+              </li>
+              <li>
+                <a href={AUTHOR_URL} rel="noopener noreferrer" target="_blank"
+                  >{t(locale, 'footer.author')}</a
+                >
+              </li>
+              <li>
+                <a href={altHref} hreflang={altLang} lang={altLang}>{t(locale, 'nav.langSwitch')}</a
+                >
+              </li>
+            </ul>
+          </nav>
+          <div class="footer-actions">
+            <button type="button" class="btn-secondary footer-install" data-pwa-install>
+              <SupportIcon name="download" size={16} />
+              {t(locale, 'footer.install')}
+            </button>
+            <a id="back-to-top" class="btn-secondary back-top" href="#top">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path
+                  d="M12 19V5M5 12l7-7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+              {t(locale, 'footer.backToTop')}
+            </a>
+          </div>
         </div>
       </div>
     </footer>
 
     <script src="../scripts/shell.ts"></script>
     <script is:inline defer src="/a11y/a11y-panel.js"></script>
+    <script is:inline defer src="/support/support-button.js"></script>
+    <script is:inline defer src="/pwa.js"></script>
   </body>
 </html>

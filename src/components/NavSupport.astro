@@ -1,0 +1,326 @@
+---
+/*
+ * The support entry of the header: a heart pill before the language switch that
+ * opens a small panel with GitHub Sponsors and Buy Coffee. A mouse opens it after a
+ * short hover and closes it a moment after leaving; keyboard focus and a click or tap
+ * open it too. Escape, a click elsewhere or focus leaving the widget close it, and
+ * Escape returns focus to the pill. Up to 1100 px the pill shows only the heart, with
+ * the label kept for screen readers and in the title; at 896 px and below, where the
+ * navigation folds behind the menu button, the pill is hidden. With the `menu` prop it
+ * renders instead the section that ends the open menu: the same two options as
+ * full-width buttons.
+ */
+import { type Locale, t } from '../lib/i18n';
+import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL } from '../lib/support';
+import SupportIcon from './SupportIcon.astro';
+
+interface Props {
+  locale: Locale;
+  menu?: boolean;
+}
+
+const { locale, menu = false } = Astro.props;
+const newTab = ` ${t(locale, 'footer.newTab')}`;
+const options = [
+  {
+    href: GITHUB_SPONSORS_URL,
+    icon: 'github',
+    name: t(locale, 'footer.sponsors'),
+    note: t(locale, 'navSupport.sponsorsNote'),
+  },
+  {
+    href: BUY_COFFEE_URL,
+    icon: 'cup',
+    name: t(locale, 'footer.coffee'),
+    note: t(locale, 'navSupport.coffeeNote'),
+  },
+] as const;
+---
+
+{
+  menu ? (
+    <div class="menu-support" role="group" aria-labelledby="menu-support-title">
+      <p class="menu-title" id="menu-support-title">
+        <span class="heart">
+          <SupportIcon name="heart" size={16} />
+        </span>
+        {t(locale, 'navSupport.label')}
+      </p>
+      <p class="pitch">{t(locale, 'navSupport.pitch')}</p>
+      {options.map((option) => (
+        <a class="option" href={option.href} target="_blank" rel="noopener noreferrer">
+          <SupportIcon name={option.icon} size={22} />
+          <span class="text">
+            <strong>{option.name}</strong>
+            <small>{option.note}</small>
+          </span>
+          <span class="visually-hidden">{newTab}</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div class="nav-support" data-nav-support>
+      <button
+        class="pill"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-support-panel"
+        title={t(locale, 'navSupport.title')}
+      >
+        <span class="heart">
+          <SupportIcon name="heart" size={16} />
+        </span>
+        <span class="label">{t(locale, 'navSupport.label')}</span>
+      </button>
+      <div id="nav-support-panel" class="support-panel" hidden>
+        <p class="pitch">{t(locale, 'navSupport.pitch')}</p>
+        {options.map((option) => (
+          <a class="option" href={option.href} target="_blank" rel="noopener noreferrer">
+            <SupportIcon name={option.icon} size={22} />
+            <span class="text">
+              <strong>{option.name}</strong>
+              <small>{option.note}</small>
+            </span>
+            <span class="visually-hidden">{newTab}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-nav-support]');
+  const button = root?.querySelector<HTMLButtonElement>('.pill');
+  const panel = document.getElementById('nav-support-panel');
+  if (root && button && panel) {
+    let timer: number | undefined;
+    let returning = false;
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      window.clearTimeout(timer);
+      button.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    const later = (open: boolean) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setOpen(open), open ? 150 : 250);
+    };
+    root.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') later(true);
+    });
+    root.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') later(false);
+    });
+    root.addEventListener('focusin', (event) => {
+      const from = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+      if (
+        !returning &&
+        event.target === button &&
+        !root.contains(from) &&
+        button.matches(':focus-visible')
+      ) {
+        setOpen(true);
+      }
+    });
+    root.addEventListener('focusout', (event) => {
+      const to = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+      if (!root.contains(to)) setOpen(false);
+    });
+    button.addEventListener('click', () => setOpen(!isOpen()));
+    document.addEventListener('keydown', (event) => {
+      if (!isOpen() || event.key !== 'Escape') return;
+      setOpen(false);
+      returning = true;
+      button.focus();
+      returning = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (isOpen() && event.target instanceof Node && !root.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .nav-support {
+    position: relative;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 160ms ease;
+  }
+
+  .pill:hover,
+  .pill[aria-expanded='true'] {
+    background: var(--surface-alt);
+    border-color: var(--accent);
+  }
+
+  .heart {
+    display: inline-flex;
+    flex: none;
+    color: #b4235a;
+  }
+
+  :global([data-theme='dark']) .heart {
+    color: #ff8fb3;
+  }
+
+  .support-panel {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    display: grid;
+    gap: 0.5rem;
+    width: min(19rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--control-radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 10px 28px rgb(15 20 28 / 0.16);
+    animation: drop 150ms ease-out;
+  }
+
+  .support-panel[hidden] {
+    display: none;
+  }
+
+  .pitch {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .option:hover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+
+  .option :global(svg) {
+    flex: none;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.1rem;
+    line-height: 1.25;
+  }
+
+  .text strong {
+    font-size: 0.95rem;
+  }
+
+  .text small {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+
+  .menu-support {
+    display: none;
+    gap: 0.5rem;
+    padding: 1rem 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .menu-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .menu-support .pitch {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .menu-support .option {
+    width: 100%;
+    min-height: 3.5rem;
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .support-panel {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 68.75rem) {
+    .pill {
+      padding: 0;
+    }
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .nav-support {
+      display: none;
+    }
+
+    .menu-support {
+      display: grid;
+    }
+  }
+</style>

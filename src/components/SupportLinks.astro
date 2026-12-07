@@ -1,0 +1,132 @@
+---
+/*
+ * The footer's support block: a heading, one short line, then GitHub Sponsors and
+ * Buy Coffee as two equal buttons in the look of the site's secondary buttons. Both
+ * open in a new tab, which the hidden text announces to screen readers. Side by side
+ * where the column is wide enough, stacked otherwise, and a label never wraps.
+ * Patronite follows as a plain link only once its address is set. The data-support
+ * attributes mark the two buttons for the checks.
+ */
+import { type Locale, t } from '../lib/i18n';
+import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL, PATRONITE_URL } from '../lib/support';
+import SupportIcon from './SupportIcon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const newTab = ` ${t(locale, 'footer.newTab')}`;
+---
+
+<section class="footer-support" aria-labelledby="footer-support-title">
+  <p class="footer-title" id="footer-support-title">{t(locale, 'footer.supportTitle')}</p>
+  <p class="support-pitch">{t(locale, 'footer.supportText')}</p>
+  <ul class="support-links">
+    <li>
+      <a
+        class="support-choice"
+        href={GITHUB_SPONSORS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-support="sponsors"
+      >
+        <SupportIcon name="github" />
+        <span>{t(locale, 'footer.sponsors')}</span>
+        <span class="support-heart">
+          <SupportIcon name="heart" size={14} />
+        </span>
+        <span class="visually-hidden">{newTab}</span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="support-choice"
+        href={BUY_COFFEE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-support="coffee"
+      >
+        <SupportIcon name="cup" />
+        <span>{t(locale, 'footer.coffee')}</span>
+        <span class="visually-hidden">{newTab}</span>
+      </a>
+    </li>
+  </ul>
+  {
+    PATRONITE_URL && (
+      <p class="support-more">
+        <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
+          {t(locale, 'support.patronite')}
+          <span class="visually-hidden">{newTab}</span>
+        </a>
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .footer-support {
+    margin-top: 1.25rem;
+  }
+
+  .support-pitch {
+    max-width: 44ch;
+  }
+
+  .support-links {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.5rem;
+    max-width: 27rem;
+  }
+
+  .support-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--control-h);
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .support-choice:hover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+
+  .support-choice:active {
+    transform: translateY(1px);
+  }
+
+  .support-choice :global(svg) {
+    flex: none;
+  }
+
+  .support-heart {
+    display: inline-flex;
+    color: #b4235a;
+  }
+
+  :global([data-theme='dark']) .support-heart {
+    color: #ff8fb3;
+  }
+
+  .support-more {
+    margin-top: 0.75rem;
+  }
+</style>

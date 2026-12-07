@@ -39,7 +39,7 @@ Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the
 
 ### 3. Support
 
-- [x] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
+- [x] **GitHub Sponsors** and **Buy Coffee** in the footer, the header support panel, the open menu and the Support section, PL and EN.
 - [ ] **Patronite.** Read from one `PATRONITE_URL` constant, hidden while empty. The owner gives the address; then add the `custom:` entry to `.github/FUNDING.yml`.
 
 ### 4. Publication
