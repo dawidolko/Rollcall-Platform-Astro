@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2026-12-04)
+## 0.4.0 (2026-12-07)
 
 - Support: the footer has a "Support the project" block with GitHub Sponsors and Buy Coffee as two equal buttons, the header a heart pill that opens a small panel with both (hover, focus or click; Escape, a click elsewhere or focus leaving closes it), the open menu ends with the same two options, the home page's Support section offers Buy Coffee next to GitHub Sponsors, and the shared floating support button sits above the accessibility button. `.github/FUNDING.yml` lists both.
 - Installable app: per-language web app manifests (`manifest.webmanifest` replaces `site.webmanifest`, start `/pl/`, plus `manifest-en.webmanifest`, start `/en/`) with a maskable icon, a hand-written service worker (`public/sw.js`: content-hashed `/_astro/` files cache-first, pages and data snapshots network-first, offline fallback to the language start page) stamped with the build version after the build, a notice when a new version is ready, and an install button in the footer that appears only when the browser offers installation. Pages carry `theme-color`.
@@ -13,7 +13,7 @@
 - The member directory stacks into one card per member on phones, with the sort buttons kept above the list; the odd hero tile spans the row; chart disclosures have their chevron back; the chart card is full width on phones; the 404 numeral passes contrast.
 - Build: the Search Console verification file is left out of the CSP pass, which stopped the build.
 
-## Earlier (2026-12-02)
+### Earlier (2026-12-02)
 
 - Headings are set in Source Serif 4, self-hosted and preloaded (OFL, credited on the sources page), for the look of a printed parliamentary record; section titles carry a paragraph mark and the vote outcome reads as a record stamp.
 - One control system: filters, sort and page-size selects share the 44 px height, one radius and a drawn chevron in both themes; labels and small headings are in sentence case.
