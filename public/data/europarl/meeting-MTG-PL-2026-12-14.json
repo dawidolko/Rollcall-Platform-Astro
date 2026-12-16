@@ -1,0 +1,1292 @@
+{
+  "meetingId": "MTG-PL-2026-12-14",
+  "updatedAt": "2026-12-16T00:23:34.071Z",
+  "columns": [
+    "memberId",
+    "name",
+    "club",
+    "vote"
+  ],
+  "votes": {
+    "MTG-PL-2026-12-14-DEC-202883": [
+      [
+        "124877",
+        "Jadwiga Wiśniewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "124884",
+        "Kosma Złotowski",
+        "ECR",
+        "YES"
+      ],
+      [
+        "124893",
+        "Bogdan Andrzej Zdrojewski",
+        "PPE",
+        "NO"
+      ],
+      [
+        "124895",
+        "Krzysztof Hetman",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197490",
+        "Magdalena Adamowicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197492",
+        "Bartosz Arłukowicz",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197498",
+        "Robert Biedroń",
+        "S&D",
+        "YES"
+      ],
+      [
+        "197501",
+        "Joachim Stanisław Brudziński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197514",
+        "Andrzej Halicki",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197516",
+        "Patryk Jaki",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197517",
+        "Adam Jarubas",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197523",
+        "Łukasz Kohut",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197525",
+        "Ewa Kopacz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197545",
+        "Bogdan Rzońca",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197553",
+        "Beata Szydło",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197572",
+        "Anna Zalewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "204346",
+        "Dominik Tarczyński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "23781",
+        "Janusz Lewandowski",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "23788",
+        "Adam Bielan",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "251324",
+        "Krzysztof Brejza",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257026",
+        "Michał Szczerba",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257031",
+        "Dariusz Joński",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257032",
+        "Kamila Gasiuk-Pihowicz",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257037",
+        "Michał Kobosko",
+        "Renew",
+        "YES"
+      ],
+      [
+        "257041",
+        "Jacek Protas",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257045",
+        "Michał Wawrykiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257046",
+        "Marta Wcisło",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257047",
+        "Borys Budka",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257049",
+        "Mirosława Nykiel",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257051",
+        "Andrzej Buła",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257052",
+        "Maciej Wąsik",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257055",
+        "Małgorzata Gosiewska",
+        "ECR",
+        "ABSTAIN"
+      ],
+      [
+        "257056",
+        "Mariusz Kamiński",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257058",
+        "Daniel Obajtek",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257060",
+        "Arkadiusz Mularczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257062",
+        "Stanisław Tyszka",
+        "ESN",
+        "ABSENT"
+      ],
+      [
+        "257064",
+        "Anna Bryłka",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257067",
+        "Grzegorz Braun",
+        "NI",
+        "YES"
+      ],
+      [
+        "257069",
+        "Ewa Zajączkowska-Hernik",
+        "PfE",
+        "ABSTAIN"
+      ],
+      [
+        "257070",
+        "Marcin Sypniewski",
+        "ESN",
+        "NO"
+      ],
+      [
+        "257072",
+        "Tomasz Buczek",
+        "PfE",
+        "NO"
+      ],
+      [
+        "257073",
+        "Tobiasz Bocheński",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257076",
+        "Michał Dworczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257077",
+        "Marlena Maląg",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257080",
+        "Piotr Müller",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257082",
+        "Jagna Marczułajtis-Walczak",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257084",
+        "Joanna Scheuring-Wielgus",
+        "S&D",
+        "YES"
+      ],
+      [
+        "257085",
+        "Krzysztof Śmiszek",
+        "S&D",
+        "YES"
+      ],
+      [
+        "257086",
+        "Jacek Ozdoba",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "262021",
+        "Hanna Gronkiewicz-Waltz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "86057",
+        "Bartłomiej Sienkiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "96791",
+        "Elżbieta Katarzyna Łukacijewska",
+        "PPE",
+        "NO"
+      ],
+      [
+        "99878",
+        "Waldemar Buda",
+        "ECR",
+        "ABSENT"
+      ]
+    ],
+    "MTG-PL-2026-12-14-DEC-202884": [
+      [
+        "124877",
+        "Jadwiga Wiśniewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "124884",
+        "Kosma Złotowski",
+        "ECR",
+        "YES"
+      ],
+      [
+        "124893",
+        "Bogdan Andrzej Zdrojewski",
+        "PPE",
+        "YES"
+      ],
+      [
+        "124895",
+        "Krzysztof Hetman",
+        "PPE",
+        "YES"
+      ],
+      [
+        "197490",
+        "Magdalena Adamowicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197492",
+        "Bartosz Arłukowicz",
+        "PPE",
+        "YES"
+      ],
+      [
+        "197498",
+        "Robert Biedroń",
+        "S&D",
+        "YES"
+      ],
+      [
+        "197501",
+        "Joachim Stanisław Brudziński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197514",
+        "Andrzej Halicki",
+        "PPE",
+        "YES"
+      ],
+      [
+        "197516",
+        "Patryk Jaki",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197517",
+        "Adam Jarubas",
+        "PPE",
+        "YES"
+      ],
+      [
+        "197523",
+        "Łukasz Kohut",
+        "PPE",
+        "YES"
+      ],
+      [
+        "197525",
+        "Ewa Kopacz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197545",
+        "Bogdan Rzońca",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197553",
+        "Beata Szydło",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197572",
+        "Anna Zalewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "204346",
+        "Dominik Tarczyński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "23781",
+        "Janusz Lewandowski",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "23788",
+        "Adam Bielan",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "251324",
+        "Krzysztof Brejza",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257026",
+        "Michał Szczerba",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257031",
+        "Dariusz Joński",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257032",
+        "Kamila Gasiuk-Pihowicz",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257037",
+        "Michał Kobosko",
+        "Renew",
+        "YES"
+      ],
+      [
+        "257041",
+        "Jacek Protas",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257045",
+        "Michał Wawrykiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257046",
+        "Marta Wcisło",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257047",
+        "Borys Budka",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257049",
+        "Mirosława Nykiel",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257051",
+        "Andrzej Buła",
+        "PPE",
+        "YES"
+      ],
+      [
+        "257052",
+        "Maciej Wąsik",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257055",
+        "Małgorzata Gosiewska",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257056",
+        "Mariusz Kamiński",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257058",
+        "Daniel Obajtek",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257060",
+        "Arkadiusz Mularczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257062",
+        "Stanisław Tyszka",
+        "ESN",
+        "ABSENT"
+      ],
+      [
+        "257064",
+        "Anna Bryłka",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257067",
+        "Grzegorz Braun",
+        "NI",
+        "YES"
+      ],
+      [
+        "257069",
+        "Ewa Zajączkowska-Hernik",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257070",
+        "Marcin Sypniewski",
+        "ESN",
+        "YES"
+      ],
+      [
+        "257072",
+        "Tomasz Buczek",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257073",
+        "Tobiasz Bocheński",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257076",
+        "Michał Dworczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257077",
+        "Marlena Maląg",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257080",
+        "Piotr Müller",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257082",
+        "Jagna Marczułajtis-Walczak",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257084",
+        "Joanna Scheuring-Wielgus",
+        "S&D",
+        "YES"
+      ],
+      [
+        "257085",
+        "Krzysztof Śmiszek",
+        "S&D",
+        "YES"
+      ],
+      [
+        "257086",
+        "Jacek Ozdoba",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "262021",
+        "Hanna Gronkiewicz-Waltz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "86057",
+        "Bartłomiej Sienkiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "96791",
+        "Elżbieta Katarzyna Łukacijewska",
+        "PPE",
+        "YES"
+      ],
+      [
+        "99878",
+        "Waldemar Buda",
+        "ECR",
+        "ABSENT"
+      ]
+    ],
+    "MTG-PL-2026-12-14-DEC-202885": [
+      [
+        "124877",
+        "Jadwiga Wiśniewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "124884",
+        "Kosma Złotowski",
+        "ECR",
+        "YES"
+      ],
+      [
+        "124893",
+        "Bogdan Andrzej Zdrojewski",
+        "PPE",
+        "NO"
+      ],
+      [
+        "124895",
+        "Krzysztof Hetman",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197490",
+        "Magdalena Adamowicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197492",
+        "Bartosz Arłukowicz",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197498",
+        "Robert Biedroń",
+        "S&D",
+        "NO"
+      ],
+      [
+        "197501",
+        "Joachim Stanisław Brudziński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197514",
+        "Andrzej Halicki",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197516",
+        "Patryk Jaki",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197517",
+        "Adam Jarubas",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197523",
+        "Łukasz Kohut",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197525",
+        "Ewa Kopacz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197545",
+        "Bogdan Rzońca",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197553",
+        "Beata Szydło",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197572",
+        "Anna Zalewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "204346",
+        "Dominik Tarczyński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "23781",
+        "Janusz Lewandowski",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "23788",
+        "Adam Bielan",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "251324",
+        "Krzysztof Brejza",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257026",
+        "Michał Szczerba",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257031",
+        "Dariusz Joński",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257032",
+        "Kamila Gasiuk-Pihowicz",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257037",
+        "Michał Kobosko",
+        "Renew",
+        "NO"
+      ],
+      [
+        "257041",
+        "Jacek Protas",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257045",
+        "Michał Wawrykiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257046",
+        "Marta Wcisło",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257047",
+        "Borys Budka",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257049",
+        "Mirosława Nykiel",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257051",
+        "Andrzej Buła",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257052",
+        "Maciej Wąsik",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257055",
+        "Małgorzata Gosiewska",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257056",
+        "Mariusz Kamiński",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257058",
+        "Daniel Obajtek",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257060",
+        "Arkadiusz Mularczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257062",
+        "Stanisław Tyszka",
+        "ESN",
+        "ABSENT"
+      ],
+      [
+        "257064",
+        "Anna Bryłka",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257067",
+        "Grzegorz Braun",
+        "NI",
+        "YES"
+      ],
+      [
+        "257069",
+        "Ewa Zajączkowska-Hernik",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257070",
+        "Marcin Sypniewski",
+        "ESN",
+        "YES"
+      ],
+      [
+        "257072",
+        "Tomasz Buczek",
+        "PfE",
+        "YES"
+      ],
+      [
+        "257073",
+        "Tobiasz Bocheński",
+        "ECR",
+        "YES"
+      ],
+      [
+        "257076",
+        "Michał Dworczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257077",
+        "Marlena Maląg",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257080",
+        "Piotr Müller",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257082",
+        "Jagna Marczułajtis-Walczak",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257084",
+        "Joanna Scheuring-Wielgus",
+        "S&D",
+        "NO"
+      ],
+      [
+        "257085",
+        "Krzysztof Śmiszek",
+        "S&D",
+        "NO"
+      ],
+      [
+        "257086",
+        "Jacek Ozdoba",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "262021",
+        "Hanna Gronkiewicz-Waltz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "86057",
+        "Bartłomiej Sienkiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "96791",
+        "Elżbieta Katarzyna Łukacijewska",
+        "PPE",
+        "NO"
+      ],
+      [
+        "99878",
+        "Waldemar Buda",
+        "ECR",
+        "ABSENT"
+      ]
+    ],
+    "MTG-PL-2026-12-14-DEC-202886": [
+      [
+        "124877",
+        "Jadwiga Wiśniewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "124884",
+        "Kosma Złotowski",
+        "ECR",
+        "NO"
+      ],
+      [
+        "124893",
+        "Bogdan Andrzej Zdrojewski",
+        "PPE",
+        "NO"
+      ],
+      [
+        "124895",
+        "Krzysztof Hetman",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197490",
+        "Magdalena Adamowicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197492",
+        "Bartosz Arłukowicz",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197498",
+        "Robert Biedroń",
+        "S&D",
+        "YES"
+      ],
+      [
+        "197501",
+        "Joachim Stanisław Brudziński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197514",
+        "Andrzej Halicki",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197516",
+        "Patryk Jaki",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197517",
+        "Adam Jarubas",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197523",
+        "Łukasz Kohut",
+        "PPE",
+        "NO"
+      ],
+      [
+        "197525",
+        "Ewa Kopacz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "197545",
+        "Bogdan Rzońca",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197553",
+        "Beata Szydło",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "197572",
+        "Anna Zalewska",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "204346",
+        "Dominik Tarczyński",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "23781",
+        "Janusz Lewandowski",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "23788",
+        "Adam Bielan",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "251324",
+        "Krzysztof Brejza",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257026",
+        "Michał Szczerba",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257031",
+        "Dariusz Joński",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257032",
+        "Kamila Gasiuk-Pihowicz",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257037",
+        "Michał Kobosko",
+        "Renew",
+        "YES"
+      ],
+      [
+        "257041",
+        "Jacek Protas",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257045",
+        "Michał Wawrykiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257046",
+        "Marta Wcisło",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257047",
+        "Borys Budka",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257049",
+        "Mirosława Nykiel",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257051",
+        "Andrzej Buła",
+        "PPE",
+        "NO"
+      ],
+      [
+        "257052",
+        "Maciej Wąsik",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257055",
+        "Małgorzata Gosiewska",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257056",
+        "Mariusz Kamiński",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257058",
+        "Daniel Obajtek",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257060",
+        "Arkadiusz Mularczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257062",
+        "Stanisław Tyszka",
+        "ESN",
+        "ABSENT"
+      ],
+      [
+        "257064",
+        "Anna Bryłka",
+        "PfE",
+        "NO"
+      ],
+      [
+        "257067",
+        "Grzegorz Braun",
+        "NI",
+        "NO"
+      ],
+      [
+        "257069",
+        "Ewa Zajączkowska-Hernik",
+        "PfE",
+        "NO"
+      ],
+      [
+        "257070",
+        "Marcin Sypniewski",
+        "ESN",
+        "NO"
+      ],
+      [
+        "257072",
+        "Tomasz Buczek",
+        "PfE",
+        "NO"
+      ],
+      [
+        "257073",
+        "Tobiasz Bocheński",
+        "ECR",
+        "NO"
+      ],
+      [
+        "257076",
+        "Michał Dworczyk",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257077",
+        "Marlena Maląg",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257080",
+        "Piotr Müller",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "257082",
+        "Jagna Marczułajtis-Walczak",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "257084",
+        "Joanna Scheuring-Wielgus",
+        "S&D",
+        "YES"
+      ],
+      [
+        "257085",
+        "Krzysztof Śmiszek",
+        "S&D",
+        "YES"
+      ],
+      [
+        "257086",
+        "Jacek Ozdoba",
+        "ECR",
+        "ABSENT"
+      ],
+      [
+        "262021",
+        "Hanna Gronkiewicz-Waltz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "86057",
+        "Bartłomiej Sienkiewicz",
+        "PPE",
+        "ABSENT"
+      ],
+      [
+        "96791",
+        "Elżbieta Katarzyna Łukacijewska",
+        "PPE",
+        "NO"
+      ],
+      [
+        "99878",
+        "Waldemar Buda",
+        "ECR",
+        "ABSENT"
+      ]
+    ]
+  }
+}
