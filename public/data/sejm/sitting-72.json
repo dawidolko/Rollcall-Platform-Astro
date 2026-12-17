@@ -1,0 +1,11060 @@
+{
+  "sitting": 72,
+  "updatedAt": "2026-12-17T10:59:19.031Z",
+  "columns": [
+    "memberId",
+    "name",
+    "club",
+    "vote"
+  ],
+  "votes": {
+    "72-4": [
+      [
+        1,
+        "Andrzej Adamczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        2,
+        "Piotr Adamowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        4,
+        "Waldemar Andzel",
+        "PiS",
+        "YES"
+      ],
+      [
+        5,
+        "Dorota Arciszewska-Mielewczyk",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        6,
+        "Jan Ardanowski",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        7,
+        "Iwona Arent",
+        "PiS",
+        "YES"
+      ],
+      [
+        9,
+        "Marek Ast",
+        "PiS",
+        "YES"
+      ],
+      [
+        10,
+        "Urszula Augustyn",
+        "KO",
+        "NO"
+      ],
+      [
+        11,
+        "Piotr Babinetz",
+        "PiS",
+        "YES"
+      ],
+      [
+        461,
+        "Anna Baluch",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        12,
+        "Ryszard Bartosik",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        13,
+        "Władysław Bartoszewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        14,
+        "Barbara Bartuś",
+        "PiS",
+        "YES"
+      ],
+      [
+        15,
+        "Paweł Bejda",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        16,
+        "Konrad Berkowicz",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        17,
+        "Sylwia Bielawska",
+        "KO",
+        "NO"
+      ],
+      [
+        18,
+        "Marek Biernacki",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        19,
+        "Paweł Bliźniuk",
+        "KO",
+        "NO"
+      ],
+      [
+        20,
+        "Mariusz Błaszczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        21,
+        "Mateusz Bochenek",
+        "KO",
+        "NO"
+      ],
+      [
+        22,
+        "Rafał Bochenek",
+        "PiS",
+        "YES"
+      ],
+      [
+        23,
+        "Izabela Bodnar",
+        "Centrum",
+        "NO"
+      ],
+      [
+        24,
+        "Jacek Bogucki",
+        "PiS",
+        "YES"
+      ],
+      [
+        26,
+        "Krzysztof Bojarski",
+        "KO",
+        "NO"
+      ],
+      [
+        27,
+        "Joanna Borowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        499,
+        "Bożena Borowiec",
+        "Lewica",
+        "NO"
+      ],
+      [
+        28,
+        "Kamil Bortniczuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        29,
+        "Piotr Borys",
+        "KO",
+        "NO"
+      ],
+      [
+        30,
+        "Bożena Borys-Szopa",
+        "PiS",
+        "YES"
+      ],
+      [
+        31,
+        "Marcin Bosacki",
+        "KO",
+        "NO"
+      ],
+      [
+        32,
+        "Karina Bosak",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        33,
+        "Krzysztof Bosak",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        36,
+        "Agnieszka Buczyńska",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        39,
+        "Elżbieta Burkiewicz",
+        "Centrum",
+        "NO"
+      ],
+      [
+        40,
+        "Lidia Burzyńska",
+        "PiS",
+        "YES"
+      ],
+      [
+        41,
+        "Marek Chmielewski",
+        "KO",
+        "NO"
+      ],
+      [
+        42,
+        "Zbigniew Chmielowiec",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        43,
+        "Artur Chojecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        44,
+        "Kazimierz Choma",
+        "PiS",
+        "YES"
+      ],
+      [
+        45,
+        "Dominika Chorosińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        46,
+        "Tadeusz Chrzan",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        47,
+        "Alicja Chybicka",
+        "KO",
+        "NO"
+      ],
+      [
+        48,
+        "Anna Cicholska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        49,
+        "Janusz Cichoń",
+        "KO",
+        "NO"
+      ],
+      [
+        50,
+        "Krzysztof Ciecióra",
+        "PiS",
+        "YES"
+      ],
+      [
+        51,
+        "Janusz Cieszyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        52,
+        "Michał Cieślak",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        53,
+        "Żaneta Cwalina-Śliwowska",
+        "Centrum",
+        "NO"
+      ],
+      [
+        54,
+        "Krzysztof Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        55,
+        "Witold Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        56,
+        "Przemysław Czarnek",
+        "PiS",
+        "YES"
+      ],
+      [
+        57,
+        "Arkadiusz Czartoryski",
+        "PiS",
+        "YES"
+      ],
+      [
+        58,
+        "Włodzimierz Czarzasty",
+        "Lewica",
+        "NO"
+      ],
+      [
+        468,
+        "Lidia Czechak",
+        "PiS",
+        "YES"
+      ],
+      [
+        59,
+        "Jacek Czerniak",
+        "Lewica",
+        "NO"
+      ],
+      [
+        60,
+        "Zofia Czernow",
+        "KO",
+        "NO"
+      ],
+      [
+        61,
+        "Anita Czerwińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        62,
+        "Katarzyna Czochara",
+        "PiS",
+        "YES"
+      ],
+      [
+        63,
+        "Sławomir Ćwik",
+        "Centrum",
+        "NO"
+      ],
+      [
+        64,
+        "Władysław Dajczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        65,
+        "Anna Dąbrowska-Banaszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        66,
+        "Zbigniew Dolata",
+        "PiS",
+        "YES"
+      ],
+      [
+        67,
+        "Barbara Dolniak",
+        "KO",
+        "NO"
+      ],
+      [
+        68,
+        "Andrzej Domański",
+        "KO",
+        "NO"
+      ],
+      [
+        69,
+        "Bartłomiej Dorywalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        70,
+        "Robert Dowhan",
+        "KO",
+        "NO"
+      ],
+      [
+        71,
+        "Przemysław Drabek",
+        "PiS",
+        "YES"
+      ],
+      [
+        72,
+        "Elżbieta Duda",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        74,
+        "Adam Dziedzic",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        75,
+        "Jan Dziedziczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        76,
+        "Agnieszka Dziemianowicz-Bąk",
+        "Lewica",
+        "NO"
+      ],
+      [
+        77,
+        "Magdalena Filiks",
+        "KO",
+        "NO"
+      ],
+      [
+        78,
+        "Magdalena Filipek-Sobczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        79,
+        "Radosław Fogiel",
+        "PiS",
+        "YES"
+      ],
+      [
+        80,
+        "Bronisław Foltyn",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        81,
+        "Roman Fritz",
+        "Konfederacja_KP",
+        "YES"
+      ],
+      [
+        82,
+        "Joanna Frydrych",
+        "KO",
+        "NO"
+      ],
+      [
+        83,
+        "Konrad Frysztak",
+        "KO",
+        "NO"
+      ],
+      [
+        84,
+        "Patryk Gabriel",
+        "KO",
+        "NO"
+      ],
+      [
+        85,
+        "Krzysztof Gadowski",
+        "KO",
+        "NO"
+      ],
+      [
+        86,
+        "Aleksandra Gajewska",
+        "KO",
+        "NO"
+      ],
+      [
+        87,
+        "Kinga Gajewska",
+        "KO",
+        "NO"
+      ],
+      [
+        88,
+        "Elżbieta Gapińska",
+        "KO",
+        "NO"
+      ],
+      [
+        90,
+        "Krzysztof Gawkowski",
+        "Lewica",
+        "NO"
+      ],
+      [
+        91,
+        "Zdzisław Gawlik",
+        "KO",
+        "NO"
+      ],
+      [
+        92,
+        "Andrzej Gawron",
+        "PiS",
+        "YES"
+      ],
+      [
+        93,
+        "Grzegorz Gaża",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        94,
+        "Elżbieta Gelert",
+        "KO",
+        "NO"
+      ],
+      [
+        95,
+        "Anna Gembicka",
+        "PiS",
+        "YES"
+      ],
+      [
+        96,
+        "Artur Gierada",
+        "KO",
+        "NO"
+      ],
+      [
+        97,
+        "Roman Giertych",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        98,
+        "Włodzisław Giziński",
+        "KO",
+        "NO"
+      ],
+      [
+        99,
+        "Szymon Giżyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        100,
+        "Piotr Gliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        101,
+        "Tomasz Głogowski",
+        "KO",
+        "NO"
+      ],
+      [
+        102,
+        "Piotr Głowski",
+        "KO",
+        "NO"
+      ],
+      [
+        103,
+        "Marta Golbik",
+        "KO",
+        "NO"
+      ],
+      [
+        104,
+        "Małgorzata Golińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        105,
+        "Kazimierz Gołojuch",
+        "PiS",
+        "YES"
+      ],
+      [
+        106,
+        "Adam Gomoła",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        107,
+        "Robert Gontarz",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        108,
+        "Stanisław Gorczyca",
+        "KO",
+        "NO"
+      ],
+      [
+        109,
+        "Mariusz Gosek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        110,
+        "Daria Gosek-Popiołek",
+        "Lewica",
+        "NO"
+      ],
+      [
+        112,
+        "Piotr Górnikiewicz",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        113,
+        "Agnieszka Górska",
+        "PiS",
+        "YES"
+      ],
+      [
+        114,
+        "Krzysztof Grabczuk",
+        "KO",
+        "NO"
+      ],
+      [
+        115,
+        "Jan Grabiec",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        116,
+        "Marcin Grabowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        117,
+        "Michał Gramatyka",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        118,
+        "Małgorzata Gromadzka",
+        "KO",
+        "NO"
+      ],
+      [
+        119,
+        "Marek Gróbarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        469,
+        "Barbara Grygorcewicz",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        120,
+        "Andrzej Grzyb",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        121,
+        "Andrzej Gut-Mostowy",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        122,
+        "Kazimierz Gwiazdowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        123,
+        "Marcin Gwóźdź",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        124,
+        "Marek Gzik",
+        "KO",
+        "NO"
+      ],
+      [
+        125,
+        "Krzysztof Habura",
+        "KO",
+        "NO"
+      ],
+      [
+        126,
+        "Agnieszka Hanajczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        127,
+        "Iwona Hartwich",
+        "KO",
+        "NO"
+      ],
+      [
+        128,
+        "Paulina Hennig-Kloska",
+        "Centrum",
+        "NO"
+      ],
+      [
+        130,
+        "Czesław Hoc",
+        "PiS",
+        "YES"
+      ],
+      [
+        131,
+        "Zbigniew Hoffmann",
+        "PiS",
+        "YES"
+      ],
+      [
+        132,
+        "Marek Hok",
+        "KO",
+        "NO"
+      ],
+      [
+        470,
+        "Bożenna Hołownia",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        133,
+        "Szymon Hołownia",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        134,
+        "Marcin Horała",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        135,
+        "Łukasz Horbatowski",
+        "KO",
+        "NO"
+      ],
+      [
+        136,
+        "Paweł Hreniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        137,
+        "Paweł Jabłoński",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        495,
+        "Michał Jach",
+        "PiS",
+        "YES"
+      ],
+      [
+        138,
+        "Klaudia Jachira",
+        "Centrum",
+        "NO"
+      ],
+      [
+        494,
+        "Robert Jagła",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        139,
+        "Marek Jakubiak",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        140,
+        "Maria Janyska",
+        "KO",
+        "NO"
+      ],
+      [
+        141,
+        "Michał Jaros",
+        "KO",
+        "NO"
+      ],
+      [
+        142,
+        "Patryk Jaskulski",
+        "KO",
+        "NO"
+      ],
+      [
+        465,
+        "Dominik Jaśkowiec",
+        "KO",
+        "NO"
+      ],
+      [
+        143,
+        "Danuta Jazłowiecka",
+        "KO",
+        "NO"
+      ],
+      [
+        145,
+        "Marcin Józefaciuk",
+        "niez.",
+        "NO"
+      ],
+      [
+        146,
+        "Norbert Kaczmarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        147,
+        "Filip Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        148,
+        "Jarosław Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        149,
+        "Piotr Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        150,
+        "Sebastian Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        151,
+        "Mariusz Kałużny",
+        "PiS",
+        "YES"
+      ],
+      [
+        153,
+        "Piotr Kandyba",
+        "KO",
+        "NO"
+      ],
+      [
+        154,
+        "Jan Kanthak",
+        "PiS",
+        "YES"
+      ],
+      [
+        155,
+        "Fryderyk Kapinos",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        156,
+        "Jacek Karnowski",
+        "KO",
+        "NO"
+      ],
+      [
+        157,
+        "Iwona Karolewska",
+        "KO",
+        "NO"
+      ],
+      [
+        158,
+        "Rafał Kasprzyk",
+        "Centrum",
+        "NO"
+      ],
+      [
+        159,
+        "Henryk Kiepura",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        161,
+        "Katarzyna Kierzek-Koperska",
+        "KO",
+        "NO"
+      ],
+      [
+        162,
+        "Dariusz Klimczak",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        163,
+        "Joanna Kluzik-Rostkowska",
+        "KO",
+        "NO"
+      ],
+      [
+        164,
+        "Agnieszka Kłopotek",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        165,
+        "Łukasz Kmita",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        167,
+        "Maria Koc",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        168,
+        "Ewa Kołodziej",
+        "KO",
+        "NO"
+      ],
+      [
+        169,
+        "Magdalena Kołodziejczak",
+        "KO",
+        "NO"
+      ],
+      [
+        170,
+        "Michał Kołodziejczak",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        171,
+        "Rafał Komarewicz",
+        "niez.",
+        "NO"
+      ],
+      [
+        172,
+        "Maciej Konieczny",
+        "Razem",
+        "NO"
+      ],
+      [
+        173,
+        "Zbigniew Konwiński",
+        "KO",
+        "NO"
+      ],
+      [
+        174,
+        "Władysław Kosiniak-Kamysz",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        175,
+        "Tomasz Kostuś",
+        "KO",
+        "NO"
+      ],
+      [
+        176,
+        "Andrzej Kosztowniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        471,
+        "Urszula Koszutska",
+        "KO",
+        "NO"
+      ],
+      [
+        491,
+        "Aleksandra Kot",
+        "KO",
+        "NO"
+      ],
+      [
+        177,
+        "Katarzyna Kotula",
+        "Lewica",
+        "NO"
+      ],
+      [
+        178,
+        "Paweł Kowal",
+        "KO",
+        "NO"
+      ],
+      [
+        472,
+        "Piotr Kowal",
+        "Lewica",
+        "NO"
+      ],
+      [
+        179,
+        "Henryk Kowalczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        180,
+        "Janusz Kowalski",
+        "niez.",
+        "YES"
+      ],
+      [
+        473,
+        "Michał Kowalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        181,
+        "Bartosz Kownacki",
+        "PiS",
+        "YES"
+      ],
+      [
+        182,
+        "Iwona Kozłowska",
+        "KO",
+        "NO"
+      ],
+      [
+        474,
+        "Maria Koźlakiewicz",
+        "KO",
+        "NO"
+      ],
+      [
+        488,
+        "Jarosław Krajewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        183,
+        "Stefan Krajewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        184,
+        "Wiesław Krajewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        185,
+        "Leonard Krasulski",
+        "PiS",
+        "YES"
+      ],
+      [
+        186,
+        "Iwona Krawczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        187,
+        "Michał Krawczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        188,
+        "Robert Kropiwnicki",
+        "KO",
+        "NO"
+      ],
+      [
+        189,
+        "Piotr Król",
+        "PiS",
+        "YES"
+      ],
+      [
+        190,
+        "Wojciech Król",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        475,
+        "Katarzyna Królak",
+        "KO",
+        "NO"
+      ],
+      [
+        191,
+        "Anna Krupka",
+        "PiS",
+        "YES"
+      ],
+      [
+        192,
+        "Andrzej Kryj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        193,
+        "Mariusz Krystian",
+        "PiS",
+        "YES"
+      ],
+      [
+        194,
+        "Marek Krząkała",
+        "KO",
+        "NO"
+      ],
+      [
+        195,
+        "Adam Krzemiński",
+        "KO",
+        "NO"
+      ],
+      [
+        196,
+        "Henryka Krzywonos-Strycharska",
+        "KO",
+        "NO"
+      ],
+      [
+        197,
+        "Krzysztof Kubów",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        198,
+        "Anita Kucharska-Dziedzic",
+        "Lewica",
+        "NO"
+      ],
+      [
+        199,
+        "Marek Kuchciński",
+        "PiS",
+        "YES"
+      ],
+      [
+        200,
+        "Paweł Kukiz",
+        "Demokracja",
+        "ABSENT"
+      ],
+      [
+        201,
+        "Marcin Kulasek",
+        "Lewica",
+        "NO"
+      ],
+      [
+        476,
+        "Wioletta Kulpa",
+        "PiS",
+        "YES"
+      ],
+      [
+        202,
+        "Maria Kurowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        203,
+        "Władysław Kurowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        204,
+        "Zbigniew Kuźmiuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        205,
+        "Anna Kwiecień",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        206,
+        "Piotr Lachowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        207,
+        "Stanisław Lamczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        208,
+        "Maciej Lasek",
+        "KO",
+        "NO"
+      ],
+      [
+        209,
+        "Gabriela Lenartowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        210,
+        "Ewa Leniart",
+        "PiS",
+        "YES"
+      ],
+      [
+        211,
+        "Aleksandra Leo",
+        "Centrum",
+        "NO"
+      ],
+      [
+        212,
+        "Izabela Leszczyna",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        213,
+        "Joanna Lichocka",
+        "PiS",
+        "YES"
+      ],
+      [
+        214,
+        "Krzysztof Lipiec",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        489,
+        "Bożena Lisowska",
+        "KO",
+        "NO"
+      ],
+      [
+        216,
+        "Grzegorz Lorek",
+        "PiS",
+        "YES"
+      ],
+      [
+        217,
+        "Radosław Lubczyk",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        218,
+        "Katarzyna Lubnauer",
+        "KO",
+        "NO"
+      ],
+      [
+        219,
+        "Adam Luboński",
+        "Polska2050",
+        "ABSTAIN"
+      ],
+      [
+        220,
+        "Artur Łącki",
+        "KO",
+        "ABSTAIN"
+      ],
+      [
+        221,
+        "Alicja Łepkowska-Gołaś",
+        "KO",
+        "NO"
+      ],
+      [
+        222,
+        "Dorota Łoboda",
+        "KO",
+        "NO"
+      ],
+      [
+        462,
+        "Magdalena Łośko",
+        "KO",
+        "NO"
+      ],
+      [
+        464,
+        "Alicja Łuczak",
+        "KO",
+        "NO"
+      ],
+      [
+        223,
+        "Krystian Łuczak",
+        "KO",
+        "NO"
+      ],
+      [
+        224,
+        "Sebastian Łukaszewicz",
+        "PiS",
+        "YES"
+      ],
+      [
+        225,
+        "Marzena Machałek",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        226,
+        "Antoni Macierewicz",
+        "PiS",
+        "YES"
+      ],
+      [
+        477,
+        "Grzegorz Macko",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        228,
+        "Ewa Malik",
+        "PiS",
+        "YES"
+      ],
+      [
+        229,
+        "Mirosław Maliszewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        230,
+        "Maciej Małecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        231,
+        "Arkadiusz Marchewka",
+        "KO",
+        "NO"
+      ],
+      [
+        233,
+        "Dorota Marek",
+        "KO",
+        "NO"
+      ],
+      [
+        466,
+        "Paweł Masełko",
+        "KO",
+        "NO"
+      ],
+      [
+        234,
+        "Dariusz Matecki",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        235,
+        "Jerzy Materna",
+        "PiS",
+        "YES"
+      ],
+      [
+        236,
+        "Grzegorz Matusiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        237,
+        "Katarzyna Matusik-Lipiec",
+        "KO",
+        "NO"
+      ],
+      [
+        238,
+        "Marek Matuszewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        239,
+        "Paulina Matysiak",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        240,
+        "Łukasz Mejza",
+        "niez.",
+        "YES"
+      ],
+      [
+        241,
+        "Sławomir Mentzen",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        478,
+        "Jerzy Meysztowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        479,
+        "Krzysztof Mieszkowski",
+        "KO",
+        "NO"
+      ],
+      [
+        242,
+        "Anna Milczanowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        243,
+        "Daniel Milewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        246,
+        "Mateusz Morawiecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        247,
+        "Jan Mosiński",
+        "PiS",
+        "YES"
+      ],
+      [
+        248,
+        "Michał Moskal",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        249,
+        "Czesław Mroczek",
+        "KO",
+        "NO"
+      ],
+      [
+        250,
+        "Aleksander Mrówczyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        252,
+        "Joanna Mucha",
+        "niez.",
+        "NO"
+      ],
+      [
+        254,
+        "Krzysztof Mulawa",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        256,
+        "Arkadiusz Myrcha",
+        "KO",
+        "NO"
+      ],
+      [
+        257,
+        "Grzegorz Napieralski",
+        "KO",
+        "NO"
+      ],
+      [
+        258,
+        "Dorota Niedziela",
+        "KO",
+        "NO"
+      ],
+      [
+        259,
+        "Jacek Niedźwiedzki",
+        "KO",
+        "NO"
+      ],
+      [
+        260,
+        "Małgorzata Niemczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        261,
+        "Jolanta Niezgodzka",
+        "KO",
+        "NO"
+      ],
+      [
+        262,
+        "Sławomir Nitras",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        263,
+        "Barbara Nowacka",
+        "KO",
+        "NO"
+      ],
+      [
+        264,
+        "Maja Nowak",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        265,
+        "Tomasz Nowak",
+        "KO",
+        "NO"
+      ],
+      [
+        266,
+        "Wanda Nowicka",
+        "Lewica",
+        "ABSENT"
+      ],
+      [
+        267,
+        "Urszula Nowogórska",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        269,
+        "Marcin Ociepa",
+        "PiS",
+        "YES"
+      ],
+      [
+        270,
+        "Marzena Okła-Drewnowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        271,
+        "Barbara Okuła",
+        "Centrum",
+        "NO"
+      ],
+      [
+        496,
+        "Bogumiła Olbryś",
+        "PiS",
+        "YES"
+      ],
+      [
+        272,
+        "Barbara Oliwiecka",
+        "Centrum",
+        "NO"
+      ],
+      [
+        273,
+        "Dorota Olko",
+        "Lewica",
+        "NO"
+      ],
+      [
+        274,
+        "Paweł Olszewski",
+        "KO",
+        "NO"
+      ],
+      [
+        275,
+        "Mirosław Orliński",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        276,
+        "Łukasz Osmalak",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        277,
+        "Katarzyna Osos",
+        "KO",
+        "NO"
+      ],
+      [
+        278,
+        "Jacek Osuch",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        480,
+        "Anna Paluch",
+        "PiS",
+        "YES"
+      ],
+      [
+        280,
+        "Teresa Pamuła",
+        "PiS",
+        "YES"
+      ],
+      [
+        281,
+        "Paweł Papke",
+        "KO",
+        "NO"
+      ],
+      [
+        282,
+        "Urszula Pasławska",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        283,
+        "Krzysztof Paszyk",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        284,
+        "Karolina Pawliczak",
+        "KO",
+        "NO"
+      ],
+      [
+        463,
+        "Monika Pawłowska",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        285,
+        "Bartłomiej Pejo",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        286,
+        "Ryszard Petru",
+        "Centrum",
+        "NO"
+      ],
+      [
+        287,
+        "Małgorzata Pępek",
+        "KO",
+        "NO"
+      ],
+      [
+        481,
+        "Krzysztof Piątkowski",
+        "KO",
+        "NO"
+      ],
+      [
+        288,
+        "Bolesław Piecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        289,
+        "Grzegorz Piechowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        290,
+        "Anna Pieczarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        291,
+        "Katarzyna Piekarska",
+        "KO",
+        "NO"
+      ],
+      [
+        292,
+        "Norbert Pietrykowski",
+        "Centrum",
+        "NO"
+      ],
+      [
+        293,
+        "Lucjan Pietrzczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        294,
+        "Dariusz Piontkowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        295,
+        "Kazimierz Plocke",
+        "KO",
+        "NO"
+      ],
+      [
+        296,
+        "Grzegorz Płaczek",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        297,
+        "Kacper Płażyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        298,
+        "Szymon Pogoda",
+        "PiS",
+        "YES"
+      ],
+      [
+        299,
+        "Jerzy Polaczek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        300,
+        "Elżbieta Polak",
+        "KO",
+        "NO"
+      ],
+      [
+        301,
+        "Piotr Polak",
+        "PiS",
+        "YES"
+      ],
+      [
+        490,
+        "Michał Połuboczek",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        302,
+        "Agnieszka Pomaska",
+        "KO",
+        "NO"
+      ],
+      [
+        482,
+        "Mariusz Popielarz",
+        "KO",
+        "NO"
+      ],
+      [
+        303,
+        "Marcin Porzucek",
+        "PiS",
+        "YES"
+      ],
+      [
+        306,
+        "Grzegorz Puda",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        307,
+        "Michał Pyrzyk",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        308,
+        "Renata Rak",
+        "KO",
+        "NO"
+      ],
+      [
+        309,
+        "Ireneusz Raś",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        310,
+        "Zbigniew Rau",
+        "PiS",
+        "YES"
+      ],
+      [
+        483,
+        "Magdalena Roguska",
+        "KO",
+        "NO"
+      ],
+      [
+        311,
+        "Marcin Romanowski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        492,
+        "Rafał Romanowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        312,
+        "Bartosz Romowicz",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        313,
+        "Monika Rosa",
+        "KO",
+        "NO"
+      ],
+      [
+        314,
+        "Wiesław Różyński",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        315,
+        "Urszula Rusecka",
+        "PiS",
+        "YES"
+      ],
+      [
+        317,
+        "Jakub Rutnicki",
+        "KO",
+        "NO"
+      ],
+      [
+        318,
+        "Paweł Rychlik",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        319,
+        "Marek Rząsa",
+        "KO",
+        "NO"
+      ],
+      [
+        320,
+        "Jarosław Rzepa",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        497,
+        "Tomasz Rzymkowski",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        321,
+        "Jarosław Sachajko",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        322,
+        "Paweł Sałek",
+        "PiS",
+        "YES"
+      ],
+      [
+        324,
+        "Tadeusz Samborski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        325,
+        "Jacek Sasin",
+        "PiS",
+        "YES"
+      ],
+      [
+        326,
+        "Marek Sawicki",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        327,
+        "Ewa Schädler",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        329,
+        "Anna Schmidt",
+        "PiS",
+        "YES"
+      ],
+      [
+        330,
+        "Łukasz Schreiber",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        331,
+        "Jarosław Sellin",
+        "PiS",
+        "YES"
+      ],
+      [
+        332,
+        "Olga Semeniuk-Patkowska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        333,
+        "Edward Siarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        334,
+        "Krystyna Sibińska",
+        "KO",
+        "NO"
+      ],
+      [
+        335,
+        "Czesław Siekierski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        336,
+        "Rafał Siemaszko",
+        "KO",
+        "NO"
+      ],
+      [
+        337,
+        "Tomasz Siemoniak",
+        "KO",
+        "NO"
+      ],
+      [
+        339,
+        "Arkadiusz Sikora",
+        "Lewica",
+        "NO"
+      ],
+      [
+        340,
+        "Włodzimierz Skalik",
+        "Konfederacja_KP",
+        "YES"
+      ],
+      [
+        341,
+        "Marcin Skonieczka",
+        "Centrum",
+        "NO"
+      ],
+      [
+        342,
+        "Krystyna Skowrońska",
+        "KO",
+        "NO"
+      ],
+      [
+        343,
+        "Sławomir Skwarek",
+        "PiS",
+        "YES"
+      ],
+      [
+        344,
+        "Waldemar Sługocki",
+        "KO",
+        "NO"
+      ],
+      [
+        345,
+        "Weronika Smarduch",
+        "KO",
+        "NO"
+      ],
+      [
+        493,
+        "Henryk Smolarz",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        346,
+        "Kazimierz Smoliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        347,
+        "Anna Sobolak",
+        "KO",
+        "NO"
+      ],
+      [
+        348,
+        "Krzysztof Sobolewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        350,
+        "Agnieszka Soin",
+        "PiS",
+        "YES"
+      ],
+      [
+        351,
+        "Zbigniew Sosnowski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        352,
+        "Marek Sowa",
+        "KO",
+        "NO"
+      ],
+      [
+        353,
+        "Katarzyna Sójka",
+        "PiS",
+        "YES"
+      ],
+      [
+        354,
+        "Magdalena Sroka",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        355,
+        "Mirosława Stachowiak-Różecka",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        467,
+        "Katarzyna Stachowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        356,
+        "Dariusz Stefaniuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        357,
+        "Franciszek Sterczewski",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        484,
+        "Marta Stożek",
+        "Razem",
+        "NO"
+      ],
+      [
+        358,
+        "Piotr Strach",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        498,
+        "Marek Subocz",
+        "PiS",
+        "YES"
+      ],
+      [
+        359,
+        "Mirosław Suchoń",
+        "Centrum",
+        "NO"
+      ],
+      [
+        360,
+        "Marek Suski",
+        "PiS",
+        "YES"
+      ],
+      [
+        361,
+        "Paweł Suski",
+        "KO",
+        "NO"
+      ],
+      [
+        362,
+        "Artur Szałabawka",
+        "PiS",
+        "YES"
+      ],
+      [
+        363,
+        "Wojciech Szarama",
+        "PiS",
+        "YES"
+      ],
+      [
+        364,
+        "Wiesław Szczepański",
+        "Lewica",
+        "NO"
+      ],
+      [
+        366,
+        "Krzysztof Szczucki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        367,
+        "Józefa Szczurek-Żelazko",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        369,
+        "Andrzej Szejna",
+        "Lewica",
+        "NO"
+      ],
+      [
+        370,
+        "Andrzej Szewiński",
+        "KO",
+        "NO"
+      ],
+      [
+        371,
+        "Adam Szłapka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        372,
+        "Henryk Szopiński",
+        "KO",
+        "NO"
+      ],
+      [
+        373,
+        "Paweł Szrot",
+        "PiS",
+        "YES"
+      ],
+      [
+        374,
+        "Krystyna Szumilas",
+        "KO",
+        "NO"
+      ],
+      [
+        375,
+        "Stanisław Szwed",
+        "PiS",
+        "YES"
+      ],
+      [
+        376,
+        "Ewa Szymanowska",
+        "Centrum",
+        "NO"
+      ],
+      [
+        485,
+        "Krzysztof Szymański",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        377,
+        "Tomasz Szymański",
+        "KO",
+        "NO"
+      ],
+      [
+        378,
+        "Szymon Szynkowski vel Sęk",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        379,
+        "Łukasz Ściebiorowski",
+        "KO",
+        "NO"
+      ],
+      [
+        380,
+        "Agnieszka Ścigaj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        381,
+        "Andrzej Śliwka",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        382,
+        "Paweł Śliz",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        384,
+        "Jacek Świat",
+        "PiS",
+        "YES"
+      ],
+      [
+        385,
+        "Apoloniusz Tajner",
+        "KO",
+        "NO"
+      ],
+      [
+        386,
+        "Krzysztof Tchórzewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        387,
+        "Robert Telus",
+        "PiS",
+        "YES"
+      ],
+      [
+        388,
+        "Ryszard Terlecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        389,
+        "Tadeusz Tomaszewski",
+        "Lewica",
+        "NO"
+      ],
+      [
+        486,
+        "Włodzimierz Tomaszewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        390,
+        "Jacek Tomczak",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        391,
+        "Wioleta Tomczak",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        392,
+        "Cezary Tomczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        487,
+        "Maciej Tomczykiewicz",
+        "KO",
+        "NO"
+      ],
+      [
+        393,
+        "Stanisław Tomczyszyn",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        394,
+        "Małgorzata Tracz",
+        "KO",
+        "NO"
+      ],
+      [
+        395,
+        "Tomasz Trela",
+        "Lewica",
+        "NO"
+      ],
+      [
+        396,
+        "Krzysztof Truskolaski",
+        "KO",
+        "NO"
+      ],
+      [
+        397,
+        "Krzysztof Tuduj",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        398,
+        "Sylwester Tułajew",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        399,
+        "Witold Tumanowicz",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        400,
+        "Donald Tusk",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        402,
+        "Katarzyna Ueberhan",
+        "Lewica",
+        "NO"
+      ],
+      [
+        403,
+        "Jarosław Urbaniak",
+        "KO",
+        "NO"
+      ],
+      [
+        404,
+        "Piotr Uruski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        405,
+        "Piotr Uściński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        425,
+        "Aleksandra Uznańska-Wiśniewska",
+        "KO",
+        "NO"
+      ],
+      [
+        406,
+        "Jarosław Wałęsa",
+        "KO",
+        "NO"
+      ],
+      [
+        407,
+        "Marcin Warchoł",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        408,
+        "Robert Wardzała",
+        "KO",
+        "NO"
+      ],
+      [
+        409,
+        "Robert Warwas",
+        "PiS",
+        "YES"
+      ],
+      [
+        410,
+        "Jan Warzecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        411,
+        "Małgorzata Wassermann",
+        "PiS",
+        "YES"
+      ],
+      [
+        412,
+        "Michał Wawer",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        415,
+        "Rafał Weber",
+        "PiS",
+        "YES"
+      ],
+      [
+        416,
+        "Marek Wesoły",
+        "PiS",
+        "YES"
+      ],
+      [
+        417,
+        "Joanna Wicha",
+        "Lewica",
+        "NO"
+      ],
+      [
+        418,
+        "Patryk Wicher",
+        "PiS",
+        "YES"
+      ],
+      [
+        419,
+        "Dariusz Wieczorek",
+        "Lewica",
+        "NO"
+      ],
+      [
+        420,
+        "Jarosław Wieczorek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        421,
+        "Monika Wielichowska",
+        "KO",
+        "NO"
+      ],
+      [
+        422,
+        "Ryszard Wilk",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        423,
+        "Teresa Wilk",
+        "PiS",
+        "YES"
+      ],
+      [
+        424,
+        "Przemysław Wipler",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        426,
+        "Adrian Witczak",
+        "KO",
+        "NO"
+      ],
+      [
+        427,
+        "Mariusz Witczak",
+        "KO",
+        "NO"
+      ],
+      [
+        428,
+        "Elżbieta Witek",
+        "PiS",
+        "YES"
+      ],
+      [
+        429,
+        "Przemysław Witek",
+        "KO",
+        "NO"
+      ],
+      [
+        430,
+        "Kamil Wnuk",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        431,
+        "Anna Wojciechowska",
+        "KO",
+        "NO"
+      ],
+      [
+        432,
+        "Agnieszka Wojciechowska van Heukelom",
+        "PiS",
+        "YES"
+      ],
+      [
+        433,
+        "Agata Wojtyszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        434,
+        "Bogusław Wołoszański",
+        "KO",
+        "NO"
+      ],
+      [
+        435,
+        "Michał Woś",
+        "PiS",
+        "YES"
+      ],
+      [
+        436,
+        "Grzegorz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        437,
+        "Tadeusz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        438,
+        "Michał Wójcik",
+        "PiS",
+        "YES"
+      ],
+      [
+        439,
+        "Maciej Wróbel",
+        "KO",
+        "NO"
+      ],
+      [
+        440,
+        "Bartłomiej Wróblewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        441,
+        "Paweł Zalewski",
+        "niez.",
+        "NO"
+      ],
+      [
+        442,
+        "Adrian Zandberg",
+        "Razem",
+        "NO"
+      ],
+      [
+        443,
+        "Andrzej Zapałowski",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        444,
+        "Bartosz Zawieja",
+        "KO",
+        "NO"
+      ],
+      [
+        445,
+        "Marcelina Zawisza",
+        "Razem",
+        "NO"
+      ],
+      [
+        446,
+        "Sławomir Zawiślak",
+        "Konfederacja_KP",
+        "YES"
+      ],
+      [
+        448,
+        "Witold Zembaczyński",
+        "KO",
+        "NO"
+      ],
+      [
+        449,
+        "Piotr Zgorzelski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        450,
+        "Zbigniew Ziejewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        451,
+        "Urszula Zielińska",
+        "KO",
+        "NO"
+      ],
+      [
+        452,
+        "Jarosław Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        453,
+        "Tomasz Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        454,
+        "Jolanta Zięba-Gzik",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        455,
+        "Tomasz Zimoch",
+        "niez.",
+        "NO"
+      ],
+      [
+        456,
+        "Zbigniew Ziobro",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        457,
+        "Wojciech Zubowski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        458,
+        "Ireneusz Zyska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        459,
+        "Bożena Żelazowska",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        460,
+        "Anna Żukowska",
+        "Lewica",
+        "NO"
+      ]
+    ],
+    "72-3": [
+      [
+        1,
+        "Andrzej Adamczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        2,
+        "Piotr Adamowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        4,
+        "Waldemar Andzel",
+        "PiS",
+        "YES"
+      ],
+      [
+        5,
+        "Dorota Arciszewska-Mielewczyk",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        6,
+        "Jan Ardanowski",
+        "Demokracja",
+        "ABSENT"
+      ],
+      [
+        7,
+        "Iwona Arent",
+        "PiS",
+        "YES"
+      ],
+      [
+        9,
+        "Marek Ast",
+        "PiS",
+        "YES"
+      ],
+      [
+        10,
+        "Urszula Augustyn",
+        "KO",
+        "NO"
+      ],
+      [
+        11,
+        "Piotr Babinetz",
+        "PiS",
+        "YES"
+      ],
+      [
+        461,
+        "Anna Baluch",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        12,
+        "Ryszard Bartosik",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        13,
+        "Władysław Bartoszewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        14,
+        "Barbara Bartuś",
+        "PiS",
+        "YES"
+      ],
+      [
+        15,
+        "Paweł Bejda",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        16,
+        "Konrad Berkowicz",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        17,
+        "Sylwia Bielawska",
+        "KO",
+        "NO"
+      ],
+      [
+        18,
+        "Marek Biernacki",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        19,
+        "Paweł Bliźniuk",
+        "KO",
+        "NO"
+      ],
+      [
+        20,
+        "Mariusz Błaszczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        21,
+        "Mateusz Bochenek",
+        "KO",
+        "NO"
+      ],
+      [
+        22,
+        "Rafał Bochenek",
+        "PiS",
+        "YES"
+      ],
+      [
+        23,
+        "Izabela Bodnar",
+        "Centrum",
+        "NO"
+      ],
+      [
+        24,
+        "Jacek Bogucki",
+        "PiS",
+        "YES"
+      ],
+      [
+        26,
+        "Krzysztof Bojarski",
+        "KO",
+        "NO"
+      ],
+      [
+        27,
+        "Joanna Borowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        499,
+        "Bożena Borowiec",
+        "Lewica",
+        "NO"
+      ],
+      [
+        28,
+        "Kamil Bortniczuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        29,
+        "Piotr Borys",
+        "KO",
+        "NO"
+      ],
+      [
+        30,
+        "Bożena Borys-Szopa",
+        "PiS",
+        "YES"
+      ],
+      [
+        31,
+        "Marcin Bosacki",
+        "KO",
+        "NO"
+      ],
+      [
+        32,
+        "Karina Bosak",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        33,
+        "Krzysztof Bosak",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        36,
+        "Agnieszka Buczyńska",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        39,
+        "Elżbieta Burkiewicz",
+        "Centrum",
+        "NO"
+      ],
+      [
+        40,
+        "Lidia Burzyńska",
+        "PiS",
+        "YES"
+      ],
+      [
+        41,
+        "Marek Chmielewski",
+        "KO",
+        "NO"
+      ],
+      [
+        42,
+        "Zbigniew Chmielowiec",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        43,
+        "Artur Chojecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        44,
+        "Kazimierz Choma",
+        "PiS",
+        "YES"
+      ],
+      [
+        45,
+        "Dominika Chorosińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        46,
+        "Tadeusz Chrzan",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        47,
+        "Alicja Chybicka",
+        "KO",
+        "NO"
+      ],
+      [
+        48,
+        "Anna Cicholska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        49,
+        "Janusz Cichoń",
+        "KO",
+        "NO"
+      ],
+      [
+        50,
+        "Krzysztof Ciecióra",
+        "PiS",
+        "YES"
+      ],
+      [
+        51,
+        "Janusz Cieszyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        52,
+        "Michał Cieślak",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        53,
+        "Żaneta Cwalina-Śliwowska",
+        "Centrum",
+        "NO"
+      ],
+      [
+        54,
+        "Krzysztof Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        55,
+        "Witold Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        56,
+        "Przemysław Czarnek",
+        "PiS",
+        "YES"
+      ],
+      [
+        57,
+        "Arkadiusz Czartoryski",
+        "PiS",
+        "YES"
+      ],
+      [
+        58,
+        "Włodzimierz Czarzasty",
+        "Lewica",
+        "NO"
+      ],
+      [
+        468,
+        "Lidia Czechak",
+        "PiS",
+        "YES"
+      ],
+      [
+        59,
+        "Jacek Czerniak",
+        "Lewica",
+        "NO"
+      ],
+      [
+        60,
+        "Zofia Czernow",
+        "KO",
+        "NO"
+      ],
+      [
+        61,
+        "Anita Czerwińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        62,
+        "Katarzyna Czochara",
+        "PiS",
+        "YES"
+      ],
+      [
+        63,
+        "Sławomir Ćwik",
+        "Centrum",
+        "NO"
+      ],
+      [
+        64,
+        "Władysław Dajczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        65,
+        "Anna Dąbrowska-Banaszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        66,
+        "Zbigniew Dolata",
+        "PiS",
+        "YES"
+      ],
+      [
+        67,
+        "Barbara Dolniak",
+        "KO",
+        "NO"
+      ],
+      [
+        68,
+        "Andrzej Domański",
+        "KO",
+        "NO"
+      ],
+      [
+        69,
+        "Bartłomiej Dorywalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        70,
+        "Robert Dowhan",
+        "KO",
+        "NO"
+      ],
+      [
+        71,
+        "Przemysław Drabek",
+        "PiS",
+        "YES"
+      ],
+      [
+        72,
+        "Elżbieta Duda",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        74,
+        "Adam Dziedzic",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        75,
+        "Jan Dziedziczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        76,
+        "Agnieszka Dziemianowicz-Bąk",
+        "Lewica",
+        "NO"
+      ],
+      [
+        77,
+        "Magdalena Filiks",
+        "KO",
+        "NO"
+      ],
+      [
+        78,
+        "Magdalena Filipek-Sobczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        79,
+        "Radosław Fogiel",
+        "PiS",
+        "YES"
+      ],
+      [
+        80,
+        "Bronisław Foltyn",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        81,
+        "Roman Fritz",
+        "Konfederacja_KP",
+        "YES"
+      ],
+      [
+        82,
+        "Joanna Frydrych",
+        "KO",
+        "NO"
+      ],
+      [
+        83,
+        "Konrad Frysztak",
+        "KO",
+        "NO"
+      ],
+      [
+        84,
+        "Patryk Gabriel",
+        "KO",
+        "NO"
+      ],
+      [
+        85,
+        "Krzysztof Gadowski",
+        "KO",
+        "NO"
+      ],
+      [
+        86,
+        "Aleksandra Gajewska",
+        "KO",
+        "NO"
+      ],
+      [
+        87,
+        "Kinga Gajewska",
+        "KO",
+        "NO"
+      ],
+      [
+        88,
+        "Elżbieta Gapińska",
+        "KO",
+        "NO"
+      ],
+      [
+        90,
+        "Krzysztof Gawkowski",
+        "Lewica",
+        "NO"
+      ],
+      [
+        91,
+        "Zdzisław Gawlik",
+        "KO",
+        "NO"
+      ],
+      [
+        92,
+        "Andrzej Gawron",
+        "PiS",
+        "YES"
+      ],
+      [
+        93,
+        "Grzegorz Gaża",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        94,
+        "Elżbieta Gelert",
+        "KO",
+        "NO"
+      ],
+      [
+        95,
+        "Anna Gembicka",
+        "PiS",
+        "YES"
+      ],
+      [
+        96,
+        "Artur Gierada",
+        "KO",
+        "NO"
+      ],
+      [
+        97,
+        "Roman Giertych",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        98,
+        "Włodzisław Giziński",
+        "KO",
+        "NO"
+      ],
+      [
+        99,
+        "Szymon Giżyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        100,
+        "Piotr Gliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        101,
+        "Tomasz Głogowski",
+        "KO",
+        "NO"
+      ],
+      [
+        102,
+        "Piotr Głowski",
+        "KO",
+        "NO"
+      ],
+      [
+        103,
+        "Marta Golbik",
+        "KO",
+        "NO"
+      ],
+      [
+        104,
+        "Małgorzata Golińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        105,
+        "Kazimierz Gołojuch",
+        "PiS",
+        "YES"
+      ],
+      [
+        106,
+        "Adam Gomoła",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        107,
+        "Robert Gontarz",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        108,
+        "Stanisław Gorczyca",
+        "KO",
+        "NO"
+      ],
+      [
+        109,
+        "Mariusz Gosek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        110,
+        "Daria Gosek-Popiołek",
+        "Lewica",
+        "NO"
+      ],
+      [
+        112,
+        "Piotr Górnikiewicz",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        113,
+        "Agnieszka Górska",
+        "PiS",
+        "YES"
+      ],
+      [
+        114,
+        "Krzysztof Grabczuk",
+        "KO",
+        "NO"
+      ],
+      [
+        115,
+        "Jan Grabiec",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        116,
+        "Marcin Grabowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        117,
+        "Michał Gramatyka",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        118,
+        "Małgorzata Gromadzka",
+        "KO",
+        "NO"
+      ],
+      [
+        119,
+        "Marek Gróbarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        469,
+        "Barbara Grygorcewicz",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        120,
+        "Andrzej Grzyb",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        121,
+        "Andrzej Gut-Mostowy",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        122,
+        "Kazimierz Gwiazdowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        123,
+        "Marcin Gwóźdź",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        124,
+        "Marek Gzik",
+        "KO",
+        "NO"
+      ],
+      [
+        125,
+        "Krzysztof Habura",
+        "KO",
+        "NO"
+      ],
+      [
+        126,
+        "Agnieszka Hanajczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        127,
+        "Iwona Hartwich",
+        "KO",
+        "NO"
+      ],
+      [
+        128,
+        "Paulina Hennig-Kloska",
+        "Centrum",
+        "NO"
+      ],
+      [
+        130,
+        "Czesław Hoc",
+        "PiS",
+        "YES"
+      ],
+      [
+        131,
+        "Zbigniew Hoffmann",
+        "PiS",
+        "YES"
+      ],
+      [
+        132,
+        "Marek Hok",
+        "KO",
+        "NO"
+      ],
+      [
+        470,
+        "Bożenna Hołownia",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        133,
+        "Szymon Hołownia",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        134,
+        "Marcin Horała",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        135,
+        "Łukasz Horbatowski",
+        "KO",
+        "NO"
+      ],
+      [
+        136,
+        "Paweł Hreniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        137,
+        "Paweł Jabłoński",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        495,
+        "Michał Jach",
+        "PiS",
+        "YES"
+      ],
+      [
+        138,
+        "Klaudia Jachira",
+        "Centrum",
+        "NO"
+      ],
+      [
+        494,
+        "Robert Jagła",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        139,
+        "Marek Jakubiak",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        140,
+        "Maria Janyska",
+        "KO",
+        "NO"
+      ],
+      [
+        141,
+        "Michał Jaros",
+        "KO",
+        "NO"
+      ],
+      [
+        142,
+        "Patryk Jaskulski",
+        "KO",
+        "NO"
+      ],
+      [
+        465,
+        "Dominik Jaśkowiec",
+        "KO",
+        "NO"
+      ],
+      [
+        143,
+        "Danuta Jazłowiecka",
+        "KO",
+        "NO"
+      ],
+      [
+        145,
+        "Marcin Józefaciuk",
+        "niez.",
+        "YES"
+      ],
+      [
+        146,
+        "Norbert Kaczmarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        147,
+        "Filip Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        148,
+        "Jarosław Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        149,
+        "Piotr Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        150,
+        "Sebastian Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        151,
+        "Mariusz Kałużny",
+        "PiS",
+        "YES"
+      ],
+      [
+        153,
+        "Piotr Kandyba",
+        "KO",
+        "NO"
+      ],
+      [
+        154,
+        "Jan Kanthak",
+        "PiS",
+        "YES"
+      ],
+      [
+        155,
+        "Fryderyk Kapinos",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        156,
+        "Jacek Karnowski",
+        "KO",
+        "NO"
+      ],
+      [
+        157,
+        "Iwona Karolewska",
+        "KO",
+        "NO"
+      ],
+      [
+        158,
+        "Rafał Kasprzyk",
+        "Centrum",
+        "NO"
+      ],
+      [
+        159,
+        "Henryk Kiepura",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        161,
+        "Katarzyna Kierzek-Koperska",
+        "KO",
+        "NO"
+      ],
+      [
+        162,
+        "Dariusz Klimczak",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        163,
+        "Joanna Kluzik-Rostkowska",
+        "KO",
+        "NO"
+      ],
+      [
+        164,
+        "Agnieszka Kłopotek",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        165,
+        "Łukasz Kmita",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        167,
+        "Maria Koc",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        168,
+        "Ewa Kołodziej",
+        "KO",
+        "NO"
+      ],
+      [
+        169,
+        "Magdalena Kołodziejczak",
+        "KO",
+        "NO"
+      ],
+      [
+        170,
+        "Michał Kołodziejczak",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        171,
+        "Rafał Komarewicz",
+        "niez.",
+        "NO"
+      ],
+      [
+        172,
+        "Maciej Konieczny",
+        "Razem",
+        "ABSTAIN"
+      ],
+      [
+        173,
+        "Zbigniew Konwiński",
+        "KO",
+        "NO"
+      ],
+      [
+        174,
+        "Władysław Kosiniak-Kamysz",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        175,
+        "Tomasz Kostuś",
+        "KO",
+        "NO"
+      ],
+      [
+        176,
+        "Andrzej Kosztowniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        471,
+        "Urszula Koszutska",
+        "KO",
+        "NO"
+      ],
+      [
+        491,
+        "Aleksandra Kot",
+        "KO",
+        "NO"
+      ],
+      [
+        177,
+        "Katarzyna Kotula",
+        "Lewica",
+        "NO"
+      ],
+      [
+        178,
+        "Paweł Kowal",
+        "KO",
+        "NO"
+      ],
+      [
+        472,
+        "Piotr Kowal",
+        "Lewica",
+        "NO"
+      ],
+      [
+        179,
+        "Henryk Kowalczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        180,
+        "Janusz Kowalski",
+        "niez.",
+        "YES"
+      ],
+      [
+        473,
+        "Michał Kowalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        181,
+        "Bartosz Kownacki",
+        "PiS",
+        "YES"
+      ],
+      [
+        182,
+        "Iwona Kozłowska",
+        "KO",
+        "NO"
+      ],
+      [
+        474,
+        "Maria Koźlakiewicz",
+        "KO",
+        "NO"
+      ],
+      [
+        488,
+        "Jarosław Krajewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        183,
+        "Stefan Krajewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        184,
+        "Wiesław Krajewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        185,
+        "Leonard Krasulski",
+        "PiS",
+        "YES"
+      ],
+      [
+        186,
+        "Iwona Krawczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        187,
+        "Michał Krawczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        188,
+        "Robert Kropiwnicki",
+        "KO",
+        "NO"
+      ],
+      [
+        189,
+        "Piotr Król",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        190,
+        "Wojciech Król",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        475,
+        "Katarzyna Królak",
+        "KO",
+        "NO"
+      ],
+      [
+        191,
+        "Anna Krupka",
+        "PiS",
+        "YES"
+      ],
+      [
+        192,
+        "Andrzej Kryj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        193,
+        "Mariusz Krystian",
+        "PiS",
+        "YES"
+      ],
+      [
+        194,
+        "Marek Krząkała",
+        "KO",
+        "NO"
+      ],
+      [
+        195,
+        "Adam Krzemiński",
+        "KO",
+        "NO"
+      ],
+      [
+        196,
+        "Henryka Krzywonos-Strycharska",
+        "KO",
+        "NO"
+      ],
+      [
+        197,
+        "Krzysztof Kubów",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        198,
+        "Anita Kucharska-Dziedzic",
+        "Lewica",
+        "NO"
+      ],
+      [
+        199,
+        "Marek Kuchciński",
+        "PiS",
+        "YES"
+      ],
+      [
+        200,
+        "Paweł Kukiz",
+        "Demokracja",
+        "ABSENT"
+      ],
+      [
+        201,
+        "Marcin Kulasek",
+        "Lewica",
+        "NO"
+      ],
+      [
+        476,
+        "Wioletta Kulpa",
+        "PiS",
+        "YES"
+      ],
+      [
+        202,
+        "Maria Kurowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        203,
+        "Władysław Kurowski",
+        "PiS",
+        "ABSTAIN"
+      ],
+      [
+        204,
+        "Zbigniew Kuźmiuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        205,
+        "Anna Kwiecień",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        206,
+        "Piotr Lachowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        207,
+        "Stanisław Lamczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        208,
+        "Maciej Lasek",
+        "KO",
+        "NO"
+      ],
+      [
+        209,
+        "Gabriela Lenartowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        210,
+        "Ewa Leniart",
+        "PiS",
+        "YES"
+      ],
+      [
+        211,
+        "Aleksandra Leo",
+        "Centrum",
+        "NO"
+      ],
+      [
+        212,
+        "Izabela Leszczyna",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        213,
+        "Joanna Lichocka",
+        "PiS",
+        "YES"
+      ],
+      [
+        214,
+        "Krzysztof Lipiec",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        489,
+        "Bożena Lisowska",
+        "KO",
+        "NO"
+      ],
+      [
+        216,
+        "Grzegorz Lorek",
+        "PiS",
+        "YES"
+      ],
+      [
+        217,
+        "Radosław Lubczyk",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        218,
+        "Katarzyna Lubnauer",
+        "KO",
+        "NO"
+      ],
+      [
+        219,
+        "Adam Luboński",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        220,
+        "Artur Łącki",
+        "KO",
+        "NO"
+      ],
+      [
+        221,
+        "Alicja Łepkowska-Gołaś",
+        "KO",
+        "NO"
+      ],
+      [
+        222,
+        "Dorota Łoboda",
+        "KO",
+        "NO"
+      ],
+      [
+        462,
+        "Magdalena Łośko",
+        "KO",
+        "NO"
+      ],
+      [
+        464,
+        "Alicja Łuczak",
+        "KO",
+        "NO"
+      ],
+      [
+        223,
+        "Krystian Łuczak",
+        "KO",
+        "NO"
+      ],
+      [
+        224,
+        "Sebastian Łukaszewicz",
+        "PiS",
+        "YES"
+      ],
+      [
+        225,
+        "Marzena Machałek",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        226,
+        "Antoni Macierewicz",
+        "PiS",
+        "YES"
+      ],
+      [
+        477,
+        "Grzegorz Macko",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        228,
+        "Ewa Malik",
+        "PiS",
+        "YES"
+      ],
+      [
+        229,
+        "Mirosław Maliszewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        230,
+        "Maciej Małecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        231,
+        "Arkadiusz Marchewka",
+        "KO",
+        "NO"
+      ],
+      [
+        233,
+        "Dorota Marek",
+        "KO",
+        "NO"
+      ],
+      [
+        466,
+        "Paweł Masełko",
+        "KO",
+        "NO"
+      ],
+      [
+        234,
+        "Dariusz Matecki",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        235,
+        "Jerzy Materna",
+        "PiS",
+        "YES"
+      ],
+      [
+        236,
+        "Grzegorz Matusiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        237,
+        "Katarzyna Matusik-Lipiec",
+        "KO",
+        "NO"
+      ],
+      [
+        238,
+        "Marek Matuszewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        239,
+        "Paulina Matysiak",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        240,
+        "Łukasz Mejza",
+        "niez.",
+        "YES"
+      ],
+      [
+        241,
+        "Sławomir Mentzen",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        478,
+        "Jerzy Meysztowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        479,
+        "Krzysztof Mieszkowski",
+        "KO",
+        "NO"
+      ],
+      [
+        242,
+        "Anna Milczanowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        243,
+        "Daniel Milewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        246,
+        "Mateusz Morawiecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        247,
+        "Jan Mosiński",
+        "PiS",
+        "YES"
+      ],
+      [
+        248,
+        "Michał Moskal",
+        "PiS",
+        "YES"
+      ],
+      [
+        249,
+        "Czesław Mroczek",
+        "KO",
+        "NO"
+      ],
+      [
+        250,
+        "Aleksander Mrówczyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        252,
+        "Joanna Mucha",
+        "niez.",
+        "NO"
+      ],
+      [
+        254,
+        "Krzysztof Mulawa",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        256,
+        "Arkadiusz Myrcha",
+        "KO",
+        "NO"
+      ],
+      [
+        257,
+        "Grzegorz Napieralski",
+        "KO",
+        "NO"
+      ],
+      [
+        258,
+        "Dorota Niedziela",
+        "KO",
+        "NO"
+      ],
+      [
+        259,
+        "Jacek Niedźwiedzki",
+        "KO",
+        "NO"
+      ],
+      [
+        260,
+        "Małgorzata Niemczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        261,
+        "Jolanta Niezgodzka",
+        "KO",
+        "NO"
+      ],
+      [
+        262,
+        "Sławomir Nitras",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        263,
+        "Barbara Nowacka",
+        "KO",
+        "NO"
+      ],
+      [
+        264,
+        "Maja Nowak",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        265,
+        "Tomasz Nowak",
+        "KO",
+        "NO"
+      ],
+      [
+        266,
+        "Wanda Nowicka",
+        "Lewica",
+        "ABSENT"
+      ],
+      [
+        267,
+        "Urszula Nowogórska",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        269,
+        "Marcin Ociepa",
+        "PiS",
+        "YES"
+      ],
+      [
+        270,
+        "Marzena Okła-Drewnowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        271,
+        "Barbara Okuła",
+        "Centrum",
+        "NO"
+      ],
+      [
+        496,
+        "Bogumiła Olbryś",
+        "PiS",
+        "YES"
+      ],
+      [
+        272,
+        "Barbara Oliwiecka",
+        "Centrum",
+        "NO"
+      ],
+      [
+        273,
+        "Dorota Olko",
+        "Lewica",
+        "NO"
+      ],
+      [
+        274,
+        "Paweł Olszewski",
+        "KO",
+        "NO"
+      ],
+      [
+        275,
+        "Mirosław Orliński",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        276,
+        "Łukasz Osmalak",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        277,
+        "Katarzyna Osos",
+        "KO",
+        "NO"
+      ],
+      [
+        278,
+        "Jacek Osuch",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        480,
+        "Anna Paluch",
+        "PiS",
+        "YES"
+      ],
+      [
+        280,
+        "Teresa Pamuła",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        281,
+        "Paweł Papke",
+        "KO",
+        "NO"
+      ],
+      [
+        282,
+        "Urszula Pasławska",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        283,
+        "Krzysztof Paszyk",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        284,
+        "Karolina Pawliczak",
+        "KO",
+        "NO"
+      ],
+      [
+        463,
+        "Monika Pawłowska",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        285,
+        "Bartłomiej Pejo",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        286,
+        "Ryszard Petru",
+        "Centrum",
+        "NO"
+      ],
+      [
+        287,
+        "Małgorzata Pępek",
+        "KO",
+        "NO"
+      ],
+      [
+        481,
+        "Krzysztof Piątkowski",
+        "KO",
+        "NO"
+      ],
+      [
+        288,
+        "Bolesław Piecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        289,
+        "Grzegorz Piechowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        290,
+        "Anna Pieczarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        291,
+        "Katarzyna Piekarska",
+        "KO",
+        "NO"
+      ],
+      [
+        292,
+        "Norbert Pietrykowski",
+        "Centrum",
+        "NO"
+      ],
+      [
+        293,
+        "Lucjan Pietrzczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        294,
+        "Dariusz Piontkowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        295,
+        "Kazimierz Plocke",
+        "KO",
+        "NO"
+      ],
+      [
+        296,
+        "Grzegorz Płaczek",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        297,
+        "Kacper Płażyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        298,
+        "Szymon Pogoda",
+        "PiS",
+        "YES"
+      ],
+      [
+        299,
+        "Jerzy Polaczek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        300,
+        "Elżbieta Polak",
+        "KO",
+        "NO"
+      ],
+      [
+        301,
+        "Piotr Polak",
+        "PiS",
+        "YES"
+      ],
+      [
+        490,
+        "Michał Połuboczek",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        302,
+        "Agnieszka Pomaska",
+        "KO",
+        "NO"
+      ],
+      [
+        482,
+        "Mariusz Popielarz",
+        "KO",
+        "NO"
+      ],
+      [
+        303,
+        "Marcin Porzucek",
+        "PiS",
+        "YES"
+      ],
+      [
+        306,
+        "Grzegorz Puda",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        307,
+        "Michał Pyrzyk",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        308,
+        "Renata Rak",
+        "KO",
+        "NO"
+      ],
+      [
+        309,
+        "Ireneusz Raś",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        310,
+        "Zbigniew Rau",
+        "PiS",
+        "YES"
+      ],
+      [
+        483,
+        "Magdalena Roguska",
+        "KO",
+        "NO"
+      ],
+      [
+        311,
+        "Marcin Romanowski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        492,
+        "Rafał Romanowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        312,
+        "Bartosz Romowicz",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        313,
+        "Monika Rosa",
+        "KO",
+        "NO"
+      ],
+      [
+        314,
+        "Wiesław Różyński",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        315,
+        "Urszula Rusecka",
+        "PiS",
+        "YES"
+      ],
+      [
+        317,
+        "Jakub Rutnicki",
+        "KO",
+        "NO"
+      ],
+      [
+        318,
+        "Paweł Rychlik",
+        "RozwojPlus",
+        "NO"
+      ],
+      [
+        319,
+        "Marek Rząsa",
+        "KO",
+        "NO"
+      ],
+      [
+        320,
+        "Jarosław Rzepa",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        497,
+        "Tomasz Rzymkowski",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        321,
+        "Jarosław Sachajko",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        322,
+        "Paweł Sałek",
+        "PiS",
+        "YES"
+      ],
+      [
+        324,
+        "Tadeusz Samborski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        325,
+        "Jacek Sasin",
+        "PiS",
+        "YES"
+      ],
+      [
+        326,
+        "Marek Sawicki",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        327,
+        "Ewa Schädler",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        329,
+        "Anna Schmidt",
+        "PiS",
+        "YES"
+      ],
+      [
+        330,
+        "Łukasz Schreiber",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        331,
+        "Jarosław Sellin",
+        "PiS",
+        "YES"
+      ],
+      [
+        332,
+        "Olga Semeniuk-Patkowska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        333,
+        "Edward Siarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        334,
+        "Krystyna Sibińska",
+        "KO",
+        "NO"
+      ],
+      [
+        335,
+        "Czesław Siekierski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        336,
+        "Rafał Siemaszko",
+        "KO",
+        "NO"
+      ],
+      [
+        337,
+        "Tomasz Siemoniak",
+        "KO",
+        "NO"
+      ],
+      [
+        339,
+        "Arkadiusz Sikora",
+        "Lewica",
+        "NO"
+      ],
+      [
+        340,
+        "Włodzimierz Skalik",
+        "Konfederacja_KP",
+        "YES"
+      ],
+      [
+        341,
+        "Marcin Skonieczka",
+        "Centrum",
+        "NO"
+      ],
+      [
+        342,
+        "Krystyna Skowrońska",
+        "KO",
+        "NO"
+      ],
+      [
+        343,
+        "Sławomir Skwarek",
+        "PiS",
+        "YES"
+      ],
+      [
+        344,
+        "Waldemar Sługocki",
+        "KO",
+        "NO"
+      ],
+      [
+        345,
+        "Weronika Smarduch",
+        "KO",
+        "NO"
+      ],
+      [
+        493,
+        "Henryk Smolarz",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        346,
+        "Kazimierz Smoliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        347,
+        "Anna Sobolak",
+        "KO",
+        "NO"
+      ],
+      [
+        348,
+        "Krzysztof Sobolewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        350,
+        "Agnieszka Soin",
+        "PiS",
+        "YES"
+      ],
+      [
+        351,
+        "Zbigniew Sosnowski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        352,
+        "Marek Sowa",
+        "KO",
+        "NO"
+      ],
+      [
+        353,
+        "Katarzyna Sójka",
+        "PiS",
+        "YES"
+      ],
+      [
+        354,
+        "Magdalena Sroka",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        355,
+        "Mirosława Stachowiak-Różecka",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        467,
+        "Katarzyna Stachowicz",
+        "KO",
+        "NO"
+      ],
+      [
+        356,
+        "Dariusz Stefaniuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        357,
+        "Franciszek Sterczewski",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        484,
+        "Marta Stożek",
+        "Razem",
+        "ABSTAIN"
+      ],
+      [
+        358,
+        "Piotr Strach",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        498,
+        "Marek Subocz",
+        "PiS",
+        "YES"
+      ],
+      [
+        359,
+        "Mirosław Suchoń",
+        "Centrum",
+        "NO"
+      ],
+      [
+        360,
+        "Marek Suski",
+        "PiS",
+        "YES"
+      ],
+      [
+        361,
+        "Paweł Suski",
+        "KO",
+        "NO"
+      ],
+      [
+        362,
+        "Artur Szałabawka",
+        "PiS",
+        "YES"
+      ],
+      [
+        363,
+        "Wojciech Szarama",
+        "PiS",
+        "YES"
+      ],
+      [
+        364,
+        "Wiesław Szczepański",
+        "Lewica",
+        "NO"
+      ],
+      [
+        366,
+        "Krzysztof Szczucki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        367,
+        "Józefa Szczurek-Żelazko",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        369,
+        "Andrzej Szejna",
+        "Lewica",
+        "NO"
+      ],
+      [
+        370,
+        "Andrzej Szewiński",
+        "KO",
+        "NO"
+      ],
+      [
+        371,
+        "Adam Szłapka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        372,
+        "Henryk Szopiński",
+        "KO",
+        "NO"
+      ],
+      [
+        373,
+        "Paweł Szrot",
+        "PiS",
+        "YES"
+      ],
+      [
+        374,
+        "Krystyna Szumilas",
+        "KO",
+        "NO"
+      ],
+      [
+        375,
+        "Stanisław Szwed",
+        "PiS",
+        "YES"
+      ],
+      [
+        376,
+        "Ewa Szymanowska",
+        "Centrum",
+        "NO"
+      ],
+      [
+        485,
+        "Krzysztof Szymański",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        377,
+        "Tomasz Szymański",
+        "KO",
+        "NO"
+      ],
+      [
+        378,
+        "Szymon Szynkowski vel Sęk",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        379,
+        "Łukasz Ściebiorowski",
+        "KO",
+        "NO"
+      ],
+      [
+        380,
+        "Agnieszka Ścigaj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        381,
+        "Andrzej Śliwka",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        382,
+        "Paweł Śliz",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        384,
+        "Jacek Świat",
+        "PiS",
+        "YES"
+      ],
+      [
+        385,
+        "Apoloniusz Tajner",
+        "KO",
+        "NO"
+      ],
+      [
+        386,
+        "Krzysztof Tchórzewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        387,
+        "Robert Telus",
+        "PiS",
+        "YES"
+      ],
+      [
+        388,
+        "Ryszard Terlecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        389,
+        "Tadeusz Tomaszewski",
+        "Lewica",
+        "NO"
+      ],
+      [
+        486,
+        "Włodzimierz Tomaszewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        390,
+        "Jacek Tomczak",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        391,
+        "Wioleta Tomczak",
+        "Polska2050",
+        "NO"
+      ],
+      [
+        392,
+        "Cezary Tomczyk",
+        "KO",
+        "NO"
+      ],
+      [
+        487,
+        "Maciej Tomczykiewicz",
+        "KO",
+        "NO"
+      ],
+      [
+        393,
+        "Stanisław Tomczyszyn",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        394,
+        "Małgorzata Tracz",
+        "KO",
+        "NO"
+      ],
+      [
+        395,
+        "Tomasz Trela",
+        "Lewica",
+        "NO"
+      ],
+      [
+        396,
+        "Krzysztof Truskolaski",
+        "KO",
+        "NO"
+      ],
+      [
+        397,
+        "Krzysztof Tuduj",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        398,
+        "Sylwester Tułajew",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        399,
+        "Witold Tumanowicz",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        400,
+        "Donald Tusk",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        402,
+        "Katarzyna Ueberhan",
+        "Lewica",
+        "NO"
+      ],
+      [
+        403,
+        "Jarosław Urbaniak",
+        "KO",
+        "NO"
+      ],
+      [
+        404,
+        "Piotr Uruski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        405,
+        "Piotr Uściński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        425,
+        "Aleksandra Uznańska-Wiśniewska",
+        "KO",
+        "NO"
+      ],
+      [
+        406,
+        "Jarosław Wałęsa",
+        "KO",
+        "NO"
+      ],
+      [
+        407,
+        "Marcin Warchoł",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        408,
+        "Robert Wardzała",
+        "KO",
+        "NO"
+      ],
+      [
+        409,
+        "Robert Warwas",
+        "PiS",
+        "YES"
+      ],
+      [
+        410,
+        "Jan Warzecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        411,
+        "Małgorzata Wassermann",
+        "PiS",
+        "YES"
+      ],
+      [
+        412,
+        "Michał Wawer",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        415,
+        "Rafał Weber",
+        "PiS",
+        "YES"
+      ],
+      [
+        416,
+        "Marek Wesoły",
+        "PiS",
+        "YES"
+      ],
+      [
+        417,
+        "Joanna Wicha",
+        "Lewica",
+        "NO"
+      ],
+      [
+        418,
+        "Patryk Wicher",
+        "PiS",
+        "YES"
+      ],
+      [
+        419,
+        "Dariusz Wieczorek",
+        "Lewica",
+        "NO"
+      ],
+      [
+        420,
+        "Jarosław Wieczorek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        421,
+        "Monika Wielichowska",
+        "KO",
+        "NO"
+      ],
+      [
+        422,
+        "Ryszard Wilk",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        423,
+        "Teresa Wilk",
+        "PiS",
+        "YES"
+      ],
+      [
+        424,
+        "Przemysław Wipler",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        426,
+        "Adrian Witczak",
+        "KO",
+        "NO"
+      ],
+      [
+        427,
+        "Mariusz Witczak",
+        "KO",
+        "NO"
+      ],
+      [
+        428,
+        "Elżbieta Witek",
+        "PiS",
+        "YES"
+      ],
+      [
+        429,
+        "Przemysław Witek",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        430,
+        "Kamil Wnuk",
+        "Polska2050",
+        "ABSTAIN"
+      ],
+      [
+        431,
+        "Anna Wojciechowska",
+        "KO",
+        "NO"
+      ],
+      [
+        432,
+        "Agnieszka Wojciechowska van Heukelom",
+        "PiS",
+        "YES"
+      ],
+      [
+        433,
+        "Agata Wojtyszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        434,
+        "Bogusław Wołoszański",
+        "KO",
+        "NO"
+      ],
+      [
+        435,
+        "Michał Woś",
+        "PiS",
+        "YES"
+      ],
+      [
+        436,
+        "Grzegorz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        437,
+        "Tadeusz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        438,
+        "Michał Wójcik",
+        "PiS",
+        "YES"
+      ],
+      [
+        439,
+        "Maciej Wróbel",
+        "KO",
+        "NO"
+      ],
+      [
+        440,
+        "Bartłomiej Wróblewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        441,
+        "Paweł Zalewski",
+        "niez.",
+        "NO"
+      ],
+      [
+        442,
+        "Adrian Zandberg",
+        "Razem",
+        "ABSTAIN"
+      ],
+      [
+        443,
+        "Andrzej Zapałowski",
+        "Konfederacja",
+        "YES"
+      ],
+      [
+        444,
+        "Bartosz Zawieja",
+        "KO",
+        "NO"
+      ],
+      [
+        445,
+        "Marcelina Zawisza",
+        "Razem",
+        "ABSTAIN"
+      ],
+      [
+        446,
+        "Sławomir Zawiślak",
+        "Konfederacja_KP",
+        "YES"
+      ],
+      [
+        448,
+        "Witold Zembaczyński",
+        "KO",
+        "NO"
+      ],
+      [
+        449,
+        "Piotr Zgorzelski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        450,
+        "Zbigniew Ziejewski",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        451,
+        "Urszula Zielińska",
+        "KO",
+        "NO"
+      ],
+      [
+        452,
+        "Jarosław Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        453,
+        "Tomasz Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        454,
+        "Jolanta Zięba-Gzik",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        455,
+        "Tomasz Zimoch",
+        "niez.",
+        "NO"
+      ],
+      [
+        456,
+        "Zbigniew Ziobro",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        457,
+        "Wojciech Zubowski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        458,
+        "Ireneusz Zyska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        459,
+        "Bożena Żelazowska",
+        "PSL-TD",
+        "NO"
+      ],
+      [
+        460,
+        "Anna Żukowska",
+        "Lewica",
+        "NO"
+      ]
+    ],
+    "72-2": [
+      [
+        1,
+        "Andrzej Adamczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        2,
+        "Piotr Adamowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        4,
+        "Waldemar Andzel",
+        "PiS",
+        "YES"
+      ],
+      [
+        5,
+        "Dorota Arciszewska-Mielewczyk",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        6,
+        "Jan Ardanowski",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        7,
+        "Iwona Arent",
+        "PiS",
+        "YES"
+      ],
+      [
+        9,
+        "Marek Ast",
+        "PiS",
+        "YES"
+      ],
+      [
+        10,
+        "Urszula Augustyn",
+        "KO",
+        "YES"
+      ],
+      [
+        11,
+        "Piotr Babinetz",
+        "PiS",
+        "YES"
+      ],
+      [
+        461,
+        "Anna Baluch",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        12,
+        "Ryszard Bartosik",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        13,
+        "Władysław Bartoszewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        14,
+        "Barbara Bartuś",
+        "PiS",
+        "YES"
+      ],
+      [
+        15,
+        "Paweł Bejda",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        16,
+        "Konrad Berkowicz",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        17,
+        "Sylwia Bielawska",
+        "KO",
+        "YES"
+      ],
+      [
+        18,
+        "Marek Biernacki",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        19,
+        "Paweł Bliźniuk",
+        "KO",
+        "YES"
+      ],
+      [
+        20,
+        "Mariusz Błaszczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        21,
+        "Mateusz Bochenek",
+        "KO",
+        "YES"
+      ],
+      [
+        22,
+        "Rafał Bochenek",
+        "PiS",
+        "YES"
+      ],
+      [
+        23,
+        "Izabela Bodnar",
+        "Centrum",
+        "YES"
+      ],
+      [
+        24,
+        "Jacek Bogucki",
+        "PiS",
+        "YES"
+      ],
+      [
+        26,
+        "Krzysztof Bojarski",
+        "KO",
+        "YES"
+      ],
+      [
+        27,
+        "Joanna Borowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        499,
+        "Bożena Borowiec",
+        "Lewica",
+        "YES"
+      ],
+      [
+        28,
+        "Kamil Bortniczuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        29,
+        "Piotr Borys",
+        "KO",
+        "YES"
+      ],
+      [
+        30,
+        "Bożena Borys-Szopa",
+        "PiS",
+        "YES"
+      ],
+      [
+        31,
+        "Marcin Bosacki",
+        "KO",
+        "YES"
+      ],
+      [
+        32,
+        "Karina Bosak",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        33,
+        "Krzysztof Bosak",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        36,
+        "Agnieszka Buczyńska",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        39,
+        "Elżbieta Burkiewicz",
+        "Centrum",
+        "YES"
+      ],
+      [
+        40,
+        "Lidia Burzyńska",
+        "PiS",
+        "YES"
+      ],
+      [
+        41,
+        "Marek Chmielewski",
+        "KO",
+        "YES"
+      ],
+      [
+        42,
+        "Zbigniew Chmielowiec",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        43,
+        "Artur Chojecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        44,
+        "Kazimierz Choma",
+        "PiS",
+        "YES"
+      ],
+      [
+        45,
+        "Dominika Chorosińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        46,
+        "Tadeusz Chrzan",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        47,
+        "Alicja Chybicka",
+        "KO",
+        "YES"
+      ],
+      [
+        48,
+        "Anna Cicholska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        49,
+        "Janusz Cichoń",
+        "KO",
+        "YES"
+      ],
+      [
+        50,
+        "Krzysztof Ciecióra",
+        "PiS",
+        "YES"
+      ],
+      [
+        51,
+        "Janusz Cieszyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        52,
+        "Michał Cieślak",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        53,
+        "Żaneta Cwalina-Śliwowska",
+        "Centrum",
+        "YES"
+      ],
+      [
+        54,
+        "Krzysztof Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        55,
+        "Witold Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        56,
+        "Przemysław Czarnek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        57,
+        "Arkadiusz Czartoryski",
+        "PiS",
+        "YES"
+      ],
+      [
+        58,
+        "Włodzimierz Czarzasty",
+        "Lewica",
+        "YES"
+      ],
+      [
+        468,
+        "Lidia Czechak",
+        "PiS",
+        "YES"
+      ],
+      [
+        59,
+        "Jacek Czerniak",
+        "Lewica",
+        "YES"
+      ],
+      [
+        60,
+        "Zofia Czernow",
+        "KO",
+        "YES"
+      ],
+      [
+        61,
+        "Anita Czerwińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        62,
+        "Katarzyna Czochara",
+        "PiS",
+        "YES"
+      ],
+      [
+        63,
+        "Sławomir Ćwik",
+        "Centrum",
+        "YES"
+      ],
+      [
+        64,
+        "Władysław Dajczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        65,
+        "Anna Dąbrowska-Banaszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        66,
+        "Zbigniew Dolata",
+        "PiS",
+        "YES"
+      ],
+      [
+        67,
+        "Barbara Dolniak",
+        "KO",
+        "YES"
+      ],
+      [
+        68,
+        "Andrzej Domański",
+        "KO",
+        "YES"
+      ],
+      [
+        69,
+        "Bartłomiej Dorywalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        70,
+        "Robert Dowhan",
+        "KO",
+        "YES"
+      ],
+      [
+        71,
+        "Przemysław Drabek",
+        "PiS",
+        "YES"
+      ],
+      [
+        72,
+        "Elżbieta Duda",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        74,
+        "Adam Dziedzic",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        75,
+        "Jan Dziedziczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        76,
+        "Agnieszka Dziemianowicz-Bąk",
+        "Lewica",
+        "YES"
+      ],
+      [
+        77,
+        "Magdalena Filiks",
+        "KO",
+        "YES"
+      ],
+      [
+        78,
+        "Magdalena Filipek-Sobczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        79,
+        "Radosław Fogiel",
+        "PiS",
+        "YES"
+      ],
+      [
+        80,
+        "Bronisław Foltyn",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        81,
+        "Roman Fritz",
+        "Konfederacja_KP",
+        "ABSTAIN"
+      ],
+      [
+        82,
+        "Joanna Frydrych",
+        "KO",
+        "YES"
+      ],
+      [
+        83,
+        "Konrad Frysztak",
+        "KO",
+        "YES"
+      ],
+      [
+        84,
+        "Patryk Gabriel",
+        "KO",
+        "YES"
+      ],
+      [
+        85,
+        "Krzysztof Gadowski",
+        "KO",
+        "YES"
+      ],
+      [
+        86,
+        "Aleksandra Gajewska",
+        "KO",
+        "YES"
+      ],
+      [
+        87,
+        "Kinga Gajewska",
+        "KO",
+        "YES"
+      ],
+      [
+        88,
+        "Elżbieta Gapińska",
+        "KO",
+        "YES"
+      ],
+      [
+        90,
+        "Krzysztof Gawkowski",
+        "Lewica",
+        "YES"
+      ],
+      [
+        91,
+        "Zdzisław Gawlik",
+        "KO",
+        "YES"
+      ],
+      [
+        92,
+        "Andrzej Gawron",
+        "PiS",
+        "YES"
+      ],
+      [
+        93,
+        "Grzegorz Gaża",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        94,
+        "Elżbieta Gelert",
+        "KO",
+        "YES"
+      ],
+      [
+        95,
+        "Anna Gembicka",
+        "PiS",
+        "YES"
+      ],
+      [
+        96,
+        "Artur Gierada",
+        "KO",
+        "YES"
+      ],
+      [
+        97,
+        "Roman Giertych",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        98,
+        "Włodzisław Giziński",
+        "KO",
+        "YES"
+      ],
+      [
+        99,
+        "Szymon Giżyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        100,
+        "Piotr Gliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        101,
+        "Tomasz Głogowski",
+        "KO",
+        "YES"
+      ],
+      [
+        102,
+        "Piotr Głowski",
+        "KO",
+        "YES"
+      ],
+      [
+        103,
+        "Marta Golbik",
+        "KO",
+        "YES"
+      ],
+      [
+        104,
+        "Małgorzata Golińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        105,
+        "Kazimierz Gołojuch",
+        "PiS",
+        "YES"
+      ],
+      [
+        106,
+        "Adam Gomoła",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        107,
+        "Robert Gontarz",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        108,
+        "Stanisław Gorczyca",
+        "KO",
+        "YES"
+      ],
+      [
+        109,
+        "Mariusz Gosek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        110,
+        "Daria Gosek-Popiołek",
+        "Lewica",
+        "YES"
+      ],
+      [
+        112,
+        "Piotr Górnikiewicz",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        113,
+        "Agnieszka Górska",
+        "PiS",
+        "YES"
+      ],
+      [
+        114,
+        "Krzysztof Grabczuk",
+        "KO",
+        "YES"
+      ],
+      [
+        115,
+        "Jan Grabiec",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        116,
+        "Marcin Grabowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        117,
+        "Michał Gramatyka",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        118,
+        "Małgorzata Gromadzka",
+        "KO",
+        "YES"
+      ],
+      [
+        119,
+        "Marek Gróbarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        469,
+        "Barbara Grygorcewicz",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        120,
+        "Andrzej Grzyb",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        121,
+        "Andrzej Gut-Mostowy",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        122,
+        "Kazimierz Gwiazdowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        123,
+        "Marcin Gwóźdź",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        124,
+        "Marek Gzik",
+        "KO",
+        "YES"
+      ],
+      [
+        125,
+        "Krzysztof Habura",
+        "KO",
+        "YES"
+      ],
+      [
+        126,
+        "Agnieszka Hanajczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        127,
+        "Iwona Hartwich",
+        "KO",
+        "YES"
+      ],
+      [
+        128,
+        "Paulina Hennig-Kloska",
+        "Centrum",
+        "YES"
+      ],
+      [
+        130,
+        "Czesław Hoc",
+        "PiS",
+        "YES"
+      ],
+      [
+        131,
+        "Zbigniew Hoffmann",
+        "PiS",
+        "YES"
+      ],
+      [
+        132,
+        "Marek Hok",
+        "KO",
+        "YES"
+      ],
+      [
+        470,
+        "Bożenna Hołownia",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        133,
+        "Szymon Hołownia",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        134,
+        "Marcin Horała",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        135,
+        "Łukasz Horbatowski",
+        "KO",
+        "YES"
+      ],
+      [
+        136,
+        "Paweł Hreniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        137,
+        "Paweł Jabłoński",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        495,
+        "Michał Jach",
+        "PiS",
+        "YES"
+      ],
+      [
+        138,
+        "Klaudia Jachira",
+        "Centrum",
+        "YES"
+      ],
+      [
+        494,
+        "Robert Jagła",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        139,
+        "Marek Jakubiak",
+        "RozwojPlus",
+        "NO"
+      ],
+      [
+        140,
+        "Maria Janyska",
+        "KO",
+        "YES"
+      ],
+      [
+        141,
+        "Michał Jaros",
+        "KO",
+        "YES"
+      ],
+      [
+        142,
+        "Patryk Jaskulski",
+        "KO",
+        "YES"
+      ],
+      [
+        465,
+        "Dominik Jaśkowiec",
+        "KO",
+        "YES"
+      ],
+      [
+        143,
+        "Danuta Jazłowiecka",
+        "KO",
+        "YES"
+      ],
+      [
+        145,
+        "Marcin Józefaciuk",
+        "niez.",
+        "YES"
+      ],
+      [
+        146,
+        "Norbert Kaczmarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        147,
+        "Filip Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        148,
+        "Jarosław Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        149,
+        "Piotr Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        150,
+        "Sebastian Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        151,
+        "Mariusz Kałużny",
+        "PiS",
+        "YES"
+      ],
+      [
+        153,
+        "Piotr Kandyba",
+        "KO",
+        "YES"
+      ],
+      [
+        154,
+        "Jan Kanthak",
+        "PiS",
+        "YES"
+      ],
+      [
+        155,
+        "Fryderyk Kapinos",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        156,
+        "Jacek Karnowski",
+        "KO",
+        "YES"
+      ],
+      [
+        157,
+        "Iwona Karolewska",
+        "KO",
+        "YES"
+      ],
+      [
+        158,
+        "Rafał Kasprzyk",
+        "Centrum",
+        "YES"
+      ],
+      [
+        159,
+        "Henryk Kiepura",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        161,
+        "Katarzyna Kierzek-Koperska",
+        "KO",
+        "YES"
+      ],
+      [
+        162,
+        "Dariusz Klimczak",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        163,
+        "Joanna Kluzik-Rostkowska",
+        "KO",
+        "YES"
+      ],
+      [
+        164,
+        "Agnieszka Kłopotek",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        165,
+        "Łukasz Kmita",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        167,
+        "Maria Koc",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        168,
+        "Ewa Kołodziej",
+        "KO",
+        "YES"
+      ],
+      [
+        169,
+        "Magdalena Kołodziejczak",
+        "KO",
+        "YES"
+      ],
+      [
+        170,
+        "Michał Kołodziejczak",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        171,
+        "Rafał Komarewicz",
+        "niez.",
+        "YES"
+      ],
+      [
+        172,
+        "Maciej Konieczny",
+        "Razem",
+        "YES"
+      ],
+      [
+        173,
+        "Zbigniew Konwiński",
+        "KO",
+        "YES"
+      ],
+      [
+        174,
+        "Władysław Kosiniak-Kamysz",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        175,
+        "Tomasz Kostuś",
+        "KO",
+        "YES"
+      ],
+      [
+        176,
+        "Andrzej Kosztowniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        471,
+        "Urszula Koszutska",
+        "KO",
+        "YES"
+      ],
+      [
+        491,
+        "Aleksandra Kot",
+        "KO",
+        "YES"
+      ],
+      [
+        177,
+        "Katarzyna Kotula",
+        "Lewica",
+        "YES"
+      ],
+      [
+        178,
+        "Paweł Kowal",
+        "KO",
+        "YES"
+      ],
+      [
+        472,
+        "Piotr Kowal",
+        "Lewica",
+        "YES"
+      ],
+      [
+        179,
+        "Henryk Kowalczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        180,
+        "Janusz Kowalski",
+        "niez.",
+        "ABSTAIN"
+      ],
+      [
+        473,
+        "Michał Kowalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        181,
+        "Bartosz Kownacki",
+        "PiS",
+        "YES"
+      ],
+      [
+        182,
+        "Iwona Kozłowska",
+        "KO",
+        "YES"
+      ],
+      [
+        474,
+        "Maria Koźlakiewicz",
+        "KO",
+        "YES"
+      ],
+      [
+        488,
+        "Jarosław Krajewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        183,
+        "Stefan Krajewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        184,
+        "Wiesław Krajewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        185,
+        "Leonard Krasulski",
+        "PiS",
+        "YES"
+      ],
+      [
+        186,
+        "Iwona Krawczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        187,
+        "Michał Krawczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        188,
+        "Robert Kropiwnicki",
+        "KO",
+        "YES"
+      ],
+      [
+        189,
+        "Piotr Król",
+        "PiS",
+        "YES"
+      ],
+      [
+        190,
+        "Wojciech Król",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        475,
+        "Katarzyna Królak",
+        "KO",
+        "YES"
+      ],
+      [
+        191,
+        "Anna Krupka",
+        "PiS",
+        "YES"
+      ],
+      [
+        192,
+        "Andrzej Kryj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        193,
+        "Mariusz Krystian",
+        "PiS",
+        "YES"
+      ],
+      [
+        194,
+        "Marek Krząkała",
+        "KO",
+        "YES"
+      ],
+      [
+        195,
+        "Adam Krzemiński",
+        "KO",
+        "YES"
+      ],
+      [
+        196,
+        "Henryka Krzywonos-Strycharska",
+        "KO",
+        "YES"
+      ],
+      [
+        197,
+        "Krzysztof Kubów",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        198,
+        "Anita Kucharska-Dziedzic",
+        "Lewica",
+        "YES"
+      ],
+      [
+        199,
+        "Marek Kuchciński",
+        "PiS",
+        "YES"
+      ],
+      [
+        200,
+        "Paweł Kukiz",
+        "Demokracja",
+        "ABSENT"
+      ],
+      [
+        201,
+        "Marcin Kulasek",
+        "Lewica",
+        "YES"
+      ],
+      [
+        476,
+        "Wioletta Kulpa",
+        "PiS",
+        "YES"
+      ],
+      [
+        202,
+        "Maria Kurowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        203,
+        "Władysław Kurowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        204,
+        "Zbigniew Kuźmiuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        205,
+        "Anna Kwiecień",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        206,
+        "Piotr Lachowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        207,
+        "Stanisław Lamczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        208,
+        "Maciej Lasek",
+        "KO",
+        "YES"
+      ],
+      [
+        209,
+        "Gabriela Lenartowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        210,
+        "Ewa Leniart",
+        "PiS",
+        "YES"
+      ],
+      [
+        211,
+        "Aleksandra Leo",
+        "Centrum",
+        "YES"
+      ],
+      [
+        212,
+        "Izabela Leszczyna",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        213,
+        "Joanna Lichocka",
+        "PiS",
+        "YES"
+      ],
+      [
+        214,
+        "Krzysztof Lipiec",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        489,
+        "Bożena Lisowska",
+        "KO",
+        "YES"
+      ],
+      [
+        216,
+        "Grzegorz Lorek",
+        "PiS",
+        "YES"
+      ],
+      [
+        217,
+        "Radosław Lubczyk",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        218,
+        "Katarzyna Lubnauer",
+        "KO",
+        "YES"
+      ],
+      [
+        219,
+        "Adam Luboński",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        220,
+        "Artur Łącki",
+        "KO",
+        "YES"
+      ],
+      [
+        221,
+        "Alicja Łepkowska-Gołaś",
+        "KO",
+        "YES"
+      ],
+      [
+        222,
+        "Dorota Łoboda",
+        "KO",
+        "YES"
+      ],
+      [
+        462,
+        "Magdalena Łośko",
+        "KO",
+        "YES"
+      ],
+      [
+        464,
+        "Alicja Łuczak",
+        "KO",
+        "YES"
+      ],
+      [
+        223,
+        "Krystian Łuczak",
+        "KO",
+        "YES"
+      ],
+      [
+        224,
+        "Sebastian Łukaszewicz",
+        "PiS",
+        "YES"
+      ],
+      [
+        225,
+        "Marzena Machałek",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        226,
+        "Antoni Macierewicz",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        477,
+        "Grzegorz Macko",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        228,
+        "Ewa Malik",
+        "PiS",
+        "YES"
+      ],
+      [
+        229,
+        "Mirosław Maliszewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        230,
+        "Maciej Małecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        231,
+        "Arkadiusz Marchewka",
+        "KO",
+        "YES"
+      ],
+      [
+        233,
+        "Dorota Marek",
+        "KO",
+        "YES"
+      ],
+      [
+        466,
+        "Paweł Masełko",
+        "KO",
+        "YES"
+      ],
+      [
+        234,
+        "Dariusz Matecki",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        235,
+        "Jerzy Materna",
+        "PiS",
+        "YES"
+      ],
+      [
+        236,
+        "Grzegorz Matusiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        237,
+        "Katarzyna Matusik-Lipiec",
+        "KO",
+        "YES"
+      ],
+      [
+        238,
+        "Marek Matuszewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        239,
+        "Paulina Matysiak",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        240,
+        "Łukasz Mejza",
+        "niez.",
+        "YES"
+      ],
+      [
+        241,
+        "Sławomir Mentzen",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        478,
+        "Jerzy Meysztowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        479,
+        "Krzysztof Mieszkowski",
+        "KO",
+        "YES"
+      ],
+      [
+        242,
+        "Anna Milczanowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        243,
+        "Daniel Milewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        246,
+        "Mateusz Morawiecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        247,
+        "Jan Mosiński",
+        "PiS",
+        "YES"
+      ],
+      [
+        248,
+        "Michał Moskal",
+        "PiS",
+        "YES"
+      ],
+      [
+        249,
+        "Czesław Mroczek",
+        "KO",
+        "YES"
+      ],
+      [
+        250,
+        "Aleksander Mrówczyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        252,
+        "Joanna Mucha",
+        "niez.",
+        "YES"
+      ],
+      [
+        254,
+        "Krzysztof Mulawa",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        256,
+        "Arkadiusz Myrcha",
+        "KO",
+        "YES"
+      ],
+      [
+        257,
+        "Grzegorz Napieralski",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        258,
+        "Dorota Niedziela",
+        "KO",
+        "YES"
+      ],
+      [
+        259,
+        "Jacek Niedźwiedzki",
+        "KO",
+        "YES"
+      ],
+      [
+        260,
+        "Małgorzata Niemczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        261,
+        "Jolanta Niezgodzka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        262,
+        "Sławomir Nitras",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        263,
+        "Barbara Nowacka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        264,
+        "Maja Nowak",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        265,
+        "Tomasz Nowak",
+        "KO",
+        "YES"
+      ],
+      [
+        266,
+        "Wanda Nowicka",
+        "Lewica",
+        "ABSENT"
+      ],
+      [
+        267,
+        "Urszula Nowogórska",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        269,
+        "Marcin Ociepa",
+        "PiS",
+        "YES"
+      ],
+      [
+        270,
+        "Marzena Okła-Drewnowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        271,
+        "Barbara Okuła",
+        "Centrum",
+        "YES"
+      ],
+      [
+        496,
+        "Bogumiła Olbryś",
+        "PiS",
+        "YES"
+      ],
+      [
+        272,
+        "Barbara Oliwiecka",
+        "Centrum",
+        "YES"
+      ],
+      [
+        273,
+        "Dorota Olko",
+        "Lewica",
+        "YES"
+      ],
+      [
+        274,
+        "Paweł Olszewski",
+        "KO",
+        "YES"
+      ],
+      [
+        275,
+        "Mirosław Orliński",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        276,
+        "Łukasz Osmalak",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        277,
+        "Katarzyna Osos",
+        "KO",
+        "YES"
+      ],
+      [
+        278,
+        "Jacek Osuch",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        480,
+        "Anna Paluch",
+        "PiS",
+        "YES"
+      ],
+      [
+        280,
+        "Teresa Pamuła",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        281,
+        "Paweł Papke",
+        "KO",
+        "YES"
+      ],
+      [
+        282,
+        "Urszula Pasławska",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        283,
+        "Krzysztof Paszyk",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        284,
+        "Karolina Pawliczak",
+        "KO",
+        "YES"
+      ],
+      [
+        463,
+        "Monika Pawłowska",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        285,
+        "Bartłomiej Pejo",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        286,
+        "Ryszard Petru",
+        "Centrum",
+        "YES"
+      ],
+      [
+        287,
+        "Małgorzata Pępek",
+        "KO",
+        "YES"
+      ],
+      [
+        481,
+        "Krzysztof Piątkowski",
+        "KO",
+        "YES"
+      ],
+      [
+        288,
+        "Bolesław Piecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        289,
+        "Grzegorz Piechowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        290,
+        "Anna Pieczarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        291,
+        "Katarzyna Piekarska",
+        "KO",
+        "YES"
+      ],
+      [
+        292,
+        "Norbert Pietrykowski",
+        "Centrum",
+        "YES"
+      ],
+      [
+        293,
+        "Lucjan Pietrzczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        294,
+        "Dariusz Piontkowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        295,
+        "Kazimierz Plocke",
+        "KO",
+        "YES"
+      ],
+      [
+        296,
+        "Grzegorz Płaczek",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        297,
+        "Kacper Płażyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        298,
+        "Szymon Pogoda",
+        "PiS",
+        "YES"
+      ],
+      [
+        299,
+        "Jerzy Polaczek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        300,
+        "Elżbieta Polak",
+        "KO",
+        "YES"
+      ],
+      [
+        301,
+        "Piotr Polak",
+        "PiS",
+        "YES"
+      ],
+      [
+        490,
+        "Michał Połuboczek",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        302,
+        "Agnieszka Pomaska",
+        "KO",
+        "YES"
+      ],
+      [
+        482,
+        "Mariusz Popielarz",
+        "KO",
+        "YES"
+      ],
+      [
+        303,
+        "Marcin Porzucek",
+        "PiS",
+        "YES"
+      ],
+      [
+        306,
+        "Grzegorz Puda",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        307,
+        "Michał Pyrzyk",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        308,
+        "Renata Rak",
+        "KO",
+        "YES"
+      ],
+      [
+        309,
+        "Ireneusz Raś",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        310,
+        "Zbigniew Rau",
+        "PiS",
+        "YES"
+      ],
+      [
+        483,
+        "Magdalena Roguska",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        311,
+        "Marcin Romanowski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        492,
+        "Rafał Romanowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        312,
+        "Bartosz Romowicz",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        313,
+        "Monika Rosa",
+        "KO",
+        "YES"
+      ],
+      [
+        314,
+        "Wiesław Różyński",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        315,
+        "Urszula Rusecka",
+        "PiS",
+        "YES"
+      ],
+      [
+        317,
+        "Jakub Rutnicki",
+        "KO",
+        "YES"
+      ],
+      [
+        318,
+        "Paweł Rychlik",
+        "RozwojPlus",
+        "NO"
+      ],
+      [
+        319,
+        "Marek Rząsa",
+        "KO",
+        "YES"
+      ],
+      [
+        320,
+        "Jarosław Rzepa",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        497,
+        "Tomasz Rzymkowski",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        321,
+        "Jarosław Sachajko",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        322,
+        "Paweł Sałek",
+        "PiS",
+        "YES"
+      ],
+      [
+        324,
+        "Tadeusz Samborski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        325,
+        "Jacek Sasin",
+        "PiS",
+        "YES"
+      ],
+      [
+        326,
+        "Marek Sawicki",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        327,
+        "Ewa Schädler",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        329,
+        "Anna Schmidt",
+        "PiS",
+        "YES"
+      ],
+      [
+        330,
+        "Łukasz Schreiber",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        331,
+        "Jarosław Sellin",
+        "PiS",
+        "YES"
+      ],
+      [
+        332,
+        "Olga Semeniuk-Patkowska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        333,
+        "Edward Siarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        334,
+        "Krystyna Sibińska",
+        "KO",
+        "YES"
+      ],
+      [
+        335,
+        "Czesław Siekierski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        336,
+        "Rafał Siemaszko",
+        "KO",
+        "YES"
+      ],
+      [
+        337,
+        "Tomasz Siemoniak",
+        "KO",
+        "YES"
+      ],
+      [
+        339,
+        "Arkadiusz Sikora",
+        "Lewica",
+        "YES"
+      ],
+      [
+        340,
+        "Włodzimierz Skalik",
+        "Konfederacja_KP",
+        "ABSTAIN"
+      ],
+      [
+        341,
+        "Marcin Skonieczka",
+        "Centrum",
+        "YES"
+      ],
+      [
+        342,
+        "Krystyna Skowrońska",
+        "KO",
+        "YES"
+      ],
+      [
+        343,
+        "Sławomir Skwarek",
+        "PiS",
+        "YES"
+      ],
+      [
+        344,
+        "Waldemar Sługocki",
+        "KO",
+        "YES"
+      ],
+      [
+        345,
+        "Weronika Smarduch",
+        "KO",
+        "YES"
+      ],
+      [
+        493,
+        "Henryk Smolarz",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        346,
+        "Kazimierz Smoliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        347,
+        "Anna Sobolak",
+        "KO",
+        "YES"
+      ],
+      [
+        348,
+        "Krzysztof Sobolewski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        350,
+        "Agnieszka Soin",
+        "PiS",
+        "YES"
+      ],
+      [
+        351,
+        "Zbigniew Sosnowski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        352,
+        "Marek Sowa",
+        "KO",
+        "YES"
+      ],
+      [
+        353,
+        "Katarzyna Sójka",
+        "PiS",
+        "YES"
+      ],
+      [
+        354,
+        "Magdalena Sroka",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        355,
+        "Mirosława Stachowiak-Różecka",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        467,
+        "Katarzyna Stachowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        356,
+        "Dariusz Stefaniuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        357,
+        "Franciszek Sterczewski",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        484,
+        "Marta Stożek",
+        "Razem",
+        "YES"
+      ],
+      [
+        358,
+        "Piotr Strach",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        498,
+        "Marek Subocz",
+        "PiS",
+        "YES"
+      ],
+      [
+        359,
+        "Mirosław Suchoń",
+        "Centrum",
+        "YES"
+      ],
+      [
+        360,
+        "Marek Suski",
+        "PiS",
+        "YES"
+      ],
+      [
+        361,
+        "Paweł Suski",
+        "KO",
+        "YES"
+      ],
+      [
+        362,
+        "Artur Szałabawka",
+        "PiS",
+        "YES"
+      ],
+      [
+        363,
+        "Wojciech Szarama",
+        "PiS",
+        "YES"
+      ],
+      [
+        364,
+        "Wiesław Szczepański",
+        "Lewica",
+        "YES"
+      ],
+      [
+        366,
+        "Krzysztof Szczucki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        367,
+        "Józefa Szczurek-Żelazko",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        369,
+        "Andrzej Szejna",
+        "Lewica",
+        "YES"
+      ],
+      [
+        370,
+        "Andrzej Szewiński",
+        "KO",
+        "YES"
+      ],
+      [
+        371,
+        "Adam Szłapka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        372,
+        "Henryk Szopiński",
+        "KO",
+        "YES"
+      ],
+      [
+        373,
+        "Paweł Szrot",
+        "PiS",
+        "YES"
+      ],
+      [
+        374,
+        "Krystyna Szumilas",
+        "KO",
+        "YES"
+      ],
+      [
+        375,
+        "Stanisław Szwed",
+        "PiS",
+        "YES"
+      ],
+      [
+        376,
+        "Ewa Szymanowska",
+        "Centrum",
+        "YES"
+      ],
+      [
+        485,
+        "Krzysztof Szymański",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        377,
+        "Tomasz Szymański",
+        "KO",
+        "YES"
+      ],
+      [
+        378,
+        "Szymon Szynkowski vel Sęk",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        379,
+        "Łukasz Ściebiorowski",
+        "KO",
+        "YES"
+      ],
+      [
+        380,
+        "Agnieszka Ścigaj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        381,
+        "Andrzej Śliwka",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        382,
+        "Paweł Śliz",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        384,
+        "Jacek Świat",
+        "PiS",
+        "YES"
+      ],
+      [
+        385,
+        "Apoloniusz Tajner",
+        "KO",
+        "YES"
+      ],
+      [
+        386,
+        "Krzysztof Tchórzewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        387,
+        "Robert Telus",
+        "PiS",
+        "YES"
+      ],
+      [
+        388,
+        "Ryszard Terlecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        389,
+        "Tadeusz Tomaszewski",
+        "Lewica",
+        "YES"
+      ],
+      [
+        486,
+        "Włodzimierz Tomaszewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        390,
+        "Jacek Tomczak",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        391,
+        "Wioleta Tomczak",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        392,
+        "Cezary Tomczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        487,
+        "Maciej Tomczykiewicz",
+        "KO",
+        "YES"
+      ],
+      [
+        393,
+        "Stanisław Tomczyszyn",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        394,
+        "Małgorzata Tracz",
+        "KO",
+        "YES"
+      ],
+      [
+        395,
+        "Tomasz Trela",
+        "Lewica",
+        "YES"
+      ],
+      [
+        396,
+        "Krzysztof Truskolaski",
+        "KO",
+        "YES"
+      ],
+      [
+        397,
+        "Krzysztof Tuduj",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        398,
+        "Sylwester Tułajew",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        399,
+        "Witold Tumanowicz",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        400,
+        "Donald Tusk",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        402,
+        "Katarzyna Ueberhan",
+        "Lewica",
+        "YES"
+      ],
+      [
+        403,
+        "Jarosław Urbaniak",
+        "KO",
+        "YES"
+      ],
+      [
+        404,
+        "Piotr Uruski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        405,
+        "Piotr Uściński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        425,
+        "Aleksandra Uznańska-Wiśniewska",
+        "KO",
+        "YES"
+      ],
+      [
+        406,
+        "Jarosław Wałęsa",
+        "KO",
+        "YES"
+      ],
+      [
+        407,
+        "Marcin Warchoł",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        408,
+        "Robert Wardzała",
+        "KO",
+        "YES"
+      ],
+      [
+        409,
+        "Robert Warwas",
+        "PiS",
+        "YES"
+      ],
+      [
+        410,
+        "Jan Warzecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        411,
+        "Małgorzata Wassermann",
+        "PiS",
+        "YES"
+      ],
+      [
+        412,
+        "Michał Wawer",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        415,
+        "Rafał Weber",
+        "PiS",
+        "YES"
+      ],
+      [
+        416,
+        "Marek Wesoły",
+        "PiS",
+        "YES"
+      ],
+      [
+        417,
+        "Joanna Wicha",
+        "Lewica",
+        "YES"
+      ],
+      [
+        418,
+        "Patryk Wicher",
+        "PiS",
+        "YES"
+      ],
+      [
+        419,
+        "Dariusz Wieczorek",
+        "Lewica",
+        "YES"
+      ],
+      [
+        420,
+        "Jarosław Wieczorek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        421,
+        "Monika Wielichowska",
+        "KO",
+        "YES"
+      ],
+      [
+        422,
+        "Ryszard Wilk",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        423,
+        "Teresa Wilk",
+        "PiS",
+        "YES"
+      ],
+      [
+        424,
+        "Przemysław Wipler",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        426,
+        "Adrian Witczak",
+        "KO",
+        "YES"
+      ],
+      [
+        427,
+        "Mariusz Witczak",
+        "KO",
+        "YES"
+      ],
+      [
+        428,
+        "Elżbieta Witek",
+        "PiS",
+        "YES"
+      ],
+      [
+        429,
+        "Przemysław Witek",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        430,
+        "Kamil Wnuk",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        431,
+        "Anna Wojciechowska",
+        "KO",
+        "YES"
+      ],
+      [
+        432,
+        "Agnieszka Wojciechowska van Heukelom",
+        "PiS",
+        "YES"
+      ],
+      [
+        433,
+        "Agata Wojtyszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        434,
+        "Bogusław Wołoszański",
+        "KO",
+        "YES"
+      ],
+      [
+        435,
+        "Michał Woś",
+        "PiS",
+        "YES"
+      ],
+      [
+        436,
+        "Grzegorz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        437,
+        "Tadeusz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        438,
+        "Michał Wójcik",
+        "PiS",
+        "YES"
+      ],
+      [
+        439,
+        "Maciej Wróbel",
+        "KO",
+        "YES"
+      ],
+      [
+        440,
+        "Bartłomiej Wróblewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        441,
+        "Paweł Zalewski",
+        "niez.",
+        "YES"
+      ],
+      [
+        442,
+        "Adrian Zandberg",
+        "Razem",
+        "YES"
+      ],
+      [
+        443,
+        "Andrzej Zapałowski",
+        "Konfederacja",
+        "ABSTAIN"
+      ],
+      [
+        444,
+        "Bartosz Zawieja",
+        "KO",
+        "YES"
+      ],
+      [
+        445,
+        "Marcelina Zawisza",
+        "Razem",
+        "YES"
+      ],
+      [
+        446,
+        "Sławomir Zawiślak",
+        "Konfederacja_KP",
+        "ABSTAIN"
+      ],
+      [
+        448,
+        "Witold Zembaczyński",
+        "KO",
+        "YES"
+      ],
+      [
+        449,
+        "Piotr Zgorzelski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        450,
+        "Zbigniew Ziejewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        451,
+        "Urszula Zielińska",
+        "KO",
+        "YES"
+      ],
+      [
+        452,
+        "Jarosław Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        453,
+        "Tomasz Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        454,
+        "Jolanta Zięba-Gzik",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        455,
+        "Tomasz Zimoch",
+        "niez.",
+        "YES"
+      ],
+      [
+        456,
+        "Zbigniew Ziobro",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        457,
+        "Wojciech Zubowski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        458,
+        "Ireneusz Zyska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        459,
+        "Bożena Żelazowska",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        460,
+        "Anna Żukowska",
+        "Lewica",
+        "ABSENT"
+      ]
+    ],
+    "72-1": [
+      [
+        1,
+        "Andrzej Adamczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        2,
+        "Piotr Adamowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        4,
+        "Waldemar Andzel",
+        "PiS",
+        "YES"
+      ],
+      [
+        5,
+        "Dorota Arciszewska-Mielewczyk",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        6,
+        "Jan Ardanowski",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        7,
+        "Iwona Arent",
+        "PiS",
+        "YES"
+      ],
+      [
+        9,
+        "Marek Ast",
+        "PiS",
+        "YES"
+      ],
+      [
+        10,
+        "Urszula Augustyn",
+        "KO",
+        "YES"
+      ],
+      [
+        11,
+        "Piotr Babinetz",
+        "PiS",
+        "YES"
+      ],
+      [
+        461,
+        "Anna Baluch",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        12,
+        "Ryszard Bartosik",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        13,
+        "Władysław Bartoszewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        14,
+        "Barbara Bartuś",
+        "PiS",
+        "YES"
+      ],
+      [
+        15,
+        "Paweł Bejda",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        16,
+        "Konrad Berkowicz",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        17,
+        "Sylwia Bielawska",
+        "KO",
+        "YES"
+      ],
+      [
+        18,
+        "Marek Biernacki",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        19,
+        "Paweł Bliźniuk",
+        "KO",
+        "YES"
+      ],
+      [
+        20,
+        "Mariusz Błaszczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        21,
+        "Mateusz Bochenek",
+        "KO",
+        "YES"
+      ],
+      [
+        22,
+        "Rafał Bochenek",
+        "PiS",
+        "YES"
+      ],
+      [
+        23,
+        "Izabela Bodnar",
+        "Centrum",
+        "YES"
+      ],
+      [
+        24,
+        "Jacek Bogucki",
+        "PiS",
+        "YES"
+      ],
+      [
+        26,
+        "Krzysztof Bojarski",
+        "KO",
+        "YES"
+      ],
+      [
+        27,
+        "Joanna Borowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        499,
+        "Bożena Borowiec",
+        "Lewica",
+        "YES"
+      ],
+      [
+        28,
+        "Kamil Bortniczuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        29,
+        "Piotr Borys",
+        "KO",
+        "YES"
+      ],
+      [
+        30,
+        "Bożena Borys-Szopa",
+        "PiS",
+        "YES"
+      ],
+      [
+        31,
+        "Marcin Bosacki",
+        "KO",
+        "YES"
+      ],
+      [
+        32,
+        "Karina Bosak",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        33,
+        "Krzysztof Bosak",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        36,
+        "Agnieszka Buczyńska",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        39,
+        "Elżbieta Burkiewicz",
+        "Centrum",
+        "YES"
+      ],
+      [
+        40,
+        "Lidia Burzyńska",
+        "PiS",
+        "YES"
+      ],
+      [
+        41,
+        "Marek Chmielewski",
+        "KO",
+        "YES"
+      ],
+      [
+        42,
+        "Zbigniew Chmielowiec",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        43,
+        "Artur Chojecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        44,
+        "Kazimierz Choma",
+        "PiS",
+        "YES"
+      ],
+      [
+        45,
+        "Dominika Chorosińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        46,
+        "Tadeusz Chrzan",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        47,
+        "Alicja Chybicka",
+        "KO",
+        "YES"
+      ],
+      [
+        48,
+        "Anna Cicholska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        49,
+        "Janusz Cichoń",
+        "KO",
+        "YES"
+      ],
+      [
+        50,
+        "Krzysztof Ciecióra",
+        "PiS",
+        "YES"
+      ],
+      [
+        51,
+        "Janusz Cieszyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        52,
+        "Michał Cieślak",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        53,
+        "Żaneta Cwalina-Śliwowska",
+        "Centrum",
+        "YES"
+      ],
+      [
+        54,
+        "Krzysztof Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        55,
+        "Witold Czarnecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        56,
+        "Przemysław Czarnek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        57,
+        "Arkadiusz Czartoryski",
+        "PiS",
+        "YES"
+      ],
+      [
+        58,
+        "Włodzimierz Czarzasty",
+        "Lewica",
+        "YES"
+      ],
+      [
+        468,
+        "Lidia Czechak",
+        "PiS",
+        "YES"
+      ],
+      [
+        59,
+        "Jacek Czerniak",
+        "Lewica",
+        "YES"
+      ],
+      [
+        60,
+        "Zofia Czernow",
+        "KO",
+        "YES"
+      ],
+      [
+        61,
+        "Anita Czerwińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        62,
+        "Katarzyna Czochara",
+        "PiS",
+        "YES"
+      ],
+      [
+        63,
+        "Sławomir Ćwik",
+        "Centrum",
+        "YES"
+      ],
+      [
+        64,
+        "Władysław Dajczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        65,
+        "Anna Dąbrowska-Banaszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        66,
+        "Zbigniew Dolata",
+        "PiS",
+        "YES"
+      ],
+      [
+        67,
+        "Barbara Dolniak",
+        "KO",
+        "YES"
+      ],
+      [
+        68,
+        "Andrzej Domański",
+        "KO",
+        "YES"
+      ],
+      [
+        69,
+        "Bartłomiej Dorywalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        70,
+        "Robert Dowhan",
+        "KO",
+        "YES"
+      ],
+      [
+        71,
+        "Przemysław Drabek",
+        "PiS",
+        "YES"
+      ],
+      [
+        72,
+        "Elżbieta Duda",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        74,
+        "Adam Dziedzic",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        75,
+        "Jan Dziedziczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        76,
+        "Agnieszka Dziemianowicz-Bąk",
+        "Lewica",
+        "YES"
+      ],
+      [
+        77,
+        "Magdalena Filiks",
+        "KO",
+        "YES"
+      ],
+      [
+        78,
+        "Magdalena Filipek-Sobczak",
+        "PiS",
+        "YES"
+      ],
+      [
+        79,
+        "Radosław Fogiel",
+        "PiS",
+        "YES"
+      ],
+      [
+        80,
+        "Bronisław Foltyn",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        81,
+        "Roman Fritz",
+        "Konfederacja_KP",
+        "NO"
+      ],
+      [
+        82,
+        "Joanna Frydrych",
+        "KO",
+        "YES"
+      ],
+      [
+        83,
+        "Konrad Frysztak",
+        "KO",
+        "YES"
+      ],
+      [
+        84,
+        "Patryk Gabriel",
+        "KO",
+        "YES"
+      ],
+      [
+        85,
+        "Krzysztof Gadowski",
+        "KO",
+        "YES"
+      ],
+      [
+        86,
+        "Aleksandra Gajewska",
+        "KO",
+        "YES"
+      ],
+      [
+        87,
+        "Kinga Gajewska",
+        "KO",
+        "YES"
+      ],
+      [
+        88,
+        "Elżbieta Gapińska",
+        "KO",
+        "YES"
+      ],
+      [
+        90,
+        "Krzysztof Gawkowski",
+        "Lewica",
+        "YES"
+      ],
+      [
+        91,
+        "Zdzisław Gawlik",
+        "KO",
+        "YES"
+      ],
+      [
+        92,
+        "Andrzej Gawron",
+        "PiS",
+        "YES"
+      ],
+      [
+        93,
+        "Grzegorz Gaża",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        94,
+        "Elżbieta Gelert",
+        "KO",
+        "YES"
+      ],
+      [
+        95,
+        "Anna Gembicka",
+        "PiS",
+        "YES"
+      ],
+      [
+        96,
+        "Artur Gierada",
+        "KO",
+        "YES"
+      ],
+      [
+        97,
+        "Roman Giertych",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        98,
+        "Włodzisław Giziński",
+        "KO",
+        "YES"
+      ],
+      [
+        99,
+        "Szymon Giżyński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        100,
+        "Piotr Gliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        101,
+        "Tomasz Głogowski",
+        "KO",
+        "YES"
+      ],
+      [
+        102,
+        "Piotr Głowski",
+        "KO",
+        "YES"
+      ],
+      [
+        103,
+        "Marta Golbik",
+        "KO",
+        "YES"
+      ],
+      [
+        104,
+        "Małgorzata Golińska",
+        "PiS",
+        "YES"
+      ],
+      [
+        105,
+        "Kazimierz Gołojuch",
+        "PiS",
+        "YES"
+      ],
+      [
+        106,
+        "Adam Gomoła",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        107,
+        "Robert Gontarz",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        108,
+        "Stanisław Gorczyca",
+        "KO",
+        "YES"
+      ],
+      [
+        109,
+        "Mariusz Gosek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        110,
+        "Daria Gosek-Popiołek",
+        "Lewica",
+        "YES"
+      ],
+      [
+        112,
+        "Piotr Górnikiewicz",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        113,
+        "Agnieszka Górska",
+        "PiS",
+        "YES"
+      ],
+      [
+        114,
+        "Krzysztof Grabczuk",
+        "KO",
+        "YES"
+      ],
+      [
+        115,
+        "Jan Grabiec",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        116,
+        "Marcin Grabowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        117,
+        "Michał Gramatyka",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        118,
+        "Małgorzata Gromadzka",
+        "KO",
+        "YES"
+      ],
+      [
+        119,
+        "Marek Gróbarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        469,
+        "Barbara Grygorcewicz",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        120,
+        "Andrzej Grzyb",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        121,
+        "Andrzej Gut-Mostowy",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        122,
+        "Kazimierz Gwiazdowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        123,
+        "Marcin Gwóźdź",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        124,
+        "Marek Gzik",
+        "KO",
+        "YES"
+      ],
+      [
+        125,
+        "Krzysztof Habura",
+        "KO",
+        "YES"
+      ],
+      [
+        126,
+        "Agnieszka Hanajczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        127,
+        "Iwona Hartwich",
+        "KO",
+        "YES"
+      ],
+      [
+        128,
+        "Paulina Hennig-Kloska",
+        "Centrum",
+        "YES"
+      ],
+      [
+        130,
+        "Czesław Hoc",
+        "PiS",
+        "YES"
+      ],
+      [
+        131,
+        "Zbigniew Hoffmann",
+        "PiS",
+        "YES"
+      ],
+      [
+        132,
+        "Marek Hok",
+        "KO",
+        "YES"
+      ],
+      [
+        470,
+        "Bożenna Hołownia",
+        "Polska2050",
+        "ABSENT"
+      ],
+      [
+        133,
+        "Szymon Hołownia",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        134,
+        "Marcin Horała",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        135,
+        "Łukasz Horbatowski",
+        "KO",
+        "YES"
+      ],
+      [
+        136,
+        "Paweł Hreniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        137,
+        "Paweł Jabłoński",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        495,
+        "Michał Jach",
+        "PiS",
+        "YES"
+      ],
+      [
+        138,
+        "Klaudia Jachira",
+        "Centrum",
+        "YES"
+      ],
+      [
+        494,
+        "Robert Jagła",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        139,
+        "Marek Jakubiak",
+        "RozwojPlus",
+        "NO"
+      ],
+      [
+        140,
+        "Maria Janyska",
+        "KO",
+        "YES"
+      ],
+      [
+        141,
+        "Michał Jaros",
+        "KO",
+        "YES"
+      ],
+      [
+        142,
+        "Patryk Jaskulski",
+        "KO",
+        "YES"
+      ],
+      [
+        465,
+        "Dominik Jaśkowiec",
+        "KO",
+        "YES"
+      ],
+      [
+        143,
+        "Danuta Jazłowiecka",
+        "KO",
+        "YES"
+      ],
+      [
+        145,
+        "Marcin Józefaciuk",
+        "niez.",
+        "ABSTAIN"
+      ],
+      [
+        146,
+        "Norbert Kaczmarczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        147,
+        "Filip Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        148,
+        "Jarosław Kaczyński",
+        "PiS",
+        "YES"
+      ],
+      [
+        149,
+        "Piotr Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        150,
+        "Sebastian Kaleta",
+        "PiS",
+        "YES"
+      ],
+      [
+        151,
+        "Mariusz Kałużny",
+        "PiS",
+        "YES"
+      ],
+      [
+        153,
+        "Piotr Kandyba",
+        "KO",
+        "YES"
+      ],
+      [
+        154,
+        "Jan Kanthak",
+        "PiS",
+        "YES"
+      ],
+      [
+        155,
+        "Fryderyk Kapinos",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        156,
+        "Jacek Karnowski",
+        "KO",
+        "YES"
+      ],
+      [
+        157,
+        "Iwona Karolewska",
+        "KO",
+        "YES"
+      ],
+      [
+        158,
+        "Rafał Kasprzyk",
+        "Centrum",
+        "YES"
+      ],
+      [
+        159,
+        "Henryk Kiepura",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        161,
+        "Katarzyna Kierzek-Koperska",
+        "KO",
+        "YES"
+      ],
+      [
+        162,
+        "Dariusz Klimczak",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        163,
+        "Joanna Kluzik-Rostkowska",
+        "KO",
+        "YES"
+      ],
+      [
+        164,
+        "Agnieszka Kłopotek",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        165,
+        "Łukasz Kmita",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        167,
+        "Maria Koc",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        168,
+        "Ewa Kołodziej",
+        "KO",
+        "YES"
+      ],
+      [
+        169,
+        "Magdalena Kołodziejczak",
+        "KO",
+        "YES"
+      ],
+      [
+        170,
+        "Michał Kołodziejczak",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        171,
+        "Rafał Komarewicz",
+        "niez.",
+        "YES"
+      ],
+      [
+        172,
+        "Maciej Konieczny",
+        "Razem",
+        "YES"
+      ],
+      [
+        173,
+        "Zbigniew Konwiński",
+        "KO",
+        "YES"
+      ],
+      [
+        174,
+        "Władysław Kosiniak-Kamysz",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        175,
+        "Tomasz Kostuś",
+        "KO",
+        "YES"
+      ],
+      [
+        176,
+        "Andrzej Kosztowniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        471,
+        "Urszula Koszutska",
+        "KO",
+        "YES"
+      ],
+      [
+        491,
+        "Aleksandra Kot",
+        "KO",
+        "YES"
+      ],
+      [
+        177,
+        "Katarzyna Kotula",
+        "Lewica",
+        "YES"
+      ],
+      [
+        178,
+        "Paweł Kowal",
+        "KO",
+        "YES"
+      ],
+      [
+        472,
+        "Piotr Kowal",
+        "Lewica",
+        "YES"
+      ],
+      [
+        179,
+        "Henryk Kowalczyk",
+        "PiS",
+        "YES"
+      ],
+      [
+        180,
+        "Janusz Kowalski",
+        "niez.",
+        "NO"
+      ],
+      [
+        473,
+        "Michał Kowalski",
+        "PiS",
+        "YES"
+      ],
+      [
+        181,
+        "Bartosz Kownacki",
+        "PiS",
+        "YES"
+      ],
+      [
+        182,
+        "Iwona Kozłowska",
+        "KO",
+        "YES"
+      ],
+      [
+        474,
+        "Maria Koźlakiewicz",
+        "KO",
+        "YES"
+      ],
+      [
+        488,
+        "Jarosław Krajewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        183,
+        "Stefan Krajewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        184,
+        "Wiesław Krajewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        185,
+        "Leonard Krasulski",
+        "PiS",
+        "YES"
+      ],
+      [
+        186,
+        "Iwona Krawczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        187,
+        "Michał Krawczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        188,
+        "Robert Kropiwnicki",
+        "KO",
+        "YES"
+      ],
+      [
+        189,
+        "Piotr Król",
+        "PiS",
+        "YES"
+      ],
+      [
+        190,
+        "Wojciech Król",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        475,
+        "Katarzyna Królak",
+        "KO",
+        "YES"
+      ],
+      [
+        191,
+        "Anna Krupka",
+        "PiS",
+        "YES"
+      ],
+      [
+        192,
+        "Andrzej Kryj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        193,
+        "Mariusz Krystian",
+        "PiS",
+        "YES"
+      ],
+      [
+        194,
+        "Marek Krząkała",
+        "KO",
+        "YES"
+      ],
+      [
+        195,
+        "Adam Krzemiński",
+        "KO",
+        "YES"
+      ],
+      [
+        196,
+        "Henryka Krzywonos-Strycharska",
+        "KO",
+        "YES"
+      ],
+      [
+        197,
+        "Krzysztof Kubów",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        198,
+        "Anita Kucharska-Dziedzic",
+        "Lewica",
+        "YES"
+      ],
+      [
+        199,
+        "Marek Kuchciński",
+        "PiS",
+        "YES"
+      ],
+      [
+        200,
+        "Paweł Kukiz",
+        "Demokracja",
+        "ABSENT"
+      ],
+      [
+        201,
+        "Marcin Kulasek",
+        "Lewica",
+        "YES"
+      ],
+      [
+        476,
+        "Wioletta Kulpa",
+        "PiS",
+        "YES"
+      ],
+      [
+        202,
+        "Maria Kurowska",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        203,
+        "Władysław Kurowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        204,
+        "Zbigniew Kuźmiuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        205,
+        "Anna Kwiecień",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        206,
+        "Piotr Lachowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        207,
+        "Stanisław Lamczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        208,
+        "Maciej Lasek",
+        "KO",
+        "YES"
+      ],
+      [
+        209,
+        "Gabriela Lenartowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        210,
+        "Ewa Leniart",
+        "PiS",
+        "YES"
+      ],
+      [
+        211,
+        "Aleksandra Leo",
+        "Centrum",
+        "YES"
+      ],
+      [
+        212,
+        "Izabela Leszczyna",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        213,
+        "Joanna Lichocka",
+        "PiS",
+        "YES"
+      ],
+      [
+        214,
+        "Krzysztof Lipiec",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        489,
+        "Bożena Lisowska",
+        "KO",
+        "YES"
+      ],
+      [
+        216,
+        "Grzegorz Lorek",
+        "PiS",
+        "YES"
+      ],
+      [
+        217,
+        "Radosław Lubczyk",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        218,
+        "Katarzyna Lubnauer",
+        "KO",
+        "YES"
+      ],
+      [
+        219,
+        "Adam Luboński",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        220,
+        "Artur Łącki",
+        "KO",
+        "YES"
+      ],
+      [
+        221,
+        "Alicja Łepkowska-Gołaś",
+        "KO",
+        "YES"
+      ],
+      [
+        222,
+        "Dorota Łoboda",
+        "KO",
+        "YES"
+      ],
+      [
+        462,
+        "Magdalena Łośko",
+        "KO",
+        "YES"
+      ],
+      [
+        464,
+        "Alicja Łuczak",
+        "KO",
+        "YES"
+      ],
+      [
+        223,
+        "Krystian Łuczak",
+        "KO",
+        "YES"
+      ],
+      [
+        224,
+        "Sebastian Łukaszewicz",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        225,
+        "Marzena Machałek",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        226,
+        "Antoni Macierewicz",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        477,
+        "Grzegorz Macko",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        228,
+        "Ewa Malik",
+        "PiS",
+        "YES"
+      ],
+      [
+        229,
+        "Mirosław Maliszewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        230,
+        "Maciej Małecki",
+        "PiS",
+        "YES"
+      ],
+      [
+        231,
+        "Arkadiusz Marchewka",
+        "KO",
+        "YES"
+      ],
+      [
+        233,
+        "Dorota Marek",
+        "KO",
+        "YES"
+      ],
+      [
+        466,
+        "Paweł Masełko",
+        "KO",
+        "YES"
+      ],
+      [
+        234,
+        "Dariusz Matecki",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        235,
+        "Jerzy Materna",
+        "PiS",
+        "YES"
+      ],
+      [
+        236,
+        "Grzegorz Matusiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        237,
+        "Katarzyna Matusik-Lipiec",
+        "KO",
+        "YES"
+      ],
+      [
+        238,
+        "Marek Matuszewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        239,
+        "Paulina Matysiak",
+        "niez.",
+        "ABSENT"
+      ],
+      [
+        240,
+        "Łukasz Mejza",
+        "niez.",
+        "YES"
+      ],
+      [
+        241,
+        "Sławomir Mentzen",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        478,
+        "Jerzy Meysztowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        479,
+        "Krzysztof Mieszkowski",
+        "KO",
+        "YES"
+      ],
+      [
+        242,
+        "Anna Milczanowska",
+        "PiS",
+        "YES"
+      ],
+      [
+        243,
+        "Daniel Milewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        246,
+        "Mateusz Morawiecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        247,
+        "Jan Mosiński",
+        "PiS",
+        "YES"
+      ],
+      [
+        248,
+        "Michał Moskal",
+        "PiS",
+        "YES"
+      ],
+      [
+        249,
+        "Czesław Mroczek",
+        "KO",
+        "YES"
+      ],
+      [
+        250,
+        "Aleksander Mrówczyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        252,
+        "Joanna Mucha",
+        "niez.",
+        "ABSTAIN"
+      ],
+      [
+        254,
+        "Krzysztof Mulawa",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        256,
+        "Arkadiusz Myrcha",
+        "KO",
+        "YES"
+      ],
+      [
+        257,
+        "Grzegorz Napieralski",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        258,
+        "Dorota Niedziela",
+        "KO",
+        "YES"
+      ],
+      [
+        259,
+        "Jacek Niedźwiedzki",
+        "KO",
+        "YES"
+      ],
+      [
+        260,
+        "Małgorzata Niemczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        261,
+        "Jolanta Niezgodzka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        262,
+        "Sławomir Nitras",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        263,
+        "Barbara Nowacka",
+        "KO",
+        "YES"
+      ],
+      [
+        264,
+        "Maja Nowak",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        265,
+        "Tomasz Nowak",
+        "KO",
+        "YES"
+      ],
+      [
+        266,
+        "Wanda Nowicka",
+        "Lewica",
+        "ABSENT"
+      ],
+      [
+        267,
+        "Urszula Nowogórska",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        269,
+        "Marcin Ociepa",
+        "PiS",
+        "YES"
+      ],
+      [
+        270,
+        "Marzena Okła-Drewnowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        271,
+        "Barbara Okuła",
+        "Centrum",
+        "YES"
+      ],
+      [
+        496,
+        "Bogumiła Olbryś",
+        "PiS",
+        "YES"
+      ],
+      [
+        272,
+        "Barbara Oliwiecka",
+        "Centrum",
+        "YES"
+      ],
+      [
+        273,
+        "Dorota Olko",
+        "Lewica",
+        "YES"
+      ],
+      [
+        274,
+        "Paweł Olszewski",
+        "KO",
+        "YES"
+      ],
+      [
+        275,
+        "Mirosław Orliński",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        276,
+        "Łukasz Osmalak",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        277,
+        "Katarzyna Osos",
+        "KO",
+        "YES"
+      ],
+      [
+        278,
+        "Jacek Osuch",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        480,
+        "Anna Paluch",
+        "PiS",
+        "YES"
+      ],
+      [
+        280,
+        "Teresa Pamuła",
+        "PiS",
+        "YES"
+      ],
+      [
+        281,
+        "Paweł Papke",
+        "KO",
+        "YES"
+      ],
+      [
+        282,
+        "Urszula Pasławska",
+        "PSL-TD",
+        "ABSENT"
+      ],
+      [
+        283,
+        "Krzysztof Paszyk",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        284,
+        "Karolina Pawliczak",
+        "KO",
+        "YES"
+      ],
+      [
+        463,
+        "Monika Pawłowska",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        285,
+        "Bartłomiej Pejo",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        286,
+        "Ryszard Petru",
+        "Centrum",
+        "YES"
+      ],
+      [
+        287,
+        "Małgorzata Pępek",
+        "KO",
+        "YES"
+      ],
+      [
+        481,
+        "Krzysztof Piątkowski",
+        "KO",
+        "YES"
+      ],
+      [
+        288,
+        "Bolesław Piecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        289,
+        "Grzegorz Piechowiak",
+        "PiS",
+        "YES"
+      ],
+      [
+        290,
+        "Anna Pieczarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        291,
+        "Katarzyna Piekarska",
+        "KO",
+        "YES"
+      ],
+      [
+        292,
+        "Norbert Pietrykowski",
+        "Centrum",
+        "YES"
+      ],
+      [
+        293,
+        "Lucjan Pietrzczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        294,
+        "Dariusz Piontkowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        295,
+        "Kazimierz Plocke",
+        "KO",
+        "YES"
+      ],
+      [
+        296,
+        "Grzegorz Płaczek",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        297,
+        "Kacper Płażyński",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        298,
+        "Szymon Pogoda",
+        "PiS",
+        "YES"
+      ],
+      [
+        299,
+        "Jerzy Polaczek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        300,
+        "Elżbieta Polak",
+        "KO",
+        "YES"
+      ],
+      [
+        301,
+        "Piotr Polak",
+        "PiS",
+        "YES"
+      ],
+      [
+        490,
+        "Michał Połuboczek",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        302,
+        "Agnieszka Pomaska",
+        "KO",
+        "YES"
+      ],
+      [
+        482,
+        "Mariusz Popielarz",
+        "KO",
+        "YES"
+      ],
+      [
+        303,
+        "Marcin Porzucek",
+        "PiS",
+        "YES"
+      ],
+      [
+        306,
+        "Grzegorz Puda",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        307,
+        "Michał Pyrzyk",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        308,
+        "Renata Rak",
+        "KO",
+        "YES"
+      ],
+      [
+        309,
+        "Ireneusz Raś",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        310,
+        "Zbigniew Rau",
+        "PiS",
+        "YES"
+      ],
+      [
+        483,
+        "Magdalena Roguska",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        311,
+        "Marcin Romanowski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        492,
+        "Rafał Romanowski",
+        "PiS",
+        "YES"
+      ],
+      [
+        312,
+        "Bartosz Romowicz",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        313,
+        "Monika Rosa",
+        "KO",
+        "YES"
+      ],
+      [
+        314,
+        "Wiesław Różyński",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        315,
+        "Urszula Rusecka",
+        "PiS",
+        "YES"
+      ],
+      [
+        317,
+        "Jakub Rutnicki",
+        "KO",
+        "YES"
+      ],
+      [
+        318,
+        "Paweł Rychlik",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        319,
+        "Marek Rząsa",
+        "KO",
+        "YES"
+      ],
+      [
+        320,
+        "Jarosław Rzepa",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        497,
+        "Tomasz Rzymkowski",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        321,
+        "Jarosław Sachajko",
+        "Demokracja",
+        "YES"
+      ],
+      [
+        322,
+        "Paweł Sałek",
+        "PiS",
+        "YES"
+      ],
+      [
+        324,
+        "Tadeusz Samborski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        325,
+        "Jacek Sasin",
+        "PiS",
+        "YES"
+      ],
+      [
+        326,
+        "Marek Sawicki",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        327,
+        "Ewa Schädler",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        329,
+        "Anna Schmidt",
+        "PiS",
+        "YES"
+      ],
+      [
+        330,
+        "Łukasz Schreiber",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        331,
+        "Jarosław Sellin",
+        "PiS",
+        "YES"
+      ],
+      [
+        332,
+        "Olga Semeniuk-Patkowska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        333,
+        "Edward Siarka",
+        "PiS",
+        "YES"
+      ],
+      [
+        334,
+        "Krystyna Sibińska",
+        "KO",
+        "YES"
+      ],
+      [
+        335,
+        "Czesław Siekierski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        336,
+        "Rafał Siemaszko",
+        "KO",
+        "YES"
+      ],
+      [
+        337,
+        "Tomasz Siemoniak",
+        "KO",
+        "YES"
+      ],
+      [
+        339,
+        "Arkadiusz Sikora",
+        "Lewica",
+        "YES"
+      ],
+      [
+        340,
+        "Włodzimierz Skalik",
+        "Konfederacja_KP",
+        "NO"
+      ],
+      [
+        341,
+        "Marcin Skonieczka",
+        "Centrum",
+        "YES"
+      ],
+      [
+        342,
+        "Krystyna Skowrońska",
+        "KO",
+        "YES"
+      ],
+      [
+        343,
+        "Sławomir Skwarek",
+        "PiS",
+        "YES"
+      ],
+      [
+        344,
+        "Waldemar Sługocki",
+        "KO",
+        "YES"
+      ],
+      [
+        345,
+        "Weronika Smarduch",
+        "KO",
+        "YES"
+      ],
+      [
+        493,
+        "Henryk Smolarz",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        346,
+        "Kazimierz Smoliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        347,
+        "Anna Sobolak",
+        "KO",
+        "YES"
+      ],
+      [
+        348,
+        "Krzysztof Sobolewski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        350,
+        "Agnieszka Soin",
+        "PiS",
+        "YES"
+      ],
+      [
+        351,
+        "Zbigniew Sosnowski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        352,
+        "Marek Sowa",
+        "KO",
+        "YES"
+      ],
+      [
+        353,
+        "Katarzyna Sójka",
+        "PiS",
+        "YES"
+      ],
+      [
+        354,
+        "Magdalena Sroka",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        355,
+        "Mirosława Stachowiak-Różecka",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        467,
+        "Katarzyna Stachowicz",
+        "KO",
+        "YES"
+      ],
+      [
+        356,
+        "Dariusz Stefaniuk",
+        "PiS",
+        "YES"
+      ],
+      [
+        357,
+        "Franciszek Sterczewski",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        484,
+        "Marta Stożek",
+        "Razem",
+        "YES"
+      ],
+      [
+        358,
+        "Piotr Strach",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        498,
+        "Marek Subocz",
+        "PiS",
+        "YES"
+      ],
+      [
+        359,
+        "Mirosław Suchoń",
+        "Centrum",
+        "YES"
+      ],
+      [
+        360,
+        "Marek Suski",
+        "PiS",
+        "YES"
+      ],
+      [
+        361,
+        "Paweł Suski",
+        "KO",
+        "YES"
+      ],
+      [
+        362,
+        "Artur Szałabawka",
+        "PiS",
+        "YES"
+      ],
+      [
+        363,
+        "Wojciech Szarama",
+        "PiS",
+        "YES"
+      ],
+      [
+        364,
+        "Wiesław Szczepański",
+        "Lewica",
+        "YES"
+      ],
+      [
+        366,
+        "Krzysztof Szczucki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        367,
+        "Józefa Szczurek-Żelazko",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        369,
+        "Andrzej Szejna",
+        "Lewica",
+        "YES"
+      ],
+      [
+        370,
+        "Andrzej Szewiński",
+        "KO",
+        "YES"
+      ],
+      [
+        371,
+        "Adam Szłapka",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        372,
+        "Henryk Szopiński",
+        "KO",
+        "YES"
+      ],
+      [
+        373,
+        "Paweł Szrot",
+        "PiS",
+        "YES"
+      ],
+      [
+        374,
+        "Krystyna Szumilas",
+        "KO",
+        "YES"
+      ],
+      [
+        375,
+        "Stanisław Szwed",
+        "PiS",
+        "YES"
+      ],
+      [
+        376,
+        "Ewa Szymanowska",
+        "Centrum",
+        "YES"
+      ],
+      [
+        485,
+        "Krzysztof Szymański",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        377,
+        "Tomasz Szymański",
+        "KO",
+        "YES"
+      ],
+      [
+        378,
+        "Szymon Szynkowski vel Sęk",
+        "RozwojPlus",
+        "ABSENT"
+      ],
+      [
+        379,
+        "Łukasz Ściebiorowski",
+        "KO",
+        "YES"
+      ],
+      [
+        380,
+        "Agnieszka Ścigaj",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        381,
+        "Andrzej Śliwka",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        382,
+        "Paweł Śliz",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        384,
+        "Jacek Świat",
+        "PiS",
+        "YES"
+      ],
+      [
+        385,
+        "Apoloniusz Tajner",
+        "KO",
+        "YES"
+      ],
+      [
+        386,
+        "Krzysztof Tchórzewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        387,
+        "Robert Telus",
+        "PiS",
+        "YES"
+      ],
+      [
+        388,
+        "Ryszard Terlecki",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        389,
+        "Tadeusz Tomaszewski",
+        "Lewica",
+        "YES"
+      ],
+      [
+        486,
+        "Włodzimierz Tomaszewski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        390,
+        "Jacek Tomczak",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        391,
+        "Wioleta Tomczak",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        392,
+        "Cezary Tomczyk",
+        "KO",
+        "YES"
+      ],
+      [
+        487,
+        "Maciej Tomczykiewicz",
+        "KO",
+        "YES"
+      ],
+      [
+        393,
+        "Stanisław Tomczyszyn",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        394,
+        "Małgorzata Tracz",
+        "KO",
+        "YES"
+      ],
+      [
+        395,
+        "Tomasz Trela",
+        "Lewica",
+        "YES"
+      ],
+      [
+        396,
+        "Krzysztof Truskolaski",
+        "KO",
+        "YES"
+      ],
+      [
+        397,
+        "Krzysztof Tuduj",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        398,
+        "Sylwester Tułajew",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        399,
+        "Witold Tumanowicz",
+        "Konfederacja",
+        "ABSENT"
+      ],
+      [
+        400,
+        "Donald Tusk",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        402,
+        "Katarzyna Ueberhan",
+        "Lewica",
+        "YES"
+      ],
+      [
+        403,
+        "Jarosław Urbaniak",
+        "KO",
+        "YES"
+      ],
+      [
+        404,
+        "Piotr Uruski",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        405,
+        "Piotr Uściński",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        425,
+        "Aleksandra Uznańska-Wiśniewska",
+        "KO",
+        "YES"
+      ],
+      [
+        406,
+        "Jarosław Wałęsa",
+        "KO",
+        "YES"
+      ],
+      [
+        407,
+        "Marcin Warchoł",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        408,
+        "Robert Wardzała",
+        "KO",
+        "YES"
+      ],
+      [
+        409,
+        "Robert Warwas",
+        "PiS",
+        "YES"
+      ],
+      [
+        410,
+        "Jan Warzecha",
+        "PiS",
+        "YES"
+      ],
+      [
+        411,
+        "Małgorzata Wassermann",
+        "PiS",
+        "YES"
+      ],
+      [
+        412,
+        "Michał Wawer",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        415,
+        "Rafał Weber",
+        "PiS",
+        "YES"
+      ],
+      [
+        416,
+        "Marek Wesoły",
+        "PiS",
+        "YES"
+      ],
+      [
+        417,
+        "Joanna Wicha",
+        "Lewica",
+        "YES"
+      ],
+      [
+        418,
+        "Patryk Wicher",
+        "PiS",
+        "YES"
+      ],
+      [
+        419,
+        "Dariusz Wieczorek",
+        "Lewica",
+        "YES"
+      ],
+      [
+        420,
+        "Jarosław Wieczorek",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        421,
+        "Monika Wielichowska",
+        "KO",
+        "YES"
+      ],
+      [
+        422,
+        "Ryszard Wilk",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        423,
+        "Teresa Wilk",
+        "PiS",
+        "YES"
+      ],
+      [
+        424,
+        "Przemysław Wipler",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        426,
+        "Adrian Witczak",
+        "KO",
+        "YES"
+      ],
+      [
+        427,
+        "Mariusz Witczak",
+        "KO",
+        "YES"
+      ],
+      [
+        428,
+        "Elżbieta Witek",
+        "PiS",
+        "YES"
+      ],
+      [
+        429,
+        "Przemysław Witek",
+        "KO",
+        "ABSENT"
+      ],
+      [
+        430,
+        "Kamil Wnuk",
+        "Polska2050",
+        "YES"
+      ],
+      [
+        431,
+        "Anna Wojciechowska",
+        "KO",
+        "YES"
+      ],
+      [
+        432,
+        "Agnieszka Wojciechowska van Heukelom",
+        "PiS",
+        "YES"
+      ],
+      [
+        433,
+        "Agata Wojtyszek",
+        "PiS",
+        "YES"
+      ],
+      [
+        434,
+        "Bogusław Wołoszański",
+        "KO",
+        "YES"
+      ],
+      [
+        435,
+        "Michał Woś",
+        "PiS",
+        "YES"
+      ],
+      [
+        436,
+        "Grzegorz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        437,
+        "Tadeusz Woźniak",
+        "PiS",
+        "YES"
+      ],
+      [
+        438,
+        "Michał Wójcik",
+        "PiS",
+        "YES"
+      ],
+      [
+        439,
+        "Maciej Wróbel",
+        "KO",
+        "YES"
+      ],
+      [
+        440,
+        "Bartłomiej Wróblewski",
+        "PiS",
+        "YES"
+      ],
+      [
+        441,
+        "Paweł Zalewski",
+        "niez.",
+        "YES"
+      ],
+      [
+        442,
+        "Adrian Zandberg",
+        "Razem",
+        "YES"
+      ],
+      [
+        443,
+        "Andrzej Zapałowski",
+        "Konfederacja",
+        "NO"
+      ],
+      [
+        444,
+        "Bartosz Zawieja",
+        "KO",
+        "YES"
+      ],
+      [
+        445,
+        "Marcelina Zawisza",
+        "Razem",
+        "YES"
+      ],
+      [
+        446,
+        "Sławomir Zawiślak",
+        "Konfederacja_KP",
+        "NO"
+      ],
+      [
+        448,
+        "Witold Zembaczyński",
+        "KO",
+        "YES"
+      ],
+      [
+        449,
+        "Piotr Zgorzelski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        450,
+        "Zbigniew Ziejewski",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        451,
+        "Urszula Zielińska",
+        "KO",
+        "YES"
+      ],
+      [
+        452,
+        "Jarosław Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        453,
+        "Tomasz Zieliński",
+        "PiS",
+        "YES"
+      ],
+      [
+        454,
+        "Jolanta Zięba-Gzik",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        455,
+        "Tomasz Zimoch",
+        "niez.",
+        "YES"
+      ],
+      [
+        456,
+        "Zbigniew Ziobro",
+        "PiS",
+        "ABSENT"
+      ],
+      [
+        457,
+        "Wojciech Zubowski",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        458,
+        "Ireneusz Zyska",
+        "RozwojPlus",
+        "YES"
+      ],
+      [
+        459,
+        "Bożena Żelazowska",
+        "PSL-TD",
+        "YES"
+      ],
+      [
+        460,
+        "Anna Żukowska",
+        "Lewica",
+        "ABSENT"
+      ]
+    ]
+  }
+}
