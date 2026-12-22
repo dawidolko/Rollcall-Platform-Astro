@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The update notice fits a phone: the words and the close button on one row, "Refresh" over the full width below, so nothing runs out of the box at 320 px.
+
 ## 0.4.0 (2026-12-07)
 
 - Support: the footer has a "Support the project" block with GitHub Sponsors and Buy Coffee as two equal buttons, the header a heart pill that opens a small panel with both (hover, focus or click; Escape, a click elsewhere or focus leaving closes it), the open menu ends with the same two options, the home page's Support section offers Buy Coffee next to GitHub Sponsors, and the shared floating support button sits above the accessibility button. `.github/FUNDING.yml` lists both.
