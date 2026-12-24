@@ -4,7 +4,7 @@
 
 # Rollcall
 
-> 🏛️ **How your representatives actually vote**
+> **How your representatives actually vote**
 
 **Rollcall** shows what representatives do, not what they say. For every member of the Polish Sejm (term 10) and every Polish member of the European Parliament it lists their votes, how many votes they cast and how many of them differed from their group's majority at the time of the vote, with full per-club breakdowns. Official records only: no scores, no rankings, no commentary.
 
@@ -14,11 +14,9 @@
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-16A34A)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://rollcall.dawidolko.pl/pl/)** · [Screenshots](#️-screenshots) · [Getting started](#️-getting-started)
+**[Live site](https://rollcall.dawidolko.pl/pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
-
-## 🎯 Features
+## Features
 
 - **Photographic home page** with live tiles (MPs, votes in the snapshot, MEPs, EP roll calls), the latest Sejm vote and a chamber composition widget
 - **Find your representative** by name, club or group and constituency: 499 Sejm MPs and 53 Polish MEPs, alphabetical, sortable by name or club, paginated (10, 25, 50) with search, filters and page kept in the URL
@@ -27,9 +25,7 @@
 - **Section sidebar** with scroll-spy on every long page, a data table next to every chart, sources and update date on every screen, stale snapshots labelled
 - **Bilingual and accessible**: Polish and English under `/pl/` and `/en/` with the same English URL slugs, light and dark themes, reduced-motion support, WCAG 2.2 AA checked with axe-core
 
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 | Home, light                                            | Home, dark                                           |
 | ------------------------------------------------------ | ---------------------------------------------------- |
@@ -39,9 +35,7 @@
 | -------------------------------------------------- | ------------------------------------- | ----------------------------------------------------- |
 | ![The Sejm MP directory](docs/readme/members.webp) | ![A Sejm vote](docs/readme/vote.webp) | ![Home page on a phone](docs/readme/home-mobile.webp) |
 
----
-
-## 📡 Data Sources
+## Data Sources
 
 | Source                               | What it gives                             | Access         | Terms                       |
 | ------------------------------------ | ----------------------------------------- | -------------- | --------------------------- |
@@ -50,15 +44,11 @@
 
 Data refresh: **daily** via `.github/workflows/refresh-data.yml`, which commits the snapshot and starts a new deployment. The snapshot covers the latest sittings, not the whole term; each page says so. For MEPs the group is the current one (the portal gives no group per vote date). Hero photograph: Sala posiedzeń plenarnych Sejmu by Piotr Waglowski (VaGla), public domain, via Wikimedia Commons (see `public/credits.json` and the Sources page).
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 Landmarks, one `h1` per page, skip link, visible focus, keyboard use for every control, a menu that closes on Escape and traps focus, contrast checked, targets of at least 24 px, no horizontal scroll from 320 px, `prefers-reduced-motion` respected, a table next to every chart. The optional panel in `public/a11y/` helps with reading and does not by itself make a site WCAG compliant.
 
----
-
-## 🧪 Testing
+## Testing
 
 ```bash
 npm run test:unit   # statistics, helpers, language-file parity
@@ -67,9 +57,7 @@ npm run test:e2e    # Playwright + axe on every page type, both themes and langu
 npm run verify      # secrets, types, lint, format, unit tests, build
 ```
 
----
-
-## 🛠️ Getting Started
+## Getting Started
 
 ```bash
 npm install
@@ -81,9 +69,7 @@ npm run dev
 
 Node 24. `npm run images <original.jpg>` rebuilds the hero images; `node scripts/screenshots.mjs <dir>` takes screenshots of the built site.
 
----
-
-## 🧱 Project Structure
+## Project Structure
 
 ```text
 data/            committed JSON snapshots (members, votes, clubs)
@@ -95,33 +81,29 @@ src/components/  Astro and Vue components (Hero, PageToc, Pager, MemberView, Vot
 tests/           unit tests and the Playwright + axe suite
 ```
 
----
-
-## 🚀 Deployment
+## Deployment
 
 GitHub Pages from `.github/workflows/deploy.yml` behind the quality gates; `CNAME` is copied into the output. HTTPS is enforced. The build adds a strict Content-Security-Policy meta tag (script and style hashes, no `unsafe-eval`).
 
----
-
-## 🎨 Design
+## Design
 
 A public record: warm archival paper and serif headings, a photograph of the Sejm chamber in the hero, a monochrome hemicycle with a table alternative, a sticky section sidebar, quiet motion (reveal on scroll, count-up, view transitions) that stops under reduced motion, and no party colours.
 
----
-
-## 🔗 Related Projects
+## Related Projects
 
 - **[Verifirm](https://verifirm.dawidolko.pl)**: check a company before you pay
 - **[Skyboard](https://skyboard.dawidolko.pl)**: flights, delays and airports live
 
-## 💖 Support
+## Support
 
 Rollcall is free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) (monthly or one-time) or [Buy Coffee](https://buycoffee.to/dawidolko) (one-time, BLIK or card).
 
-## 📄 License
+## License
 
-MIT, see [LICENSE](LICENSE). Official data belongs to its respective public sources.
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). Official data belongs to its respective public sources.
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)
+**Dawid Olko**, Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
