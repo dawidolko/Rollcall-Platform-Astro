@@ -20,17 +20,25 @@ const MEETINGS_TO_FETCH = Number(process.env.EP_MEETINGS ?? '5');
 async function fetchJsonLd(pathAndQuery) {
   const separator = pathAndQuery.includes('?') ? '&' : '?';
   const url = `${BASE_URL}${pathAndQuery}${separator}format=application%2Fld%2Bjson`;
-  const response = await fetch(url, {
-    headers: {
-      Accept: 'application/ld+json',
-      'User-Agent': USER_AGENT,
-    },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) {
-    throw new Error(`European Parliament API ${response.status} for ${url}`);
+  // The API answers 500 for minutes at a time, so a failed call is tried again before the run gives up.
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          Accept: 'application/ld+json',
+          'User-Agent': USER_AGENT,
+        },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (response.ok) return await response.json();
+      const error = new Error(`European Parliament API ${response.status} for ${url}`);
+      error.final = response.status < 500 && response.status !== 429;
+      throw error;
+    } catch (error) {
+      if (error.final || attempt === 4) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 10_000 * attempt));
+    }
   }
-  return response.json();
 }
 
 function writeJson(filePath, value) {

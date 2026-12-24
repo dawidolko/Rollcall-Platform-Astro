@@ -29,8 +29,18 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Fetch latest Sejm and European Parliament data
-        run: npm run fetch:all
+      - name: Fetch latest Sejm data
+        run: npm run fetch:sejm
+
+      # When the European Parliament's service is down, the fresh Sejm data still goes out
+      # and the last good snapshot of the European Parliament stays.
+      - name: Fetch latest European Parliament data
+        run: |
+          if ! npm run fetch:ep; then
+            git checkout -- data/europarl public/data/europarl
+            git clean -fdq public/data/europarl
+            echo "::warning::European Parliament data was not refreshed"
+          fi
 
       - name: Commit updated snapshots if changed
         run: |
