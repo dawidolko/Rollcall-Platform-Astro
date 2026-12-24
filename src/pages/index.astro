@@ -14,11 +14,21 @@ import { SITE_URL } from '../lib/i18n';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rollcall — Jak naprawdę głosują Twoi reprezentanci</title>
+    <title>Jak głosują posłowie i europosłowie: Sejm i PE | Rollcall</title>
     <meta
       name="description"
       content="Rollcall: oficjalne wyniki głosowań Sejmu RP i polskich europosłów. Official voting records of the Polish Sejm and MEPs."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rollcall" />
+    <meta property="og:title" content="Jak głosują posłowie i europosłowie: Sejm i PE | Rollcall" />
+    <meta
+      property="og:description"
+      content="Oficjalne wyniki głosowań posłów na Sejm RP i polskich europosłów: obecność, głosy wbrew klubowi i pełne rozkłady, bez ocen."
+    />
+    <meta property="og:url" content={`${SITE_URL}/pl/`} />
+    <meta property="og:image" content={`${SITE_URL}/og-default.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta http-equiv="refresh" content="0;url=/pl/" />
     <link rel="canonical" href={`${SITE_URL}/pl/`} />
     <link rel="alternate" hreflang="pl" href={`${SITE_URL}/pl/`} />
