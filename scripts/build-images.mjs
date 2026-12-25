@@ -1,9 +1,13 @@
 /*
- * Builds the responsive hero photographs (AVIF, WebP, JPEG at three widths), the 1200x630
- * Open Graph image, the PNG favicons and the credits.json file. The Sejm chamber photograph
- * (public domain) drives the home hero, the Open Graph image and the icons; the European
+ * Builds the responsive hero photographs (AVIF, WebP, JPEG at three widths), the PNG
+ * favicons and the credits.json file. The Sejm chamber photograph
+ * (public domain) drives the home hero; the European
  * Parliament chamber photograph (CC BY, (c) European Union, source: EP) drives the hero of
  * the European Parliament pages.
+ *
+ * The picture of shared links (public/og-default.png) is not drawn here: standard/share in
+ * github.com/dawidolko/dawidolko photographs the site and adds the band.
+ *
  * Usage: node scripts/build-images.mjs <sejm-original.jpg> [<europarl-original.jpg>]
  *        node scripts/build-images.mjs --europarl-only <europarl-original.jpg>
  */
@@ -44,31 +48,6 @@ if (europarlOnly) {
   process.exit(0);
 }
 await buildResponsive(source, 'sejm-hall');
-
-const ogOverlay = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#0f1b2d" stop-opacity="0.94"/>
-        <stop offset="0.62" stop-color="#0f1b2d" stop-opacity="0.78"/>
-        <stop offset="1" stop-color="#0f1b2d" stop-opacity="0.35"/>
-      </linearGradient>
-    </defs>
-    <rect width="1200" height="630" fill="url(#g)"/>
-    <rect x="72" y="150" width="64" height="6" fill="#e8d9a8"/>
-    <text x="72" y="250" font-family="Georgia, serif" font-size="104" font-weight="700" fill="#ffffff">Rollcall</text>
-    <text x="72" y="330" font-family="Georgia, serif" font-size="40" fill="#f3efe2">How your representatives</text>
-    <text x="72" y="382" font-family="Georgia, serif" font-size="40" fill="#f3efe2">actually vote</text>
-    <text x="72" y="500" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#d5dbe6">Sejm and European Parliament roll-call records</text>
-    <text x="72" y="545" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#d5dbe6">No scores. No rankings. rollcall.dawidolko.pl</text>
-  </svg>`,
-);
-
-await sharp(source)
-  .resize(1200, 630, { fit: 'cover', position: 'centre' })
-  .composite([{ input: ogOverlay }])
-  .png({ compressionLevel: 9, palette: true })
-  .toFile(resolve('public/og-default.png'));
 
 const icon = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">

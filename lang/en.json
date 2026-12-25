@@ -118,7 +118,7 @@
   "notFound.title": "Page not found",
   "notFound.body": "This address does not match any record in the current snapshot.",
   "notFound.home": "Return to home page",
-  "app.ogAlt": "Rollcall: official Sejm and European Parliament voting records over a photograph of the Sejm chamber",
+  "app.ogAlt": "Rollcall home page: the latest vote in the Sejm and counts of votes over a photograph of the Sejm chamber",
   "nav.about": "About",
   "nav.sources": "Data sources",
   "nav.accessibility": "Accessibility",

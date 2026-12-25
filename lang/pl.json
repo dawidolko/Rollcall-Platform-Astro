@@ -118,7 +118,7 @@
   "notFound.title": "Nie znaleziono strony",
   "notFound.body": "Podany adres nie odpowiada żadnemu rekordowi w bieżącej migawce.",
   "notFound.home": "Wróć na stronę główną",
-  "app.ogAlt": "Rollcall: oficjalne wyniki głosowań Sejmu i Parlamentu Europejskiego na tle sali posiedzeń Sejmu",
+  "app.ogAlt": "Strona główna Rollcall: ostatnie głosowanie w Sejmie i liczby głosowań na tle sali posiedzeń Sejmu",
   "nav.about": "O projekcie",
   "nav.sources": "Źródła danych",
   "nav.accessibility": "Dostępność",
