@@ -2,7 +2,14 @@
 
 ## Unreleased
 
+## 0.4.1 (2026-12-25)
+
+Small fixes.
+
 - The update notice fits a phone: the words and the close button on one row, "Refresh" over the full width below, so nothing runs out of the box at 320 px.
+- The root page has a real title and a share card.
+- When the European Parliament does not answer, its data is asked for again and the data of the Sejm is published without waiting for it.
+- The support button hides while the accessibility panel is open, so the two no longer stand on each other.
 
 ## 0.4.0 (2026-12-07)
 
