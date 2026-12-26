@@ -3,6 +3,7 @@
  * roll-call votes) from data.europarl.europa.eu and writes compact snapshots into
  * data/europarl/ and public/data/europarl/. Each roll call also carries the agenda item it
  * belongs to (the Polish and English titles the Parliament publishes in vote-results).
+ * The API answers 500 for minutes at a time, so a failed call is tried again before the run gives up.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -20,7 +21,6 @@ const MEETINGS_TO_FETCH = Number(process.env.EP_MEETINGS ?? '5');
 async function fetchJsonLd(pathAndQuery) {
   const separator = pathAndQuery.includes('?') ? '&' : '?';
   const url = `${BASE_URL}${pathAndQuery}${separator}format=application%2Fld%2Bjson`;
-  // The API answers 500 for minutes at a time, so a failed call is tried again before the run gives up.
   for (let attempt = 1; ; attempt += 1) {
     try {
       const response = await fetch(url, {

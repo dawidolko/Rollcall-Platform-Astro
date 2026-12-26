@@ -8,6 +8,10 @@
  * reduced motion, and keeps a muted club palette (club-0 to club-11) that copies no party
  * branding. Every control shares one 44px height, one 0.3rem radius and a drawn chevron; labels
  * stay in sentence case and section titles carry a paragraph mark.
+ * @font-face: Metric-matched local fallbacks, measured against the web fonts, so a late font never moves the
+ * layout.
+ * @media (max-width: 34rem): On a phone the notice is two rows: the words with the close button, then the
+ * action over the full width.
  */
 @font-face {
   font-family: 'Crimson Pro';
@@ -57,7 +61,6 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Metric-matched local fallbacks, measured against the web fonts, so a late font never moves the layout. */
 @font-face {
   font-family: 'Crimson Fallback';
   src: local('Georgia'), local('Gelasio');
@@ -1516,7 +1519,6 @@ html[data-pwa] .footer-actions .footer-install {
   color: var(--accent-ink);
 }
 
-/* On a phone the notice is two rows: the words with the close button, then the action over the full width. */
 @media (max-width: 34rem) {
   .pwa-toast {
     display: grid;
