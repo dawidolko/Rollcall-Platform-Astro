@@ -47,7 +47,7 @@ Data refresh: **daily** via `.github/workflows/refresh-data.yml`, which commits 
 
 ## Accessibility
 
-Landmarks, one `h1` per page, skip link, visible focus, keyboard use for every control, a menu that closes on Escape and traps focus, contrast checked, targets of at least 24 px, no horizontal scroll from 320 px, `prefers-reduced-motion` respected, a table next to every chart. On phones the floating buttons (`public/float-tuck.js`) move away while the page is scrolled down and come back on scrolling up, at both ends of the page and on keyboard focus. The optional panel in `public/a11y/` helps with reading and does not by itself make a site WCAG compliant.
+Landmarks, one `h1` per page, skip link, visible focus, keyboard use for every control, a menu that closes on Escape and traps focus, contrast checked, targets of at least 24 px, no horizontal scroll from 320 px, `prefers-reduced-motion` respected, a table next to every chart. On phones the floating buttons (`public/float-tuck.js`) stand in the right corner, where lines of text end, move away while the page is scrolled down and come back on scrolling up, at both ends of the page and on keyboard focus. The optional panel in `public/a11y/` helps with reading and does not by itself make a site WCAG compliant.
 
 ## Testing
 

@@ -19,7 +19,7 @@ A daily job fetches new sittings and votes and writes them into `data/` (and per
 
 ## Floating buttons on phones
 
-`public/float-tuck.js` is one file without dependencies or a stylesheet, written to be copied to the other apps. Below 640 px it moves the support and accessibility buttons under the edge while the page is scrolled down and brings them back on scrolling up, at the top, at the end of the page and on keyboard focus. The buttons stay in the tab order and keep their size; with reduced motion they move without the slide. The shared copies in `public/support/` and `public/a11y/` are not changed.
+`public/float-tuck.js` is one file without dependencies or a stylesheet, written to be copied to the other apps. Below 640 px it puts the support and accessibility buttons in the right corner instead of the left one, moves them under the edge while the page is scrolled down and brings them back on scrolling up, at the top, at the end of the page and on keyboard focus. The buttons stay in the tab order and keep their size; with reduced motion they move without the slide. The shared copies in `public/support/` and `public/a11y/` are not changed.
 
 ## Installable app
 

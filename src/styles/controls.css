@@ -1600,6 +1600,13 @@ h1.is-long {
   }
 }
 
+@media (max-width: 39.99rem) {
+  .footer-actions {
+    justify-content: flex-start;
+    padding-right: 4rem;
+  }
+}
+
 @media (max-width: 22.5rem) {
   .vote-item .tally-line,
   .vote-brief .tally-line {

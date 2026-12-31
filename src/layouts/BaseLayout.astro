@@ -8,7 +8,8 @@
  * accessibility panel, the floating support button above it and public/pwa.js (service
  * worker and install button) load on every page. Below 1265 px the footer ends with room
  * for the floating buttons, so they never cover its last row, and on phones
- * public/float-tuck.js moves them out of the way while the page is scrolled down.
+ * public/float-tuck.js puts them in the right corner and moves them out of the way while the
+ * page is scrolled down.
  * The Content-Security-Policy meta tag is added to the built HTML by scripts/add-csp.mjs.
  * A page may pass seoTitle, the full title for search results; otherwise the visible title
  * is clipped to fit 60 characters with the brand. JSON-LD goes through serializeJsonLd.
