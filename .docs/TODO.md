@@ -2,11 +2,23 @@
 
 Work list for any coding agent or person. Read `AGENTS.md`, the README, [architecture](architecture.md), [data sources](data-sources.md) and [roadmap](roadmap.md) first. Tick a task only after its check passes.
 
-## State (2026-12-02, v0.3.0)
+## State (2026-12-31)
 
-Reviewed and reworked after the first build: neutral counts only, photographic hero (public-domain Sejm chamber), section sidebar with scroll-spy, paginated lists with URL state, English slugs under `/pl` and `/en`, new About, Sources and Accessibility pages, CSP meta tag, axe, overflow, CSP and crawl tests, Astro 7 with 0 audit findings. Live on `https://rollcall.dawidolko.pl` with HTTPS. Waiting for the owner: `PATRONITE_URL`.
+Version 0.5.1, live at https://rollcall.dawidolko.pl. Sejm API and European Parliament portal, refreshed every day; neutral counts only, no scores and no rankings. The deploy of the data of 2026-12-31 failed, see "Found on 2026-12-31"; the site shows the build from that morning.
 
-Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the portal offers it, a site search.
+Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the portal offers it.
+
+Progress: 72% (13 of 18 tasks of this list are done, each counts as one).
+
+## Who can take what
+
+| Who                              | Open tasks | Start with                                                                                                |
+| -------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
+| An agent alone                   | 4          | Member table at 320 px.<br>Refresh when the European Parliament does not answer.<br>Terms of the sources. |
+| An agent, then a person reads it | 0          | nothing                                                                                                   |
+| Any person                       | 0          | nothing                                                                                                   |
+| The owner                        | 1          | Patronite.                                                                                                |
+| The lawyer                       | 0          | nothing                                                                                                   |
 
 ## Rules
 
@@ -42,7 +54,7 @@ Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the
 ### 3. Support
 
 - [x] **GitHub Sponsors** and **Buy Coffee** in the footer, the header support panel, the open menu and the Support section, PL and EN.
-- [ ] **Patronite.** Read from one `PATRONITE_URL` constant, hidden while empty. The owner gives the address; then add the `custom:` entry to `.github/FUNDING.yml`.
+- [ ] **Patronite.** The owner gives the profile address, or decides that GitHub Sponsors and Buy Coffee are enough. Then set `PATRONITE_URL` in `src/lib/support.ts` and add the `custom:` entry to `.github/FUNDING.yml`, or remove the constant. Who: person (the owner).
 
 ### 4. Publication
 
@@ -50,3 +62,10 @@ Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the
 - [x] **Go live.** Pages with the workflow source, custom domain `rollcall.dawidolko.pl`, HTTPS enforced, the live site checked.
 - [x] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
 - [x] **Release.** Version bump, tag and GitHub release with user-facing notes.
+
+### Found on 2026-12-31
+
+- [ ] **Member table at 320 px.** The browser test stops the deploy: `overflow /pl/sejm/ @320 dark: cut table-scroll member-table`, seen after the data refresh of 2026-12-31 12:22 UTC. Until it passes no new data reaches the site. Who: agent.
+- [ ] **Refresh when the European Parliament does not answer.** On 2026-12-24 its API gave an error 500 and the job ended before the commit, so the fresh Sejm snapshot was lost too. Keep the old snapshot of the failed source and save the other. Who: agent.
+- [ ] **Terms of the sources.** `.docs/data-sources.md` asks for a new check of endpoints, limits, terms and attribution before v1.0.0; the last one is from 2026-11-30. Who: agent.
+- [ ] **npm audit.** On 2026-12-31 it reports high or critical advisories in css-select, domutils and js-yaml. The CSS packages come in with the build of static pages, the rest with the test and lint tools; no page ships them. Who: agent.
