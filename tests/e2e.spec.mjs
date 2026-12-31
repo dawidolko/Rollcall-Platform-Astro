@@ -321,6 +321,42 @@ async function run() {
       await expect(false, 'once the focus has left');
       await scroll(100_000);
       await expect(true, 'at the end of the page');
+      const corner = await p.evaluate(() => {
+        const buttons = [...document.querySelectorAll('.supb__toggle, .a11yp__toggle')].map(
+          (node) => node.getBoundingClientRect(),
+        );
+        const items = [...document.querySelectorAll('.site-footer :is(p, a, button)')];
+        return {
+          right: buttons.every((box) => box.left > 300 && box.right <= 390),
+          covered: items
+            .filter((node) => {
+              const box = node.getBoundingClientRect();
+              return buttons.some(
+                (button) =>
+                  box.width > 0 &&
+                  box.right > button.left &&
+                  box.left < button.right &&
+                  box.bottom > button.top &&
+                  box.top < button.bottom,
+              );
+            })
+            .map((node) => node.textContent.trim().slice(0, 30)),
+        };
+      });
+      check(corner.right, `floating buttons stand in the right corner of a phone (${motion})`);
+      check(
+        corner.covered.length === 0,
+        `floating buttons cover the footer (${motion}): ${corner.covered.join(', ')}`,
+      );
+      await p.setViewportSize({ width: 1280, height: 800 });
+      await p.waitForTimeout(350);
+      const lefts = await p.$$eval('.supb__toggle, .a11yp__toggle', (nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().left),
+      );
+      check(
+        lefts.every((left) => left === 16),
+        `floating buttons stay on the left of a wide screen (${motion}): ${lefts}`,
+      );
       await ctx.close();
     }
 

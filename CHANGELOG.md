@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-31)
+
+- On phones the support and accessibility buttons stand in the right corner, where lines of text end, instead of on the left, where every line begins. The notice about a new version and the last row of the footer leave that corner free. On wider screens nothing changes.
+
 ## 0.5.0 (2026-12-31)
 
 Lists that are quicker to search and pages that fit a phone.
