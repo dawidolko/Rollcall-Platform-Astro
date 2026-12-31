@@ -2,7 +2,7 @@
   "source": "Sejm API (api.sejm.gov.pl)",
   "sourceUrl": "https://api.sejm.gov.pl/",
   "term": 10,
-  "updatedAt": "2026-12-30T11:54:35.249Z",
+  "updatedAt": "2026-12-31T12:21:33.825Z",
   "totalSittings": 72,
   "fetchedSittings": [
     72,
