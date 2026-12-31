@@ -18,12 +18,13 @@
 
 ## Features
 
-- **Photographic home page** with live tiles (MPs, votes in the snapshot, MEPs, EP roll calls), the latest Sejm vote and a chamber composition widget
-- **Find your representative** by name, club or group and constituency: 499 Sejm MPs and 53 Polish MEPs, alphabetical, sortable by name or club, paginated (10, 25, 50) with search, filters and page kept in the URL
-- **Voting record**: roll-call votes with a result bar, a breakdown by club or group in HTML and on-demand, paginated lists of every member's vote
+- **Photographic home page** with live tiles (MPs, votes in the snapshot, MEPs, EP roll calls), the latest Sejm vote, a search for members of the Sejm and a chamber composition widget
+- **Find your representative** by name, club or group, constituency and voivodeship, in any word order and without Polish letters: 499 Sejm MPs and 53 Polish MEPs, alphabetical, sortable by name or club, paginated (10, 25, 50) with search, filters and page kept in the URL
+- **Vote lists** grouped by agenda item, narrowed by outcome and day, newest or oldest first
+- **Every vote explained**: the result, a breakdown by club or group and a searchable list of how each member voted, with links to their pages
 - **Counts, not scores**: votes cast and votes against the club majority, using each member's club at the time of each Sejm vote
 - **Section sidebar** with scroll-spy on every long page, a data table next to every chart, sources and update date on every screen, stale snapshots labelled
-- **Bilingual and accessible**: Polish and English under `/pl/` and `/en/` with the same English URL slugs, light and dark themes, reduced-motion support, WCAG 2.2 AA checked with axe-core
+- **Bilingual and accessible**: Polish and English under `/pl/` and `/en/` with the same English URL slugs, light and dark themes, controls that work from the keyboard ([Reka UI](https://reka-ui.com) selects, native radio groups), reduced-motion support, WCAG 2.2 AA checked with axe-core
 
 ## Screenshots
 
@@ -46,14 +47,14 @@ Data refresh: **daily** via `.github/workflows/refresh-data.yml`, which commits 
 
 ## Accessibility
 
-Landmarks, one `h1` per page, skip link, visible focus, keyboard use for every control, a menu that closes on Escape and traps focus, contrast checked, targets of at least 24 px, no horizontal scroll from 320 px, `prefers-reduced-motion` respected, a table next to every chart. The optional panel in `public/a11y/` helps with reading and does not by itself make a site WCAG compliant.
+Landmarks, one `h1` per page, skip link, visible focus, keyboard use for every control, a menu that closes on Escape and traps focus, contrast checked, targets of at least 24 px, no horizontal scroll from 320 px, `prefers-reduced-motion` respected, a table next to every chart. On phones the floating buttons (`public/float-tuck.js`) move away while the page is scrolled down and come back on scrolling up, at both ends of the page and on keyboard focus. The optional panel in `public/a11y/` helps with reading and does not by itself make a site WCAG compliant.
 
 ## Testing
 
 ```bash
 npm run test:unit   # statistics, helpers, language-file parity
 npm run test:e2e    # Playwright + axe on every page type, both themes and languages,
-                    # overflow at 320-1440 px, CSP violations, pagination, menu, scroll-spy, link crawl
+                    # overflow at 320-1440 px, CSP violations, search, filters, pagination, floating buttons, menu, scroll-spy, link crawl
 npm run verify      # secrets, types, lint, format, unit tests, build
 ```
 
@@ -77,7 +78,8 @@ public/          icons, hero images, credits.json, per-sitting ballot files, a11
 scripts/fetch/   one data job per source; lib/stats.mjs holds the pure statistics
 scripts/         add-csp.mjs (CSP meta with hashes), build-images.mjs, screenshots.mjs
 src/pages/       /pl and /en routes with English slugs
-src/components/  Astro and Vue components (Hero, PageToc, Pager, MemberView, VoteView ...)
+src/components/  Astro and Vue components (Hero, PageToc, Pager, MemberView, VoteView ...);
+                 ui/ holds the shared controls (SearchField, SelectMenu, SegmentedChoice, ResultLine)
 tests/           unit tests and the Playwright + axe suite
 ```
 
@@ -87,7 +89,7 @@ GitHub Pages from `.github/workflows/deploy.yml` behind the quality gates; `CNAM
 
 ## Design
 
-A public record: warm archival paper and serif headings, a photograph of the Sejm chamber in the hero, a monochrome hemicycle with a table alternative, a sticky section sidebar, quiet motion (reveal on scroll, count-up, view transitions) that stops under reduced motion, and no party colours.
+A public record: warm archival paper and serif headings, a photograph of the Sejm chamber in the hero, a monochrome hemicycle with a table alternative, a sticky section sidebar, quiet motion (count-up, view transitions) that stops under reduced motion, and no party colours.
 
 ## Related Projects
 

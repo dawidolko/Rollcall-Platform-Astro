@@ -1,0 +1,50 @@
+---
+/*
+ * Every club, circle or political group at once, one cell each: short name with its colour,
+ * seats, share of the chamber with a meter, and the full name where there is room. Each cell is
+ * a link that opens the member list filtered to that group.
+ */
+import { t, type Locale } from '../lib/i18n';
+import { clubShort, formatPercent, groupName, toneClass, type Parliament } from '../lib/names';
+
+interface Props {
+  locale: Locale;
+  parliament: Parliament;
+  clubs: Array<{ id: string; membersCount: number }>;
+  base: string;
+}
+
+const { locale, parliament, clubs, base } = Astro.props;
+const total = clubs.reduce((sum, club) => sum + club.membersCount, 0);
+const cells = clubs.map((club) => {
+  const share = total > 0 ? (club.membersCount / total) * 100 : 0;
+  return {
+    ...club,
+    share,
+    note: t(locale, parliament === 'sejm' ? 'club.seats' : 'club.meps', {
+      share: formatPercent(share, locale),
+    }),
+    href: `${base}?club=${encodeURIComponent(club.id)}#directory`,
+  };
+});
+---
+
+<ul class="club-grid">
+  {
+    cells.map((club) => (
+      <li class={toneClass(parliament, club.id)}>
+        <a class="club-cell" href={club.href}>
+          <span class="club-cell-head">
+            <span class="club-chip">{clubShort(club.id)}</span>
+            <strong class="club-seats">{club.membersCount}</strong>
+          </span>
+          <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect class="meter-fill" x="0" y="0" width={club.share.toFixed(1)} height="4" />
+          </svg>
+          <span class="club-note">{club.note}</span>
+          <span class="club-full">{groupName(parliament, club.id, locale)}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

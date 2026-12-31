@@ -1,0 +1,42 @@
+---
+/*
+ * One roll-call vote as a short list row for the home page: outcome and date, the agenda title
+ * (the link), the item voted on and the three counts with their colour key and word.
+ */
+import { t, type Locale } from '../lib/i18n';
+import type { Outcome } from '../lib/names';
+
+interface Props {
+  locale: Locale;
+  href: string;
+  meta: string;
+  heading: string;
+  sub?: string;
+  outcome: Outcome;
+  yes: number;
+  no: number;
+  abstain: number;
+}
+
+const { locale, href, meta, heading, sub, outcome, yes, no, abstain } = Astro.props;
+---
+
+<li class="vote-brief">
+  <p class="vote-brief-meta">
+    <span>{meta}</span>
+    {
+      outcome && (
+        <span class={`outcome outcome-${outcome}`}>
+          {t(locale, outcome === 'adopted' ? 'outcome.adopted' : 'outcome.rejected')}
+        </span>
+      )
+    }
+  </p>
+  <h4 class="vote-brief-title"><a href={href}>{heading}</a></h4>
+  {sub && <p class="vote-brief-sub">{sub}</p>}
+  <dl class="tally-line">
+    <div class="key-yes"><dt>{t(locale, 'vote.yes')}</dt><dd>{yes}</dd></div>
+    <div class="key-no"><dt>{t(locale, 'vote.no')}</dt><dd>{no}</dd></div>
+    <div class="key-abstain"><dt>{t(locale, 'vote.abstain')}</dt><dd>{abstain}</dd></div>
+  </dl>
+</li>

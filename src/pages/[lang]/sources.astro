@@ -57,11 +57,11 @@ const rows = [
 >
   <PageHeader locale={locale} title={t(locale, 'sources.title')} lead={t(locale, 'sources.lead')} />
 
-  <section id="data" class="section" aria-labelledby="data-heading" data-reveal>
+  <section id="data" class="section" aria-labelledby="data-heading">
     <h2 id="data-heading">{t(locale, 'sources.dataTitle')}</h2>
-    <div class="table-scroll">
+    <div class="table-scroll source-table">
       <table>
-        <caption>{t(locale, 'sources.dataTitle')}</caption>
+        <caption class="visually-hidden">{t(locale, 'sources.dataTitle')}</caption>
         <thead>
           <tr>
             <th scope="col">{t(locale, 'sources.colSource')}</th>
@@ -96,12 +96,12 @@ const rows = [
     </div>
   </section>
 
-  <section id="refresh" class="section" aria-labelledby="refresh-heading" data-reveal>
+  <section id="refresh" class="section" aria-labelledby="refresh-heading">
     <h2 id="refresh-heading">{t(locale, 'sources.refreshTitle')}</h2>
     <p>{t(locale, 'sources.refreshBody')}</p>
   </section>
 
-  <section id="image-credits" class="section" aria-labelledby="credits-heading" data-reveal>
+  <section id="image-credits" class="section" aria-labelledby="credits-heading">
     <h2 id="credits-heading">{t(locale, 'sources.creditsTitle')}</h2>
     <ul class="credit-list">
       {
@@ -109,8 +109,8 @@ const rows = [
           <li>
             <a href={credit.sourceUrl} rel="noopener noreferrer" target="_blank">
               {creditText(credit.id, 'title', credit.title)}
-            </a>{' '}
-            — {credit.author}, {licenseText(credit.license)}.{' '}
+            </a>
+            , {credit.author}, {licenseText(credit.license)}.{' '}
             {creditText(credit.id, 'usedFor', credit.usedFor)}.
           </li>
         ))

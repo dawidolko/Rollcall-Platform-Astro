@@ -1,7 +1,7 @@
 /*
  * Client behaviour shared by every page: theme toggle, accessible mobile menu with focus trap,
- * scroll-spy for the section sidebar, reveal-on-scroll, count-up tiles, back-to-top, the
- * hemicycle legend that highlights one club's seats, the scroll-snap card rails, and the
+ * scroll-spy for the section sidebar (above the first section the first one is current),
+ * count-up tiles, back-to-top, the hemicycle legend that highlights one club's seats, and the
  * language of the shared 404 page.
  * All motion is skipped when the visitor prefers reduced motion.
  */
@@ -85,7 +85,7 @@ function initScrollSpy(): void {
     .filter((el): el is HTMLElement => el !== null);
   const label = document.getElementById('toc-current');
 
-  const activate = (id: string): void => {
+  const activate = (id: string, updateHash: boolean): void => {
     for (const link of links) {
       const match = link.hash === `#${id}`;
       if (match) {
@@ -95,49 +95,38 @@ function initScrollSpy(): void {
         link.removeAttribute('aria-current');
       }
     }
-    if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
+    if (updateHash && location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
   };
 
-  const visible = new Map<string, number>();
+  const visible = new Set<string>();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
+        if (entry.isIntersecting) visible.add(entry.target.id);
         else visible.delete(entry.target.id);
       }
-      if (visible.size === 0) return;
-      const [id] = [...visible.entries()].sort((a, b) => a[1] - b[1])[0];
-      activate(id);
+      const first = targets.find((target) => visible.has(target.id));
+      if (first) activate(first.id, window.scrollY > 40);
     },
     { rootMargin: '-90px 0px -60% 0px', threshold: 0 },
   );
   for (const target of targets) observer.observe(target);
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (targets[0].getBoundingClientRect().top > 90) {
+        activate(targets[0].id, false);
+      }
+    },
+    { passive: true },
+  );
 
   document.getElementById('toc-mobile')?.addEventListener('click', (event) => {
     if ((event.target as HTMLElement).closest('a')) {
       (document.getElementById('toc-mobile') as HTMLDetailsElement).open = false;
     }
   });
-}
-
-function initReveal(): void {
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-  if (items.length === 0) return;
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    for (const item of items) item.classList.add('is-visible');
-    return;
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-  );
-  for (const item of items) observer.observe(item);
 }
 
 function initCountUp(): void {
@@ -194,40 +183,6 @@ function initHemicycle(): void {
   }
 }
 
-function initCarousels(): void {
-  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
-    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
-    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
-    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    if (!track || !prev || !next) continue;
-    const behavior: ScrollBehavior = reduceMotion ? 'auto' : 'smooth';
-    const step = (): number => {
-      const card = track.querySelector<HTMLElement>(':scope > li');
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      const one = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-      return Math.max(one, Math.floor(track.clientWidth / one) * one);
-    };
-    const update = (): void => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
-      root.classList.toggle('is-static', max <= 0);
-    };
-    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
-    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
-    track.addEventListener('keydown', (event) => {
-      if (event.target !== track) return;
-      if (event.key === 'ArrowRight') track.scrollBy({ left: step(), behavior });
-      else if (event.key === 'ArrowLeft') track.scrollBy({ left: -step(), behavior });
-      else return;
-      event.preventDefault();
-    });
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-}
-
 function initNotFoundLanguage(): void {
   const blocks = document.querySelectorAll<HTMLElement>('[data-notfound-lang]');
   if (blocks.length === 0) return;
@@ -242,9 +197,7 @@ function initNotFoundLanguage(): void {
 initTheme();
 initNotFoundLanguage();
 initHemicycle();
-initCarousels();
 initDrawer();
 initScrollSpy();
-initReveal();
 initCountUp();
 initBackToTop();

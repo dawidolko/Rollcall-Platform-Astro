@@ -1,13 +1,11 @@
 ---
 /*
- * Polish Sejm roll-call votes page: votes-per-day chart with table alternative and a searchable,
- * sortable, paginated list of votes. The list state is kept in the URL.
+ * Polish Sejm roll-call votes page: a searchable, filterable, paginated list of votes with its
+ * state in the URL, and the number of votes on each sitting day, each day a link into the list.
  */
-import BarChart from '../../../../components/BarChart.astro';
+import DayBars from '../../../../components/DayBars.astro';
 import NextSteps from '../../../../components/NextSteps.astro';
-import Carousel from '../../../../components/Carousel.astro';
 import PageHero from '../../../../components/PageHero.astro';
-import VoteCard from '../../../../components/VoteCard.astro';
 import VoteDirectory from '../../../../components/VoteDirectory.vue';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { loadSejmData, votesPerDay } from '../../../../lib/data';
@@ -23,9 +21,11 @@ const locale = Astro.params.lang as Locale;
 const data = loadSejmData();
 const items = data.votes.map((vote) => ({
   id: vote.id,
+  day: String(vote.date).slice(0, 10),
   date: formatIsoDate(vote.date, locale),
   sortDate: `${vote.date}-${vote.id}`,
-  meta: t(locale, 'votes.sitting', { sitting: vote.sitting, num: vote.votingNumber }),
+  meta: t(locale, 'votes.sittingOnly', { sitting: vote.sitting }),
+  number: t(locale, 'votes.number', { num: vote.votingNumber }),
   topic: splitAgendaTitle(vote.title).text,
   sub: vote.topic ? capitalize(vote.topic) : undefined,
   outcome: sejmOutcome(vote.yes, vote.majorityVotes),
@@ -34,17 +34,13 @@ const items = data.votes.map((vote) => ({
   abstain: vote.abstain,
   href: localizedPath(locale, `sejm/votes/${vote.id}`),
 }));
-const days = votesPerDay(data.votes);
-const seenHeadings = new Set<string>();
-const latestItems = [...items]
-  .sort((left, right) => right.sortDate.localeCompare(left.sortDate))
-  .filter((item) => !seenHeadings.has(item.topic) && seenHeadings.add(item.topic))
-  .slice(0, 9);
+const days = votesPerDay(data.votes)
+  .reverse()
+  .map(([day, count]) => ({ value: day, label: formatIsoDate(day, locale), count }));
+const listPath = localizedPath(locale, 'sejm/votes');
 const adopted = items.filter((item) => item.outcome === 'adopted').length;
 const latestDate = data.votes[0]?.date ?? null;
 const sections = [
-  { id: 'latest', label: t(locale, 'rail.latestTitle') },
-  { id: 'overview', label: t(locale, 'page.overview') },
   { id: 'list', label: t(locale, 'page.voteList') },
   { id: 'data-note', label: t(locale, 'page.dataNote') },
 ];
@@ -92,59 +88,18 @@ const sections = [
     source={data.meta}
   />
 
-  <section id="latest" class="section" aria-labelledby="latest-rail-heading" data-reveal>
-    <Carousel
-      locale={locale}
-      id="latest-rail"
-      title={t(locale, 'rail.latestTitle')}
-      lead={t(locale, 'rail.latestLead')}
-    >
-      {
-        latestItems.map((item) => (
-          <li>
-            <VoteCard
-              locale={locale}
-              href={item.href}
-              meta={item.date}
-              heading={item.topic}
-              sub={item.sub}
-              outcome={item.outcome}
-              yes={item.yes}
-              no={item.no}
-              abstain={item.abstain}
-            />
-          </li>
-        ))
-      }
-    </Carousel>
-  </section>
-
-  <section id="overview" class="section" aria-labelledby="overview-heading" data-reveal>
-    <h2 id="overview-heading">{t(locale, 'page.overview')}</h2>
-    <BarChart
-      locale={locale}
-      title={t(locale, 'chart.votesPerDay')}
-      caption={t(locale, 'chart.votesPerDayCaption')}
-      xLabel={t(locale, 'chart.day')}
-      yLabel={t(locale, 'chart.votes')}
-      rows={days}
-      formatLabel={(key) => formatIsoDate(key, locale)}
-    />
-  </section>
-
   <section id="list" class="section" aria-labelledby="list-heading">
     <h2 id="list-heading">{t(locale, 'page.voteList')}</h2>
-    <VoteDirectory client:load items={items} labels={voteDirectoryLabels(locale)} />
+    <VoteDirectory client:load items={items} days={days} labels={voteDirectoryLabels(locale)} />
   </section>
 
-  <section
-    id="data-note"
-    class="section notice-box"
-    aria-labelledby="data-note-heading"
-    data-reveal
-  >
+  <section id="data-note" class="section" aria-labelledby="data-note-heading">
     <h2 id="data-note-heading">{t(locale, 'page.dataNote')}</h2>
-    <p>{t(locale, 'votes.sejmNote')}</p>
+    <p class="muted">{t(locale, 'votes.sejmNote')}</p>
+    <DayBars
+      caption={t(locale, 'chart.votesPerDayCaption')}
+      rows={days.map((day) => ({ ...day, href: `${listPath}?day=${day.value}#list` }))}
+    />
   </section>
 
   <NextSteps

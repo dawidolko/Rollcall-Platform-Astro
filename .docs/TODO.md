@@ -37,6 +37,8 @@ Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the
 - [x] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
 - [x] **Design.** Matches the Design section of the README, differs from the other apps, light and dark, reviewed on screenshots.
 
+- [x] **Controls and lists (0.5.0).** Search, filters, votes by agenda item, names on every vote page, short phone rows, floating buttons that move away on phones.
+
 ### 3. Support
 
 - [x] **GitHub Sponsors** and **Buy Coffee** in the footer, the header support panel, the open menu and the Support section, PL and EN.

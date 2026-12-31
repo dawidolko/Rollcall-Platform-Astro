@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.0 (2026-12-31)
+
+Lists that are quicker to search and pages that fit a phone.
+
+- Member lists: the search takes words in any order, without Polish letters, and also finds the voivodeship and the full name of a club. The club filter shows full names, one button clears the filters, and on phones a member takes two short lines instead of a card.
+- Vote lists: votes on one agenda item stand under one title. The list can be narrowed by outcome and by day and sorted by date, and the choice stays in the address.
+- A vote page shows how every member voted without a "Load" button. The names can be searched, filtered by the vote cast and linked to, and they lead to the member's page. The full file of a sitting (about 6 MB) is no longer downloaded for this.
+- A member page opens with the ten latest votes; two more buttons show the whole record or only the votes against the club.
+- On phones the result of a vote comes first and the votes by club take one row each.
+- The home page has a search field for members of the Sejm and shows each piece of information once.
+- The support and accessibility buttons slide away on phones while the page is scrolled down and come back on scrolling up, at the top, at the end and on keyboard focus.
+- The list of sections marks the first section at the top of the page.
+- The note above the votes of the European Parliament says that the results are those of the whole chamber.
+- Select lists stand on Reka UI and work fully from the keyboard; choices between a few options are native radio buttons.
+- Gone: the fade-in on scroll, the sideways card rails, the small labels above headings and the bar chart that repeated three numbers.
+
 ## 0.4.2 (2026-12-26)
 
 New pictures for shared links.

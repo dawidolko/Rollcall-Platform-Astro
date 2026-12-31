@@ -2,12 +2,12 @@
 /*
  * Shared body of a Sejm or European Parliament roll-call vote page: the outcome (adopted or
  * rejected) with the required majority, result tiles with shares and a proportional bar, the
- * breakdown by club or group with full names and split bars, the on-demand paginated member
- * ballot list and the link to the official record. The search title is the clipped heading
+ * breakdown by club or group with the club majority highlighted, the list of every member's
+ * ballot and the link to the official record. The search title is the clipped heading
  * with a tag that tells votes apart (sitting and number, or document and amendment), and the
  * description gives the date and the tally.
  */
-import BallotLoader from './BallotLoader.vue';
+import BallotList from './BallotList.vue';
 import NextSteps from './NextSteps.astro';
 import PageHeader from './PageHeader.astro';
 import ResultBar from './ResultBar.astro';
@@ -15,7 +15,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { clip, DESCRIPTION_MAX, TITLE_MAX, TITLE_SUFFIX } from '../lib/seo';
 import type { ClubBreakdownRow } from '../lib/data';
 import { formatIsoDate, localizedPath, t, type Locale } from '../lib/i18n';
-import { ballotLabels } from '../lib/labels';
+import { ballotsOfVote } from '../lib/ballots';
+import { ballotLabels, clubOptions } from '../lib/labels';
 import { ballotShare } from '../lib/data';
 import { clubShort, formatPercent, groupName, toneClass, type Outcome } from '../lib/names';
 
@@ -38,7 +39,7 @@ interface Props {
   officialUrl: string | null;
   officialLabel: string;
   byClub: ClubBreakdownRow[];
-  ballotsUrl: string;
+  ballotsFile: string;
   meta: { source?: string; sourceUrl?: string; updatedAt?: string } | null;
 }
 
@@ -61,7 +62,7 @@ const {
   officialUrl,
   officialLabel,
   byClub,
-  ballotsUrl,
+  ballotsFile,
   meta,
 } = Astro.props;
 const isSejm = parliament === 'sejm';
@@ -83,12 +84,16 @@ const sections = [
   { id: 'official', label: t(locale, 'vote.officialNav') },
 ];
 
-function majorityLabel(code: string | null) {
-  if (code === 'YES') return t(locale, 'vote.valueYes');
-  if (code === 'NO') return t(locale, 'vote.valueNo');
-  if (code === 'ABSTAIN') return t(locale, 'vote.valueAbstain');
-  return t(locale, 'vote.valueTie');
-}
+const clubs = clubOptions(
+  parliament,
+  byClub.flatMap((row) => Array.from({ length: row.total }, () => ({ club: row.club }))),
+  locale,
+);
+const KINDS = [
+  { code: 'YES', key: 'yes' },
+  { code: 'NO', key: 'no' },
+  { code: 'ABSTAIN', key: 'abstain' },
+] as const;
 const listHref = localizedPath(locale, `${parliament}/votes`);
 const tileTotal = tiles.reduce((sum, tile) => sum + tile.value, 0);
 const castTotal = bar.yes + bar.no + bar.abstain;
@@ -101,12 +106,6 @@ function tileShare(tile: { value: number; kind: string }) {
   return t(locale, 'vote.shareOfCast', {
     pct: formatPercent(castTotal > 0 ? (tile.value / castTotal) * 100 : 0, locale),
   });
-}
-function majorityPill(code: string | null) {
-  if (code === 'YES') return 'pill pill-yes';
-  if (code === 'NO') return 'pill pill-no';
-  if (code === 'ABSTAIN') return 'pill pill-abstain';
-  return 'pill pill-absent';
 }
 ---
 
@@ -122,12 +121,12 @@ function majorityPill(code: string | null) {
     locale={locale}
     title={topic}
     lead={subtitle}
-    eyebrow={`${formatIsoDate(date, locale)} · ${metaLine}`}
+    facts={`${formatIsoDate(date, locale)} · ${metaLine}`}
     crumb={{ href: listHref, label: t(locale, isSejm ? 'nav.votes' : 'nav.epVotes') }}
     source={meta}
   />
 
-  <section id="result" class="section" aria-labelledby="result-heading" data-reveal>
+  <section id="result" class="section" aria-labelledby="result-heading">
     <h2 id="result-heading">{t(locale, 'vote.resultNav')}</h2>
     <div class="card result-panel">
       {
@@ -180,21 +179,29 @@ function majorityPill(code: string | null) {
     </div>
   </section>
 
-  <section id="by-club" class="section" aria-labelledby="by-club-heading" data-reveal>
+  <section id="by-club" class="section" aria-labelledby="by-club-heading">
     <h2 id="by-club-heading">{t(locale, 'vote.byClubTitle')}</h2>
-    <p class="muted">{t(locale, isSejm ? 'vote.byClubNote' : 'vote.byGroupNoteEp')}</p>
-    <div class="table-scroll stack-table stack-tally">
+    <p class="muted">
+      {t(locale, isSejm ? 'vote.byClubNote' : 'vote.byGroupNoteEp')}{' '}
+      {t(locale, 'vote.byClubCells')}
+    </p>
+    <div class="table-scroll club-table">
       <table>
-        <caption>{t(locale, 'vote.byClubTitle')}</caption>
+        <caption class="visually-hidden">{t(locale, 'vote.byClubTitle')}</caption>
         <thead>
           <tr>
             <th scope="col">{t(locale, 'vote.colClub')}</th>
             <th scope="col" class="num">{t(locale, 'vote.yes')}</th>
             <th scope="col" class="num">{t(locale, 'vote.no')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.abstain')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.absent')}</th>
-            <th scope="col" class="num">{t(locale, 'vote.total')}</th>
-            <th scope="col">{t(locale, 'vote.majority')}</th>
+            <th scope="col" class="num">
+              <span class="wide-only">{t(locale, 'vote.abstain')}</span>
+              <span class="narrow-only">{t(locale, 'vote.abstainShort')}</span>
+            </th>
+            <th scope="col" class="num">
+              <span class="wide-only">{t(locale, 'vote.absent')}</span>
+              <span class="narrow-only">{t(locale, 'vote.absentShort')}</span>
+            </th>
+            <th scope="col" class="num cell-total">{t(locale, 'vote.total')}</th>
           </tr>
         </thead>
         <tbody>
@@ -203,11 +210,13 @@ function majorityPill(code: string | null) {
               const [yesPct, noPct, abstainPct] = ballotShare(row.yes, row.no, row.abstain);
               return (
                 <tr>
-                  <td class="stack-head">
-                    <span class={`club-chip ${toneClass(parliament, row.club)}`}>
-                      {clubShort(row.club)}
+                  <th scope="row" class="cell-club">
+                    <span class="club-line">
+                      <span class={`club-chip ${toneClass(parliament, row.club)}`}>
+                        {clubShort(row.club)}
+                      </span>
+                      <span class="club-full">{groupName(parliament, row.club, locale)}</span>
                     </span>
-                    <span class="club-full">{groupName(parliament, row.club, locale)}</span>
                     <svg
                       class="split-bar"
                       viewBox="0 0 100 6"
@@ -231,25 +240,21 @@ function majorityPill(code: string | null) {
                         height="6"
                       />
                     </svg>
-                  </td>
-                  <td class="num" data-label={t(locale, 'vote.yes')}>
-                    {row.yes}
-                  </td>
-                  <td class="num" data-label={t(locale, 'vote.no')}>
-                    {row.no}
-                  </td>
-                  <td class="num" data-label={t(locale, 'vote.abstain')}>
-                    {row.abstain}
-                  </td>
-                  <td class="num" data-label={t(locale, 'vote.absent')}>
-                    {row.absent}
-                  </td>
-                  <td class="num" data-label={t(locale, 'vote.total')}>
-                    {row.total}
-                  </td>
-                  <td data-label={t(locale, 'vote.majority')}>
-                    <span class={majorityPill(row.majority)}>{majorityLabel(row.majority)}</span>
-                  </td>
+                  </th>
+                  {KINDS.map(({ code, key }) => (
+                    <td class="num">
+                      {row.majority === code ? (
+                        <strong class={`pill pill-${key}`}>
+                          {row[key]}
+                          <span class="visually-hidden"> ({t(locale, 'vote.majority')})</span>
+                        </strong>
+                      ) : (
+                        row[key]
+                      )}
+                    </td>
+                  ))}
+                  <td class="num">{row.absent}</td>
+                  <td class="num cell-total">{row.total}</td>
                 </tr>
               );
             })
@@ -261,18 +266,22 @@ function majorityPill(code: string | null) {
 
   <section id="roll-call" class="section" aria-labelledby="ballots-heading">
     <h2 id="ballots-heading">{t(locale, 'vote.ballotsTitle')}</h2>
-    <BallotLoader client:load dataUrl={ballotsUrl} voteId={id} labels={ballotLabels(locale)} />
+    <BallotList
+      client:load
+      ballots={ballotsOfVote(parliament, ballotsFile, id)}
+      clubs={clubs}
+      profileBase={localizedPath(locale, isSejm ? 'sejm/mp' : 'europarl/mep')}
+      labels={ballotLabels(locale)}
+    />
   </section>
 
-  <section id="official" class="section card" aria-labelledby="official-heading" data-reveal>
+  <section id="official" class="section" aria-labelledby="official-heading">
     <h2 id="official-heading">{t(locale, 'vote.officialNav')}</h2>
     {
       officialUrl ? (
-        <p>
-          <a class="btn-secondary" href={officialUrl} rel="noopener noreferrer" target="_blank">
-            {officialLabel} ↗
-          </a>
-        </p>
+        <a class="btn-secondary" href={officialUrl} rel="noopener noreferrer" target="_blank">
+          {officialLabel}
+        </a>
       ) : (
         <p class="muted">{t(locale, 'vote.noOfficialLink')}</p>
       )

@@ -2,7 +2,9 @@
 /*
  * Shared body of a Sejm MP or MEP profile: a profile card (monogram, club with its full name,
  * facts), plain counts of votes cast and votes against the group majority with share meters,
- * and the recent voting record grouped by agenda item. No score, grade or rank.
+ * and the recent voting record. The record states the agenda item, the date and the club at the
+ * vote once per group and gives each vote one row. It opens with the ten latest votes; radio
+ * buttons show all of them or only those against the club, in CSS alone. No score, grade or rank.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextSteps from './NextSteps.astro';
@@ -58,14 +60,28 @@ const seoDescription = fitText(
 );
 const base = isSejm ? 'sejm' : 'europarl';
 const compared = stats.votesWithClub + stats.votesAgainstClub;
-const groups: Array<{ heading: string | null; entries: MemberRecentVote[] }> = [];
-for (const entry of recentVotes) {
+const LATEST = 10;
+const groups: Array<{
+  key: string;
+  heading: string;
+  date: string;
+  club: string;
+  older: boolean;
+  entries: Array<MemberRecentVote & { label: string; older: boolean }>;
+}> = [];
+for (const [index, entry] of recentVotes.entries()) {
   const titles = voteTitles[entry.voteId];
-  const heading = titles?.sub ? titles.heading : null;
+  const fallback = !isSejm && locale === 'en' ? (entry.topicEn ?? entry.topic) : entry.topic;
+  const heading = titles?.heading ?? fallback;
+  const date = formatIsoDate(entry.date, locale);
+  const key = [heading, date, entry.clubAtVote].join('|');
+  const older = index >= LATEST;
+  const row = { ...entry, label: titles?.sub ?? fallback, older };
   const last = groups[groups.length - 1];
-  if (last && heading && last.heading === heading) last.entries.push(entry);
-  else groups.push({ heading, entries: [entry] });
+  if (last && last.key === key) last.entries.push(row);
+  else groups.push({ key, heading, date, club: entry.clubAtVote, older, entries: [row] });
 }
+const againstCount = recentVotes.filter((entry) => entry.againstClub).length;
 const againstShare = compared > 0 ? (stats.votesAgainstClub / compared) * 100 : 0;
 const sections = [
   { id: 'profile', label: t(locale, 'member.profileNav') },
@@ -100,8 +116,6 @@ function pillClass(code: string) {
   <PageHeader
     locale={locale}
     title={fullName}
-    lead={groupName(parliament, club, locale)}
-    eyebrow={t(locale, isSejm ? 'nav.sejm' : 'nav.europarl')}
     crumb={{
       href: localizedPath(locale, base),
       label: t(locale, isSejm ? 'nav.sejm' : 'nav.europarl'),
@@ -109,12 +123,11 @@ function pillClass(code: string) {
     source={meta}
   />
 
-  <section id="profile" class="section" aria-labelledby="profile-heading" data-reveal>
+  <section id="profile" class="section" aria-labelledby="profile-heading">
     <h2 id="profile-heading">{t(locale, 'member.profileNav')}</h2>
     <div class={`card profile-card ${toneClass(parliament, club)}`}>
       <span class="monogram" aria-hidden="true">{initials}</span>
       <div>
-        <p class="eyebrow flush">{t(locale, 'member.club')}</p>
         <p class="flush">
           <span class={`club-chip ${toneClass(parliament, club)}`}>{clubShort(club)}</span>
           <span class="club-full">{groupName(parliament, club, locale)}</span>
@@ -141,7 +154,7 @@ function pillClass(code: string) {
         }
       </div>
     </div>
-    <div class="grid-2 gap-top">
+    <div class="meters">
       <div class="card meter-card">
         <p class="stat-label">{t(locale, 'member.attendance')}</p>
         <p class="stat-value">
@@ -183,81 +196,105 @@ function pillClass(code: string) {
     </div>
   </section>
 
-  <section id="record" class="section" aria-labelledby="record-heading" data-reveal>
+  <section id="record" class="section" aria-labelledby="record-heading">
     <h2 id="record-heading">{t(locale, 'member.recentVotesTitle')}</h2>
     <p class="muted">{t(locale, isSejm ? 'member.recentVotesNote' : 'member.recentVotesNoteEp')}</p>
     {
       recentVotes.length > 0 ? (
-        <div class="table-scroll stack-table stack-compact">
-          <table>
-            <caption>{t(locale, 'member.recordCaption')}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, 'member.colDate')}</th>
-                <th scope="col">{t(locale, 'member.colTopic')}</th>
-                <th scope="col">{t(locale, 'member.colVote')}</th>
-                <th scope="col">
-                  {t(locale, isSejm ? 'member.colClubAtVote' : 'member.colGroupNow')}
-                </th>
-                <th scope="col">{t(locale, 'member.colClubMajority')}</th>
-              </tr>
-            </thead>
-            {groups.map((group) => (
-              <tbody>
-                {group.heading && (
+        <>
+          {recentVotes.length > LATEST && (
+            <fieldset class="field field-segments record-filter">
+              <legend>{t(locale, 'member.filterLabel')}</legend>
+              <div class="segments">
+                <label class="segment">
+                  <input
+                    type="radio"
+                    name="record-filter"
+                    value="latest"
+                    id="record-latest"
+                    checked
+                    autocomplete="off"
+                  />
+                  <span class="segment-face">
+                    {t(locale, 'member.filterLatest')} <span class="segment-count">{LATEST}</span>
+                  </span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="record-filter" value="all" autocomplete="off" />
+                  <span class="segment-face">
+                    {t(locale, 'member.filterAll')}{' '}
+                    <span class="segment-count">{recentVotes.length}</span>
+                  </span>
+                </label>
+                {againstCount > 0 && (
+                  <label class="segment">
+                    <input
+                      type="radio"
+                      name="record-filter"
+                      value="against"
+                      id="record-against"
+                      autocomplete="off"
+                    />
+                    <span class="segment-face">
+                      {t(locale, 'member.filterAgainst')}{' '}
+                      <span class="segment-count">{againstCount}</span>
+                    </span>
+                  </label>
+                )}
+              </div>
+            </fieldset>
+          )}
+          <div class="table-scroll record-table">
+            <table>
+              <caption class="visually-hidden">{t(locale, 'member.recordCaption')}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t(locale, 'member.colTopic')}</th>
+                  <th scope="col">{t(locale, 'member.colVote')}</th>
+                  <th scope="col">{t(locale, 'member.colClubMajority')}</th>
+                </tr>
+              </thead>
+              {groups.map((group) => (
+                <tbody class={group.older ? 'is-older' : undefined}>
                   <tr class="group-row">
-                    <th scope="rowgroup" colspan="5">
-                      {group.heading}
+                    <th scope="rowgroup" colspan="3">
+                      <span class="group-title">{group.heading}</span>
+                      <span class="group-meta">
+                        {group.date}
+                        <span class={`club-chip ${toneClass(parliament, group.club)}`}>
+                          {clubShort(group.club)}
+                        </span>
+                      </span>
                     </th>
                   </tr>
-                )}
-                {group.entries.map((entry) => {
-                  const titles = voteTitles[entry.voteId];
-                  const fallback =
-                    !isSejm && locale === 'en' ? (entry.topicEn ?? entry.topic) : entry.topic;
-                  return (
-                    <tr>
-                      <td class="nowrap" data-label={t(locale, 'member.colDate')}>
-                        {formatIsoDate(entry.date, locale)}
-                      </td>
-                      <td class="stack-head record-topic">
+                  {group.entries.map((entry) => (
+                    <tr class:list={[entry.againstClub && 'is-against', entry.older && 'is-older']}>
+                      <td>
                         <a href={localizedPath(locale, `${base}/votes/${entry.voteId}`)}>
-                          {titles?.sub ?? titles?.heading ?? fallback}
+                          {entry.label}
                         </a>
                       </td>
-                      <td data-label={t(locale, 'member.colVote')}>
+                      <td>
                         <span class={pillClass(entry.vote)}>{voteLabel(entry.vote)}</span>
                         {entry.againstClub && (
                           <span class="pill pill-rebel">{t(locale, 'member.againstBadge')}</span>
                         )}
                       </td>
-                      <td
-                        data-label={t(
-                          locale,
-                          isSejm ? 'member.colClubAtVote' : 'member.colGroupNow',
-                        )}
-                      >
-                        <span class={`club-chip ${toneClass(parliament, entry.clubAtVote)}`}>
-                          {clubShort(entry.clubAtVote)}
-                        </span>
-                      </td>
-                      <td data-label={t(locale, 'member.colClubMajority')}>
-                        {voteLabel(entry.clubMajority)}
-                      </td>
+                      <td class="cell-majority">{voteLabel(entry.clubMajority)}</td>
                     </tr>
-                  );
-                })}
-              </tbody>
-            ))}
-          </table>
-        </div>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </>
       ) : (
         <p class="card muted">{t(locale, 'member.noVotes')}</p>
       )
     }
   </section>
 
-  <section id="method" class="section notice-box" aria-labelledby="method-heading" data-reveal>
+  <section id="method" class="section notice-box" aria-labelledby="method-heading">
     <h2 id="method-heading">{t(locale, 'page.dataNote')}</h2>
     <p>{t(locale, isSejm ? 'member.methodSejm' : 'member.methodEp')}</p>
   </section>
