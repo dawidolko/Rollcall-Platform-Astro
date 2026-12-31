@@ -1,6 +1,6 @@
 {
   "name": "rollcall",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "private": true,
   "description": "Rollcall — official voting records of the Polish Sejm and Polish Members of the European Parliament. Astro 5, Vue 3 islands.",
   "type": "module",
@@ -36,6 +36,7 @@
   "dependencies": {
     "@astrojs/vue": "^7.1.6",
     "astro": "^7.4.14",
+    "reka-ui": "^2.13.2",
     "vue": "^3.5.13"
   },
   "devDependencies": {

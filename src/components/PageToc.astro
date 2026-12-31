@@ -1,6 +1,7 @@
 ---
 /*
  * Section sidebar: a sticky "On this page" list on desktop and a collapsible bar on mobile.
+ * A page with fewer than four sections has no bar on mobile, where it would only take room.
  * The shell script highlights the current section (scroll-spy) with aria-current="location".
  */
 import { t, type Locale } from '../lib/i18n';
@@ -13,7 +14,7 @@ interface Props {
 const { locale, sections } = Astro.props;
 ---
 
-<aside class="toc" aria-label={t(locale, 'toc.title')}>
+<aside class:list={['toc', sections.length < 4 && 'is-short']} aria-label={t(locale, 'toc.title')}>
   <details id="toc-mobile" class="toc-mobile">
     <summary>
       <span>{t(locale, 'toc.title')}:</span>

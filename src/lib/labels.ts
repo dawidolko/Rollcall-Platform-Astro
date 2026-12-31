@@ -1,7 +1,30 @@
 /*
- * Builds the translated label bundles passed from Astro pages to the Vue islands.
+ * Builds the translated label bundles and the club options (short name, full name, colour and
+ * number of members) passed from Astro pages to the Vue islands.
  */
 import { t, type Locale } from './i18n';
+import { clubShort, groupName, toneClass, type Parliament } from './names';
+import type { SelectOption } from './options';
+
+export function clubOptions(
+  parliament: Parliament,
+  members: ReadonlyArray<{ club: string; active?: boolean }>,
+  locale: Locale,
+): SelectOption[] {
+  const counts = new Map<string, number>();
+  for (const { club, active } of members) {
+    counts.set(club, (counts.get(club) ?? 0) + (active === false ? 0 : 1));
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pl'))
+    .map(([club, count]) => ({
+      value: club,
+      label: clubShort(club),
+      hint: groupName(parliament, club, locale),
+      tone: toneClass(parliament, club),
+      count: count > 0 ? count : undefined,
+    }));
+}
 
 export function pagerLabels(locale: Locale) {
   return {
@@ -18,6 +41,14 @@ export function voteDirectoryLabels(locale: Locale) {
   return {
     searchLabel: t(locale, 'votes.searchLabel'),
     searchPlaceholder: t(locale, 'votes.searchPlaceholder'),
+    searchClear: t(locale, 'list.clearSearch'),
+    outcomeLabel: t(locale, 'votes.outcomeLabel'),
+    outcomeAll: t(locale, 'votes.outcomeAll'),
+    outcomeAdopted: t(locale, 'votes.outcomeAdopted'),
+    outcomeRejected: t(locale, 'votes.outcomeRejected'),
+    dayLabel: t(locale, 'votes.dayLabel'),
+    dayAll: t(locale, 'votes.dayAll'),
+    clear: t(locale, 'list.clearFilters'),
     sortLabel: t(locale, 'votes.sortLabel'),
     sortNewest: t(locale, 'votes.sortNewest'),
     sortOldest: t(locale, 'votes.sortOldest'),
@@ -36,6 +67,9 @@ export function memberDirectoryLabels(locale: Locale, tableCaption: string) {
   return {
     searchLabel: t(locale, 'directory.searchLabel'),
     searchPlaceholder: t(locale, 'directory.searchPlaceholder'),
+    searchClear: t(locale, 'list.clearSearch'),
+    alsoInactive: t(locale, 'directory.alsoInactive'),
+    clear: t(locale, 'list.clearFilters'),
     clubLabel: t(locale, 'directory.clubLabel'),
     clubAll: t(locale, 'directory.clubAll'),
     statusLabel: t(locale, 'directory.statusLabel'),
@@ -48,8 +82,6 @@ export function memberDirectoryLabels(locale: Locale, tableCaption: string) {
     colDistrict: t(locale, 'directory.colDistrict'),
     colVotes: t(locale, 'directory.colVotes'),
     inactive: t(locale, 'directory.inactive'),
-    sortAsc: t(locale, 'directory.sortAsc'),
-    sortDesc: t(locale, 'directory.sortDesc'),
     tableCaption,
     pager: pagerLabels(locale),
   };
@@ -57,21 +89,24 @@ export function memberDirectoryLabels(locale: Locale, tableCaption: string) {
 
 export function ballotLabels(locale: Locale) {
   return {
-    loadButton: t(locale, 'vote.ballotsLoad'),
-    loading: t(locale, 'vote.ballotsLoading'),
-    error: t(locale, 'vote.ballotsError'),
-    filterLabel: t(locale, 'vote.ballotsFilterLabel'),
-    filterPlaceholder: t(locale, 'vote.ballotsFilterPlaceholder'),
-    filterBallotLabel: t(locale, 'vote.filterBallotLabel'),
-    filterBallotAll: t(locale, 'vote.filterBallotAll'),
+    searchLabel: t(locale, 'vote.ballotsFilterLabel'),
+    searchPlaceholder: t(locale, 'vote.ballotsFilterPlaceholder'),
+    searchClear: t(locale, 'list.clearSearch'),
+    clubLabel: t(locale, 'directory.clubLabel'),
+    clubAll: t(locale, 'directory.clubAll'),
+    ballotLabel: t(locale, 'vote.filterBallotLabel'),
+    ballotAll: t(locale, 'vote.filterBallotAll'),
+    countTemplate: t(locale, 'vote.ballotsCount'),
+    empty: t(locale, 'vote.ballotsEmpty'),
+    clear: t(locale, 'list.clearFilters'),
     tableCaption: t(locale, 'vote.ballotsCaption'),
     colMember: t(locale, 'vote.colMember'),
     colClub: t(locale, 'vote.colClub'),
     colBallot: t(locale, 'vote.colBallot'),
-    valueYes: t(locale, 'vote.valueYes'),
-    valueNo: t(locale, 'vote.valueNo'),
-    valueAbstain: t(locale, 'vote.valueAbstain'),
-    valueAbsent: t(locale, 'vote.valueAbsent'),
+    yes: t(locale, 'vote.valueYes'),
+    no: t(locale, 'vote.valueNo'),
+    abstain: t(locale, 'vote.valueAbstain'),
+    absent: t(locale, 'vote.valueAbsent'),
     pager: pagerLabels(locale),
   };
 }

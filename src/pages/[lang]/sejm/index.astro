@@ -5,13 +5,12 @@
  */
 import MemberDirectory from '../../../components/MemberDirectory.vue';
 import NextSteps from '../../../components/NextSteps.astro';
-import Carousel from '../../../components/Carousel.astro';
-import ClubCard from '../../../components/ClubCard.astro';
+import ClubGrid from '../../../components/ClubGrid.astro';
 import PageHero from '../../../components/PageHero.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { loadSejmData } from '../../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../../lib/i18n';
-import { memberDirectoryLabels } from '../../../lib/labels';
+import { clubOptions, memberDirectoryLabels } from '../../../lib/labels';
 import { clubShort, toneClass } from '../../../lib/names';
 
 export function getStaticPaths() {
@@ -30,16 +29,14 @@ const items = sejm.members.map((member) => ({
   district: member.districtName
     ? `${member.districtName}${member.districtNum ? ` (${member.districtNum})` : ''}`
     : '',
+  region: member.voivodeship ?? '',
   active: member.active,
   votesCast: member.stats.votesCast,
   votesEligible: member.stats.votesEligible,
   href: localizedPath(locale, `sejm/mp/${member.slug}`),
 }));
-const clubs = [...new Set(sejm.members.map((member) => member.club))].sort((a, b) =>
-  a.localeCompare(b, 'pl'),
-);
+const clubs = clubOptions('sejm', sejm.members, locale);
 const latest = sejm.votes[0];
-const totalSeats = sejm.clubs.reduce((sum, club) => sum + club.membersCount, 0);
 const sections = [
   { id: 'overview', label: t(locale, 'rail.clubsTitle') },
   { id: 'directory', label: t(locale, 'page.directory') },
@@ -103,28 +100,15 @@ const dataset = {
     source={sejm.meta}
   />
 
-  <section id="overview" class="section" aria-labelledby="clubs-heading" data-reveal>
-    <Carousel
+  <section id="overview" class="section" aria-labelledby="clubs-heading">
+    <h2 id="clubs-heading">{t(locale, 'rail.clubsTitle')}</h2>
+    <p class="muted">{t(locale, 'rail.clubsLead')}</p>
+    <ClubGrid
       locale={locale}
-      id="clubs"
-      title={t(locale, 'rail.clubsTitle')}
-      lead={t(locale, 'rail.clubsLead')}
-    >
-      {
-        sejm.clubs.map((club) => (
-          <li>
-            <ClubCard
-              locale={locale}
-              parliament="sejm"
-              id={club.id}
-              seats={club.membersCount}
-              total={totalSeats}
-              href={`${localizedPath(locale, 'sejm')}?club=${encodeURIComponent(club.id)}#directory`}
-            />
-          </li>
-        ))
-      }
-    </Carousel>
+      parliament="sejm"
+      clubs={sejm.clubs}
+      base={localizedPath(locale, 'sejm')}
+    />
   </section>
 
   <section id="directory" class="section" aria-labelledby="directory-heading">
@@ -139,12 +123,7 @@ const dataset = {
     />
   </section>
 
-  <section
-    id="data-note"
-    class="section notice-box"
-    aria-labelledby="data-note-heading"
-    data-reveal
-  >
+  <section id="data-note" class="section notice-box" aria-labelledby="data-note-heading">
     <h2 id="data-note-heading">{t(locale, 'page.dataNote')}</h2>
     <p>{t(locale, 'directory.sejmNote', { votes: sejm.meta?.fetchedVotes ?? 0 })}</p>
   </section>

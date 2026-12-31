@@ -52,14 +52,15 @@ try {
         ['mobile', 390, 844, 'dark'],
       ];
   for (const [label, width, height, theme] of combos) {
-    const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme });
+    const context = await browser.newContext({
+      viewport: { width, height },
+      colorScheme: theme,
+      reducedMotion: 'reduce',
+    });
     const page = await context.newPage();
     for (const [name, path] of resolved) {
       if (readmeOnly && !['home', 'sejm', 'sejm-vote'].includes(name)) continue;
       await page.goto(`${baseUrl}${path}`, { waitUntil: 'networkidle' });
-      await page.evaluate(() => {
-        for (const el of document.querySelectorAll('[data-reveal]')) el.classList.add('is-visible');
-      });
       await page.waitForTimeout(250);
       await page.screenshot({ path: `${outDir}/${name}-${label}-${theme}.png`, fullPage: true });
     }

@@ -53,6 +53,6 @@ if (agenda.point) metaParts.push(t(locale, 'votes.agendaPoint', { point: agenda.
   officialUrl={safeHttpUrl(vote.pdfUrl, ['sejm.gov.pl'])}
   officialLabel={t(locale, 'vote.officialPdf')}
   byClub={vote.byClub}
-  ballotsUrl={`/data/sejm/sitting-${vote.sitting}.json`}
+  ballotsFile={`sitting-${vote.sitting}`}
   meta={meta}
 />

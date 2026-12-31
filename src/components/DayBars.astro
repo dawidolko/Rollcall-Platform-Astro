@@ -1,0 +1,30 @@
+---
+/*
+ * Number of roll-call votes on each sitting day of the snapshot, as a short list of labelled
+ * bars with the count in text. A day is a link that opens the vote list filtered to that day.
+ */
+interface Props {
+  caption: string;
+  rows: Array<{ label: string; count: number; href: string }>;
+}
+
+const { caption, rows } = Astro.props;
+const max = Math.max(1, ...rows.map((row) => row.count));
+---
+
+<figure class="day-bars">
+  <figcaption>{caption}</figcaption>
+  <ul>
+    {
+      rows.map((row) => (
+        <li>
+          <a href={row.href}>{row.label}</a>
+          <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width={((row.count / max) * 100).toFixed(1)} height="6" />
+          </svg>
+          <strong>{row.count}</strong>
+        </li>
+      ))
+    }
+  </ul>
+</figure>

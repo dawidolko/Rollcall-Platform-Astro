@@ -5,10 +5,21 @@ A daily job fetches new sittings and votes and writes them into `data/` (and per
 ## Stack
 
 - **Framework:** Astro 7 with Vue 3 islands (directories, pagination, ballot lists), TypeScript
+- **Controls:** `src/components/ui/`. `SelectMenu.vue` stands on Reka UI (the headless library for Vue: keyboard, typeahead and ARIA for the list box); `SegmentedChoice.vue` is a native radio group and `SearchField.vue` a native search input, which need no library. The select shows a plain look-alike button until the island is mounted. Reka's `SelectViewport` is not used, because it injects a `<style>` element that the CSP refuses; the list scrolls through a class in `src/styles/controls.css`. While a list is open, the rest of the page is `inert`.
 - **Charts:** hand-written SVG with a table alternative (no chart library)
 - **Data jobs:** Node 24 scripts, scheduled GitHub Actions; a data commit dispatches the deploy workflow
 - **Security:** Content-Security-Policy meta tag with hashes added by `scripts/add-csp.mjs` after the build
 - **Hosting:** GitHub Pages
+
+## Lists
+
+- `src/lib/search.ts` folds case and Polish letters and matches words in any order; `src/lib/usePaged.ts` holds page, size and the jump to the result line; `src/lib/listState.ts` keeps search, filters and page in the address.
+- **Ballots of a vote:** `src/lib/ballots.ts` reads the per-sitting files in `public/data/` during the build, and `src/lib/ballotText.ts` packs the names of one vote into a short text for the island `BallotList.vue`. The first page of names is in the HTML, and a reader never downloads the file of a whole sitting. The files stay public for reuse.
+- **Record of a member:** `MemberView.astro` groups the votes by agenda item; the choice between latest, all and against the club is made of radio buttons and CSS, without script.
+
+## Floating buttons on phones
+
+`public/float-tuck.js` is one file without dependencies or a stylesheet, written to be copied to the other apps. Below 640 px it moves the support and accessibility buttons under the edge while the page is scrolled down and brings them back on scrolling up, at the top, at the end of the page and on keyboard focus. The buttons stay in the tab order and keep their size; with reduced motion they move without the slide. The shared copies in `public/support/` and `public/a11y/` are not changed.
 
 ## Installable app
 
@@ -22,7 +33,7 @@ A daily job fetches new sittings and votes and writes them into `data/` (and per
 
 - Footer: `src/components/SupportLinks.astro`, GitHub Sponsors and Buy Coffee as two equal buttons with `data-support` attributes; Patronite appears only once `PATRONITE_URL` is set.
 - Header: `src/components/NavSupport.astro`, a heart pill with a panel (hover, focus or click; Escape, a click elsewhere or focus leaving closes it), icon only up to 1100 px; at 896 px and below, where the navigation folds behind the menu button, the same options end the open menu.
-- Home page: the Support section offers both buttons.
+- Home page: the last section, "Support", offers both buttons.
 - Floating button: `public/support/` is a byte-identical copy of the shared master (ignored by Prettier and ESLint), loaded next to the accessibility panel; below 1265 px the footer keeps 8rem of bottom padding so neither floating button covers it.
 - The links live in `src/lib/support.ts` (`GITHUB_SPONSORS_URL`, `BUY_COFFEE_URL`, `PATRONITE_URL`).
 

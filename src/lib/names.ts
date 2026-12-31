@@ -3,7 +3,8 @@
  * European Parliament political groups, Sejm clubs (full names from the Sejm API snapshot),
  * countries, majority types and vote outcomes. Also assigns each club or group a stable
  * colour slot (.tone-0 … .tone-11, setting --tone) from a muted palette that copies no party branding,
- * and formats numbers and percentages for the active locale.
+ * and formats numbers and percentages for the active locale. Agenda titles lose their item
+ * number and a conjunction the source leaves hanging before a closing bracket.
  */
 import clubs from '../../data/sejm/clubs.json';
 import type { Locale } from './i18n';
@@ -105,8 +106,9 @@ export function epOutcome(code: string | null | undefined): Outcome {
 }
 
 export function splitAgendaTitle(title: string): { point: string | null; text: string } {
-  const match = /^Pkt\.?\s*(\d+[a-z]?)\.?\s+(.*)$/i.exec(title.trim());
-  if (!match) return { point: null, text: title.trim() };
+  const clean = title.trim().replace(/\s+i\s*\)/g, ')');
+  const match = /^Pkt\.?\s*(\d+[a-z]?)\.?\s+(.*)$/i.exec(clean);
+  if (!match) return { point: null, text: clean };
   return { point: match[1], text: match[2] };
 }
 

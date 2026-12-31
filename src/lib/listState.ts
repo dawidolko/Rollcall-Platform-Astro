@@ -3,6 +3,7 @@
  * so every filtered or paginated view is linkable and survives a reload.
  */
 
+export const ALL = 'all';
 export const PAGE_SIZES = [10, 25, 50] as const;
 
 export interface ListState {

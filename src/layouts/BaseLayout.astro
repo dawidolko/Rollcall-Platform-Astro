@@ -7,12 +7,14 @@
  * install button and back-to-top. Each language links its own web app manifest; the shared
  * accessibility panel, the floating support button above it and public/pwa.js (service
  * worker and install button) load on every page. Below 1265 px the footer ends with room
- * for the floating buttons, so they never cover its last row.
+ * for the floating buttons, so they never cover its last row, and on phones
+ * public/float-tuck.js moves them out of the way while the page is scrolled down.
  * The Content-Security-Policy meta tag is added to the built HTML by scripts/add-csp.mjs.
  * A page may pass seoTitle, the full title for search results; otherwise the visible title
  * is clipped to fit 60 characters with the brand. JSON-LD goes through serializeJsonLd.
  */
 import '../styles/global.css';
+import '../styles/controls.css';
 import NavSupport from '../components/NavSupport.astro';
 import PageToc from '../components/PageToc.astro';
 import SupportIcon from '../components/SupportIcon.astro';
@@ -363,6 +365,7 @@ const preloadImage = heroPreload === true ? 'sejm-hall' : heroPreload || null;
     <script src="../scripts/shell.ts"></script>
     <script is:inline defer src="/a11y/a11y-panel.js"></script>
     <script is:inline defer src="/support/support-button.js"></script>
+    <script is:inline defer src="/float-tuck.js"></script>
     <script is:inline defer src="/pwa.js"></script>
   </body>
 </html>

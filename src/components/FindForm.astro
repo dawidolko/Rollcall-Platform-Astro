@@ -1,0 +1,39 @@
+---
+/*
+ * The question a visitor comes with, as one field: a plain form that opens the member list with
+ * the typed name, club or constituency as its search. It needs no script.
+ */
+import { localizedPath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<form
+  class="find-band"
+  role="search"
+  method="get"
+  action={`${localizedPath(locale, 'sejm')}#directory`}
+  aria-labelledby="find-heading"
+>
+  <div class="find-text">
+    <h2 id="find-heading">{t(locale, 'cta.title')}</h2>
+    <p id="find-hint">{t(locale, 'cta.body')}</p>
+  </div>
+  <div class="find-row">
+    <input
+      type="search"
+      name="q"
+      required
+      autocomplete="off"
+      enterkeyhint="search"
+      aria-label={t(locale, 'directory.searchLabel')}
+      aria-describedby="find-hint"
+      placeholder={t(locale, 'directory.searchPlaceholder')}
+    />
+    <button type="submit" class="btn">{t(locale, 'cta.submit')}</button>
+  </div>
+</form>

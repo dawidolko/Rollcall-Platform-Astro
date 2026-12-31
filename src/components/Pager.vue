@@ -1,10 +1,12 @@
 <script setup lang="ts">
 /*
  * Accessible pagination bar: showing x-y of n, page-size choice (10, 25, 50), previous and
- * next buttons and numbered pages inside a labelled nav landmark.
+ * next buttons and numbered pages inside a labelled nav landmark. On a phone the previous and
+ * next buttons show only their arrow, so the whole bar stays on two rows.
  */
 import { computed } from 'vue';
 import { PAGE_SIZES, pageWindow } from '../lib/listState';
+import SelectMenu from './ui/SelectMenu.vue';
 
 export interface PagerLabels {
   nav: string;
@@ -16,6 +18,7 @@ export interface PagerLabels {
 }
 
 const props = defineProps<{
+  id: string;
   total: number;
   page: number;
   size: number;
@@ -27,6 +30,7 @@ const emit = defineEmits<{
   (event: 'update:size', value: number): void;
 }>();
 
+const sizes = PAGE_SIZES.map((option) => ({ value: String(option), label: String(option) }));
 const pageCount = computed(() => Math.max(1, Math.ceil(props.total / props.size)));
 const from = computed(() => (props.total === 0 ? 0 : (props.page - 1) * props.size + 1));
 const to = computed(() => Math.min(props.total, props.page * props.size));
@@ -41,26 +45,33 @@ const info = computed(() =>
 function go(value: number): void {
   emit('update:page', Math.min(pageCount.value, Math.max(1, value)));
 }
-
-function onSize(event: Event): void {
-  emit('update:size', Number((event.target as HTMLSelectElement).value));
-}
 </script>
 
 <template>
-  <div v-if="total > 0" class="pager">
-    <p class="pager-info" aria-live="polite">{{ info }}</p>
-    <label class="pager-size">
-      <span>{{ labels.perPage }}</span>
-      <select :value="size" @change="onSize">
-        <option v-for="option in PAGE_SIZES" :key="option" :value="option">{{ option }}</option>
-      </select>
-    </label>
+  <div v-if="total > PAGE_SIZES[0]" class="pager">
+    <p class="pager-info">{{ info }}</p>
+    <SelectMenu
+      :id="`${id}-size`"
+      class="pager-size"
+      inline
+      :label="labels.perPage"
+      :options="sizes"
+      :model-value="String(size)"
+      @update:model-value="emit('update:size', Number($event))"
+    />
     <nav v-if="pageCount > 1" class="pager-nav" :aria-label="labels.nav">
       <ul>
         <li>
-          <button type="button" class="pager-btn" :disabled="page <= 1" @click="go(page - 1)">
-            {{ labels.previous }}
+          <button
+            type="button"
+            class="pager-btn pager-step"
+            :disabled="page <= 1"
+            @click="go(page - 1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+            <span>{{ labels.previous }}</span>
           </button>
         </li>
         <template v-for="(entry, index) in pages" :key="index">
@@ -80,11 +91,14 @@ function onSize(event: Event): void {
         <li>
           <button
             type="button"
-            class="pager-btn"
+            class="pager-btn pager-step"
             :disabled="page >= pageCount"
             @click="go(page + 1)"
           >
-            {{ labels.next }}
+            <span>{{ labels.next }}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
           </button>
         </li>
       </ul>

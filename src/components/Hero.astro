@@ -56,9 +56,8 @@ const asOf = (iso?: string | null) => (iso ? formatIsoDate(iso, locale) : '');
   </div>
   <div class="container hero-inner">
     <div>
-      <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
       <h1 id="hero-title">{t(locale, 'hero.title')}</h1>
-      <p class="lead">{t(locale, 'hero.lead')}</p>
+      <p class="lead">{t(locale, 'hero.eyebrow')}. {t(locale, 'hero.lead')}</p>
       <div class="cta-row">
         <a class="btn" href={localizedPath(locale, 'sejm')}>{t(locale, 'hero.ctaSejm')}</a>
         <a class="btn-secondary" href={localizedPath(locale, 'europarl')}
