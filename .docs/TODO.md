@@ -4,21 +4,21 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-31)
 
-Version 0.5.1, live at https://rollcall.dawidolko.pl. Sejm API and European Parliament portal, refreshed every day; neutral counts only, no scores and no rankings. The deploy of the data of 2026-12-31 failed, see "Found on 2026-12-31"; the site shows the build from that morning.
+Version 0.5.1, live at https://rollcall.dawidolko.pl. Sejm API and European Parliament portal, refreshed every day; neutral counts only, no scores and no rankings.
 
 Ideas: more Sejm sittings per snapshot (size budget), MEP group history when the portal offers it.
 
-Progress: 72% (13 of 18 tasks of this list are done, each counts as one).
+Progress: 78% (14 of 18 tasks of this list are done, each counts as one).
 
 ## Who can take what
 
-| Who                              | Open tasks | Start with                                                                                                |
-| -------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
-| An agent alone                   | 4          | Member table at 320 px.<br>Refresh when the European Parliament does not answer.<br>Terms of the sources. |
-| An agent, then a person reads it | 0          | nothing                                                                                                   |
-| Any person                       | 0          | nothing                                                                                                   |
-| The owner                        | 1          | Patronite.                                                                                                |
-| The lawyer                       | 0          | nothing                                                                                                   |
+| Who                              | Open tasks | Start with                                                                     |
+| -------------------------------- | ---------- | ------------------------------------------------------------------------------ |
+| An agent alone                   | 3          | Refresh when the European Parliament does not answer.<br>Terms of the sources. |
+| An agent, then a person reads it | 0          | nothing                                                                        |
+| Any person                       | 0          | nothing                                                                        |
+| The owner                        | 1          | Patronite.                                                                     |
+| The lawyer                       | 0          | nothing                                                                        |
 
 ## Rules
 
@@ -65,7 +65,7 @@ Progress: 72% (13 of 18 tasks of this list are done, each counts as one).
 
 ### Found on 2026-12-31
 
-- [ ] **Member table at 320 px.** The browser test stops the deploy: `overflow /pl/sejm/ @320 dark: cut table-scroll member-table`, seen after the data refresh of 2026-12-31 12:22 UTC. Until it passes no new data reaches the site. Who: agent.
+- [x] **Member table at 320 px.** The headings were one pixel wider than the table; with the fallback font of the build server it was more. They wrap now.
 - [ ] **Refresh when the European Parliament does not answer.** On 2026-12-24 its API gave an error 500 and the job ended before the commit, so the fresh Sejm snapshot was lost too. Keep the old snapshot of the failed source and save the other. Who: agent.
 - [ ] **Terms of the sources.** `.docs/data-sources.md` asks for a new check of endpoints, limits, terms and attribution before v1.0.0; the last one is from 2026-11-30. Who: agent.
 - [ ] **npm audit.** On 2026-12-31 it reports high or critical advisories in css-select, domutils and js-yaml. The CSS packages come in with the build of static pages, the rest with the test and lint tools; no page ships them. Who: agent.

@@ -4,6 +4,8 @@
  * they steer (members, votes by agenda item, ballots, a member's record, a vote by club) and
  * the blocks of the home page. Every control is 44 px high. On phones a table turns into short
  * rows with the figures in full view, the order of filters stays, and no list scrolls sideways.
+ * The sort buttons of the member table may wrap there: the web font is optional, so a slow load
+ * shows a fallback font whose letters are a little wider.
  */
 .controls-bar {
   display: grid;
@@ -1328,7 +1330,9 @@ h1.is-long {
 
   .member-table .sort-btn {
     min-height: var(--control-h);
-    white-space: nowrap;
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
   }
 
   .member-table tbody tr {
@@ -1684,7 +1688,7 @@ h1.is-long {
   }
 
   .member-table .sort-btn {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .member-table th:last-child {
