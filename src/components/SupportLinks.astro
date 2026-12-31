@@ -4,11 +4,10 @@
  * Buy Coffee as two equal buttons in the look of the site's secondary buttons. Both
  * open in a new tab, which the hidden text announces to screen readers. Side by side
  * where the column is wide enough, stacked otherwise, and a label never wraps.
- * Patronite follows as a plain link only once its address is set. The data-support
- * attributes mark the two buttons for the checks.
+ * The data-support attributes mark the two buttons for the checks.
  */
 import { type Locale, t } from '../lib/i18n';
-import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL, PATRONITE_URL } from '../lib/support';
+import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL } from '../lib/support';
 import SupportIcon from './SupportIcon.astro';
 
 interface Props {
@@ -53,16 +52,6 @@ const newTab = ` ${t(locale, 'footer.newTab')}`;
       </a>
     </li>
   </ul>
-  {
-    PATRONITE_URL && (
-      <p class="support-more">
-        <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
-          {t(locale, 'support.patronite')}
-          <span class="visually-hidden">{newTab}</span>
-        </a>
-      </p>
-    )
-  }
 </section>
 
 <style>
@@ -124,9 +113,5 @@ const newTab = ` ${t(locale, 'footer.newTab')}`;
 
   :global([data-theme='dark']) .support-heart {
     color: #ff8fb3;
-  }
-
-  .support-more {
-    margin-top: 0.75rem;
   }
 </style>

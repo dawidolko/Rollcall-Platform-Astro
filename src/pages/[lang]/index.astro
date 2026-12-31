@@ -14,7 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { isStale, loadEpData, loadSejmData } from '../../lib/data';
 import { formatIsoDate, LOCALES, localizedPath, t, type Locale } from '../../lib/i18n';
 import { faqData } from '../../lib/seo';
-import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL, PATRONITE_URL } from '../../lib/support';
+import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL } from '../../lib/support';
 import {
   capitalize,
   epOutcome,
@@ -249,13 +249,6 @@ const statusRows = [
         {t(locale, 'support.buyCoffee')}
         <span class="visually-hidden">{` ${t(locale, 'footer.newTab')}`}</span>
       </a>
-      {
-        PATRONITE_URL && (
-          <a class="btn-secondary" href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
-            {t(locale, 'support.patronite')}
-          </a>
-        )
-      }
     </div>
   </section>
 </BaseLayout>

@@ -7,7 +7,7 @@ import en from '../lang/en.json';
 import pl from '../lang/pl.json';
 import { buildHemicycle } from '../src/lib/hemicycle';
 import { switchLocalePath, t } from '../src/lib/i18n';
-import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../src/lib/support';
+import { BUY_COFFEE_URL, GITHUB_SPONSORS_URL } from '../src/lib/support';
 
 function placeholders(text: string): string[] {
   return [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
@@ -51,8 +51,8 @@ describe('i18n, hemicycle and support invariants', () => {
     expect(buildHemicycle([])).toEqual([]);
   });
 
-  it('exposes GitHub Sponsors and keeps PATRONITE_URL empty until configured', () => {
+  it('exposes GitHub Sponsors and Buy Coffee', () => {
     expect(GITHUB_SPONSORS_URL).toBe('https://github.com/sponsors/dawidolko');
-    expect(typeof PATRONITE_URL).toBe('string');
+    expect(BUY_COFFEE_URL).toBe('https://buycoffee.to/dawidolko');
   });
 });

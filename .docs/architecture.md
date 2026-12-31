@@ -31,11 +31,11 @@ A daily job fetches new sittings and votes and writes them into `data/` (and per
 
 ## Support placements
 
-- Footer: `src/components/SupportLinks.astro`, GitHub Sponsors and Buy Coffee as two equal buttons with `data-support` attributes; Patronite appears only once `PATRONITE_URL` is set.
+- Footer: `src/components/SupportLinks.astro`, GitHub Sponsors and Buy Coffee as two equal buttons with `data-support` attributes.
 - Header: `src/components/NavSupport.astro`, a heart pill with a panel (hover, focus or click; Escape, a click elsewhere or focus leaving closes it), icon only up to 1100 px; at 896 px and below, where the navigation folds behind the menu button, the same options end the open menu.
 - Home page: the last section, "Support", offers both buttons.
 - Floating button: `public/support/` is a byte-identical copy of the shared master (ignored by Prettier and ESLint), loaded next to the accessibility panel; below 1265 px the footer keeps 8rem of bottom padding so neither floating button covers it.
-- The links live in `src/lib/support.ts` (`GITHUB_SPONSORS_URL`, `BUY_COFFEE_URL`, `PATRONITE_URL`).
+- The links live in `src/lib/support.ts` (`GITHUB_SPONSORS_URL`, `BUY_COFFEE_URL`).
 
 ## Routes
 

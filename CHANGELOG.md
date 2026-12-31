@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The headings of the member table fit a 320 px screen with any font: a sort button that lacks room takes two lines instead of running past the edge.
+- Support has two choices, GitHub Sponsors and Buy Coffee. The empty place kept for a Patronite link is gone, together with its texts.
 
 ## 0.5.1 (2026-12-31)
 
